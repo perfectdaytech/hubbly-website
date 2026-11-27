@@ -1,8 +1,7 @@
 // ============================================================
 // Pricing - subscription model (switched 2026-06-15). One
 // subscription covers the whole household on every device.
-// Founders rate for the first 100 households. Optional one-time
-// cosmetic/content packs on top - never required for any feature.
+// Founders rate for the first 100 households.
 // Keep in lockstep with the app repo's docs/PRICING.md.
 // ============================================================
 
@@ -31,7 +30,7 @@ export interface PricingPlan {
 }
 
 export const PRICING_NOTE =
-  'Prices in GBP; your app store shows the equivalent in your local currency. Optional extras (looks, quote packs and other one-time packs from £0.99, or the £6.99 everything bundle) are cosmetic treats - every family feature above is included in the subscription.';
+  'Prices in GBP; your app store shows the equivalent in your local currency. Every family feature above is included in the subscription.';
 
 export const FOUNDERS_LINE =
   'Founding families - the first 100 households - pay £2.99/month or £29.99/year and keep that rate for as long as they stay subscribed.';

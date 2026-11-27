@@ -85,10 +85,10 @@ in. Two store links remain, both pending the app listings going live:
   company no. **16952922**, registered office 71–75 Shelton Street, Covent
   Garden, London WC2H 9JQ. Wired into `src/data/site.ts`; flows into the footer
   and legal pages.
-- **Pricing** — one model: a **30-day free trial**, then **Hubbly Forever**, a
-  one-time purchase. Founders price **£15** (first 100 households), **£39.99**
-  after. No subscription. Cosmetic theme packs (£0.99) & family reskins (£4.99)
-  are planned as separate optional add-ons. Edit in `src/data/pricing.ts`.
+- **Pricing** — one model: a **30-day free trial**, then a **subscription** that
+  covers the whole family. Founders rate **£2.99/month or £29.99/year** (first
+  100 households), kept for as long as they stay subscribed. Edit in
+  `src/data/pricing.ts`.
 - **Socials** — `@gethubbly` on Instagram, Facebook and X.
 - **Markets** — UK-based, launching across English-speaking markets. Legal pages
   cover UK GDPR, EU GDPR and CCPA; review local law before entering other

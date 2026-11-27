@@ -87,7 +87,7 @@ in. Two store links remain, both pending the app listings going live:
   and legal pages.
 - **Pricing** — one model: a **30-day free trial**, then a **subscription** that
   covers the whole family. Founders rate **£2.99/month or £29.99/year** (first
-  100 households), kept for as long as they stay subscribed. Edit in
+  100 families), kept for as long as they stay subscribed. Edit in
   `src/data/pricing.ts`.
 - **Socials** — `@gethubbly` on Instagram, Facebook and X.
 - **Markets** — UK-based, launching across English-speaking markets. Legal pages

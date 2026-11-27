@@ -1,7 +1,7 @@
 // ============================================================
 // Pricing - subscription model (switched 2026-06-15). One
 // subscription covers the whole household on every device.
-// Founders rate for the first 100 households.
+// Founders rate for the first 100 families.
 // Keep in lockstep with the app repo's docs/PRICING.md.
 // ============================================================
 
@@ -33,7 +33,7 @@ export const PRICING_NOTE =
   'Prices in GBP; your app store shows the equivalent in your local currency. Every family feature above is included in the subscription.';
 
 export const FOUNDERS_LINE =
-  'Founding families - the first 100 households - pay £2.99/month or £29.99/year and keep that rate for as long as they stay subscribed.';
+  'Founding families - the first 100 families - pay £2.99/month or £29.99/year and keep that rate for as long as they stay subscribed.';
 
 export const MONTHLY_PLAN: PricingPlan = {
   id: 'monthly',

@@ -34,7 +34,7 @@ export const PRICING_NOTE =
   'Prices in GBP; your app store shows the equivalent in your local currency. Optional extras (looks, quote packs and other one-time packs from £0.99, or the £6.99 everything bundle) are cosmetic treats - every family feature above is included in the subscription.';
 
 export const FOUNDERS_LINE =
-  'Founding families - the first 100 households - pay £2.99/month or £29.99/year and keep that rate for as long as they stay subscribed. They also get every pack, free, forever.';
+  'Founding families - the first 100 households - pay £2.99/month or £29.99/year and keep that rate for as long as they stay subscribed.';
 
 export const MONTHLY_PLAN: PricingPlan = {
   id: 'monthly',

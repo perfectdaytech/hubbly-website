@@ -3,36 +3,31 @@ import Section from '@/components/ui/Section.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
 import Icon from '@/components/ui/Icon.astro';
 import StoreButtons from '@/components/ui/StoreButtons.astro';
-import TabletMockup from './TabletMockup.astro';
+import HeroDay from './HeroDay.astro';
 
 const avatars = ['👩', '👨', '🦄', '🦖'];
 ---
-<section class="relative overflow-hidden">
-  <!-- background wash -->
-  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-cream via-cream to-paper"></div>
-  <div
-    class="halo absolute -right-32 -top-24 size-[34rem] rounded-full bg-peach/30"
-    aria-hidden="true"
-    data-parallax="0.06"
-  >
-  </div>
-  <div
-    class="halo absolute -left-40 top-1/3 size-[30rem] rounded-full bg-mint/25"
-    aria-hidden="true"
-    data-parallax="0.04"
-  >
-  </div>
-  <div
-    class="halo absolute bottom-0 left-1/2 size-[26rem] -translate-x-1/2 rounded-full bg-sun/20"
-    aria-hidden="true"
-  >
+<!-- The hero follows one family day. HeroDay's dial sets data-phase on this
+     section, and the light below changes with it. The phase colours live on
+     this section only, so the nav and the sections below never change. -->
+<section class="hero-day relative isolate overflow-hidden" data-hero data-phase="morning">
+  <!-- background: phase wash, two auras, the bedtime sky, and cream fades top
+       and bottom so the nav always sits on cream and the next section starts
+       on cream with no seam -->
+  <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="hd-wash"></div>
+    <div class="hd-aura hd-aura-a" data-parallax="0.06"></div>
+    <div class="hd-aura hd-aura-b" data-parallax="0.04"></div>
+    <canvas class="hd-sky" data-hd-sky></canvas>
+    <div class="hd-fade-top"></div>
+    <div class="hd-fade-bottom"></div>
   </div>
 
-  <Section pad="none" innerClass="pt-[calc(var(--nav-h)+2.5rem)] pb-14 sm:pb-20">
+  <Section pad="none" innerClass="pt-[calc(var(--nav-h)+2.5rem)] pb-24">
     <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-10 xl:gap-16 2xl:gap-20">
       <!-- copy -->
       <div class="max-w-xl xl:max-w-2xl">
-        <div data-reveal>
+        <div data-reveal class="hd-founders">
           <Eyebrow>
             <Icon name="sparkles" size={13} slot="icon" />
             Founders rate · £2.99/month for the first 100 households
@@ -44,7 +39,7 @@ const avatars = ['👩', '👨', '🦄', '🦖'];
           style="--reveal-delay:80ms"
           class="mt-5 font-display text-[2.65rem] font-semibold leading-[1.05] tracking-tight text-navy sm:text-[3.4rem] lg:text-[3.85rem] xl:text-[4.4rem] 2xl:text-[4.85rem]"
         >
-          A happy little home for your
+          A happy little home for your{' '}
           <span class="text-gradient">family's day</span>
           <span class="inline-block text-coral-deep motion-safe:animate-[twinkle_3.5s_var(--ease-pop)_infinite]"
             >♥</span
@@ -61,7 +56,7 @@ const avatars = ['👩', '👨', '🦄', '🦖'];
           Calmer mornings and gentler bedtimes start here.
         </p>
 
-        <div data-reveal style="--reveal-delay:240ms" class="mt-8">
+        <div data-reveal style="--reveal-delay:240ms" class="hd-actions mt-8">
           <StoreButtons />
           <p class="mt-3 flex items-center gap-1.5 text-sm font-semibold text-navy-soft">
             <Icon name="check-circle" size={15} class="text-mint" />
@@ -96,59 +91,169 @@ const avatars = ['👩', '👨', '🦄', '🦖'];
         </div>
       </div>
 
-      <!-- device -->
-      <div class="relative" data-tilt-zone>
-        <div class="relative mx-auto max-w-[560px] xl:max-w-[620px] 2xl:max-w-[680px] motion-safe:animate-float-y">
-          <div data-tilt class="transition-transform duration-300 ease-out will-change-transform">
-            <TabletMockup />
-          </div>
-
-          <!-- floating accents -->
-          <div
-            class="absolute -left-5 -top-7 motion-safe:animate-twinkle sm:-left-9"
-            data-parallax="-0.08"
-            aria-hidden="true"
-          >
-            <Icon name="star" size={46} class="text-sun drop-shadow-[0_8px_14px_rgba(255,209,102,0.5)]" />
-          </div>
-
-          <svg
-            class="absolute -right-4 -top-9 w-28 motion-safe:animate-drift sm:-right-10"
-            data-parallax="0.1"
-            viewBox="0 0 120 64"
-            aria-hidden="true"
-          >
-            <g fill="#ffffff" opacity="0.95">
-              <circle cx="38" cy="40" r="22"></circle>
-              <circle cx="64" cy="30" r="26"></circle>
-              <circle cx="90" cy="42" r="20"></circle>
-              <rect x="34" y="44" width="62" height="18" rx="9"></rect>
-            </g>
-          </svg>
-
-          <div
-            class="absolute -bottom-8 -left-6 w-40 -rotate-6 motion-safe:animate-bob sm:-left-12"
-            data-parallax="-0.05"
-            aria-hidden="true"
-          >
-            <div class="rounded-xl bg-sun px-3.5 py-3 shadow-card">
-              <div class="mx-auto -mt-5 mb-1.5 h-3 w-14 rounded-full bg-white/55"></div>
-              <p class="font-display text-[13px] font-bold leading-snug text-navy">
-                Swimming kit by the door! 🏊
-              </p>
-            </div>
-          </div>
-
-          <div
-            class="absolute -bottom-5 right-0 flex items-center gap-1.5 rounded-full bg-white px-3 py-2 shadow-card sm:-right-6"
-            data-parallax="0.07"
-            aria-hidden="true"
-          >
-            <Icon name="star" size={15} class="text-sun" />
-            <span class="font-display text-[13px] font-bold text-navy">+3 stars earned</span>
-          </div>
-        </div>
-      </div>
+      <!-- the day dial and the two live devices -->
+      <HeroDay />
     </div>
   </Section>
 </section>
+
+<style>
+  /* Registered so the browser can fade between phases instead of jumping. */
+  @property --hd-bg1 {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #fff8ee;
+  }
+  @property --hd-bg2 {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #ffe8d4;
+  }
+  @property --hd-aura {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #ffd166;
+  }
+  @property --hd-aura2 {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #ffb088;
+  }
+
+  .hero-day {
+    --hd-bg1: #fff8ee;
+    --hd-bg2: #ffe8d4;
+    --hd-aura: #ffd166;
+    --hd-aura2: #ffb088;
+    --hd-aura-o: 0.5;
+    transition:
+      --hd-bg1 1.1s ease,
+      --hd-bg2 1.1s ease,
+      --hd-aura 1.1s ease,
+      --hd-aura2 1.1s ease;
+  }
+  .hero-day[data-phase='afternoon'] {
+    --hd-bg1: #f3fbff;
+    --hd-bg2: #d9f1ea;
+    --hd-aura: #7fc8e4;
+    --hd-aura2: #88d9c0;
+  }
+  .hero-day[data-phase='teatime'] {
+    --hd-bg1: #fff1e4;
+    --hd-bg2: #ffdccd;
+    --hd-aura: #ff9d7a;
+    --hd-aura2: #c5a3ff;
+  }
+  .hero-day[data-phase='bedtime'] {
+    --hd-bg1: #1a1f3a;
+    --hd-bg2: #2a2550;
+    --hd-aura: #6f5bd6;
+    --hd-aura2: #2f5fa8;
+    --hd-aura-o: 0.38;
+  }
+
+  .hd-wash {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(165deg, var(--hd-bg1) 0%, var(--hd-bg2) 100%);
+  }
+  .hd-aura {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+    transition: opacity 1.1s ease;
+  }
+  .hd-aura-a {
+    width: 34rem;
+    height: 34rem;
+    right: -8rem;
+    top: -3rem;
+    background: var(--hd-aura);
+    opacity: var(--hd-aura-o);
+  }
+  .hd-aura-b {
+    width: 30rem;
+    height: 30rem;
+    left: -11rem;
+    bottom: 2rem;
+    background: var(--hd-aura2);
+    opacity: calc(var(--hd-aura-o) - 0.12);
+  }
+  .hd-sky {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 150px,
+      #000 calc(100% - 210px),
+      transparent calc(100% - 100px)
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 150px,
+      #000 calc(100% - 210px),
+      transparent calc(100% - 100px)
+    );
+  }
+  .hero-day[data-phase='bedtime'] .hd-sky {
+    opacity: 1;
+  }
+  /* The nav is see-through at the top of the page, so the strip behind it
+     stays cream in every phase and the nav looks exactly as it always has. */
+  .hd-fade-top {
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--nav-h) + 24px);
+    background: linear-gradient(
+      to bottom,
+      var(--color-cream) 0,
+      var(--color-cream) 30%,
+      rgb(255 248 238 / 0) 100%
+    );
+  }
+  .hd-fade-bottom {
+    position: absolute;
+    inset: auto 0 0;
+    height: 120px;
+    background: linear-gradient(to top, var(--color-cream), rgb(255 248 238 / 0));
+  }
+
+  /* Bedtime turns the hero dark, so the copy turns light to keep AA. The
+     reveal transition from global.css is repeated here, or this rule would
+     replace it. */
+  .hero-day h1,
+  .hero-day p,
+  .hero-day .text-coral-deep {
+    transition:
+      opacity 0.7s var(--ease-pop),
+      transform 0.7s var(--ease-pop),
+      color 0.9s ease;
+    transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms;
+  }
+  .hero-day[data-phase='bedtime'] .text-navy {
+    color: #f0e8d6;
+  }
+  .hero-day[data-phase='bedtime'] .text-navy-soft {
+    color: #cdc9de;
+  }
+  .hero-day[data-phase='bedtime'] .text-coral-deep {
+    color: #ff9c95;
+  }
+  .hero-day[data-phase='bedtime'] .text-gradient {
+    background-image: linear-gradient(115deg, #ff9c95, #ffc29a);
+  }
+  .hero-day[data-phase='bedtime'] .hd-founders :global(> span) {
+    background-color: rgb(255 180 174 / 0.14);
+    color: #ffb4ae;
+  }
+  .hero-day[data-phase='bedtime'] .hd-actions :global([data-platform]) {
+    box-shadow: 0 0 0 1px rgb(240 232 214 / 0.3);
+  }
+</style>

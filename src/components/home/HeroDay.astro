@@ -1,0 +1,1206 @@
+---
+// The hero's day dial and the two live devices (a kitchen tablet and a
+// phone) that share one state. The Morning moment is rendered here at build
+// time, so the hero looks right before the script runs and with no script at
+// all. The script below only swaps text and states in place; it never builds
+// markup, so focus stays where it is when a job is ticked.
+import { KIDS, buildMoments, dateLine, demoDate } from './heroDayData';
+
+const date = demoDate();
+const moments = buildMoments(date);
+const first = moments[0];
+const doneCount = first.tasks.filter((t) => t.done).length;
+const starsText = (n: number) => (n ? `, earns ${n} star${n > 1 ? 's' : ''}` : '');
+const devices = [
+  { key: 'tablet', label: 'Kitchen tablet' },
+  { key: 'phone', label: 'Phone' },
+] as const;
+---
+<div
+  class="hd"
+  data-hd
+  data-phase={first.id}
+  data-moments={JSON.stringify(moments)}
+  data-kids={JSON.stringify(KIDS)}
+>
+  <noscript>
+    <style is:inline>
+      .hd-dial,
+      .hd-hint {
+        display: none !important;
+      }
+    </style>
+  </noscript>
+
+  <div class="hd-dial">
+    <div class="hd-dial-top">
+      <p class="hd-caption" data-hd-caption>{first.caption}</p>
+      <button type="button" class="hd-play" data-hd-play>Play the day</button>
+    </div>
+    <div class="hd-arc" aria-hidden="true">
+      <svg viewBox="0 0 300 46" preserveAspectRatio="none">
+        <path
+          d="M0 44 Q150 -38 300 44"
+          fill="none"
+          stroke="currentColor"
+          stroke-opacity=".32"
+          stroke-width="2"
+          stroke-dasharray="2 7"
+          stroke-linecap="round"
+          vector-effect="non-scaling-stroke"></path>
+      </svg>
+      <span class="hd-orb"></span>
+    </div>
+    <div class="hd-stops" role="radiogroup" aria-label="Time of day">
+      {
+        moments.map((m, i) => (
+          <button
+            type="button"
+            role="radio"
+            class="hd-stop"
+            data-phase={m.id}
+            aria-checked={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            <b>{m.dial}</b>
+            <span>{m.time}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="hd-stage" data-hd-stage>
+    {
+      devices.map((dev) => (
+        <div class={`hd-${dev.key}`} role="group" aria-label={dev.label}>
+          {dev.key === 'phone' && (
+            <span class="hd-sync" data-hd-sync aria-hidden="true">
+              Synced to every screen
+            </span>
+          )}
+          <div class="hd-screen">
+            {dev.key === 'tablet' ? (
+              <div class="hd-head">
+                <div>
+                  <p class="hd-clock" data-bind="time">{first.time}</p>
+                  <p class="hd-greet" data-bind="greet">{first.greet}</p>
+                  <p class="hd-date">{dateLine(date)}</p>
+                </div>
+                <span class="hd-wx" data-bind="weather">{first.weather}</span>
+              </div>
+            ) : (
+              <p class="hd-clock" data-bind="time">{first.time}</p>
+            )}
+
+            <div class="hd-main">
+              <div class="hd-card">
+                <p class="hd-card-title">
+                  <span data-bind="title">{first.title}</span>
+                  {dev.key === 'tablet' && (
+                    <span class="hd-ring" data-hd-ring>
+                      {doneCount} of {first.tasks.length}
+                    </span>
+                  )}
+                </p>
+                <ul class="hd-tasks">
+                  {first.tasks.map((t, i) => (
+                    <li>
+                      <button
+                        type="button"
+                        class="hd-task"
+                        data-i={i}
+                        aria-pressed={t.done ? 'true' : 'false'}
+                      >
+                        <span class="hd-box" aria-hidden="true">
+                          <svg
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="#fff"
+                            stroke-width="2.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M3.5 8.5l3 3 6-7" />
+                          </svg>
+                        </span>
+                        <span class="hd-t">{t.label}</span>
+                        <span class="hd-st" aria-hidden="true" hidden={!t.stars}>
+                          +{t.stars} ★
+                        </span>
+                        <span class="hd-sr sr-only">{starsText(t.stars)}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {dev.key === 'tablet' && (
+                <div class="hd-card hd-side">
+                  <p class="hd-card-title">
+                    <span data-bind="side">{first.side}</span>
+                  </p>
+                  <ul class="hd-rows">
+                    {first.rows.map((r) => (
+                      <li data-hd-row class={r.hot ? 'is-hot' : ''}>
+                        <span class="hd-k">{r.key}</span>
+                        <span class="hd-v">{r.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="hd-note" data-bind="note">{first.note}</p>
+                </div>
+              )}
+            </div>
+
+            {dev.key === 'tablet' && (
+              <div class="hd-foot">
+                {KIDS.map((k, i) => (
+                  <span class="hd-kid" data-hd-kid={i}>
+                    <span class="hd-av" aria-hidden="true">{k.avatar}</span>
+                    {k.name}
+                    <span class="hd-n">
+                      <span data-hd-stars>{k.stars}</span>
+                      <span aria-hidden="true">★</span>
+                      <span class="sr-only">stars</span>
+                    </span>
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      ))
+    }
+    <p class="hd-hint">Go on, tick one. Both screens are live.</p>
+  </div>
+
+  <p class="sr-only" role="status" data-hd-status></p>
+</div>
+
+<style>
+  .hd {
+    container: hd / inline-size;
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+    /* Screen colours for the light phases. Bedtime overrides them below. */
+    --hd-ink: var(--color-navy);
+    --hd-glass: rgb(255 255 255 / 0.62);
+    --hd-glass-line: rgb(45 49 66 / 0.14);
+    --hd-focus: var(--color-coral-deep);
+    --hd-screen: #fffdf8;
+    --hd-card: #fff3e2;
+    --hd-screen-ink: var(--color-navy);
+    --hd-screen-soft: #5d6278;
+    --hd-row: rgb(255 255 255 / 0.75);
+    --hd-star: #8a5a0f;
+    --hd-box: #d64545;
+    --hd-ring-bg: rgb(255 255 255 / 0.85);
+    --hd-ring-ink: var(--color-coral-deep);
+    color: var(--hd-ink);
+  }
+  .hd[data-phase='afternoon'] {
+    --hd-card: #e6f5f0;
+  }
+  .hd[data-phase='teatime'] {
+    --hd-card: #ffe9dc;
+  }
+  .hd[data-phase='bedtime'] {
+    --hd-ink: #f0e8d6;
+    --hd-glass: rgb(37 43 74 / 0.7);
+    --hd-glass-line: rgb(240 232 214 / 0.22);
+    --hd-focus: #ffb4ae;
+    --hd-screen: #1d2242;
+    --hd-card: #2a305a;
+    --hd-screen-ink: #f0e8d6;
+    --hd-screen-soft: #b4b7d3;
+    --hd-row: rgb(240 232 214 / 0.09);
+    --hd-star: var(--color-sun);
+    --hd-box: var(--color-coral);
+    --hd-ring-bg: rgb(240 232 214 / 0.14);
+    --hd-ring-ink: var(--color-sun);
+  }
+  .hd :focus-visible {
+    outline: 3px solid var(--hd-focus);
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+
+  /* ---- the dial ---------------------------------------------------- */
+  .hd-dial {
+    margin-bottom: 18px;
+    padding: 10px 12px 10px;
+    border: 1px solid var(--hd-glass-line);
+    border-radius: 26px;
+    background: var(--hd-glass);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-soft);
+    transition:
+      background-color 0.9s ease,
+      border-color 0.9s ease,
+      color 0.9s ease;
+  }
+  .hd-dial-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-left: 6px;
+  }
+  .hd-caption {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .hd-play {
+    flex: none;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  .hd-play:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+  .hd-play[data-playing] {
+    border-color: transparent;
+    background: var(--color-coral-deep);
+    color: #fff;
+  }
+  .hd-arc {
+    position: relative;
+    height: 38px;
+    margin: 6px 0 2px;
+  }
+  .hd-arc svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  /* The orb sits on the arc above the chosen moment. */
+  .hd-orb {
+    position: absolute;
+    left: 12.5%;
+    top: 56.7%;
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff6c9, var(--color-sun) 55%, #f4a93b);
+    box-shadow:
+      0 0 0 7px rgb(255 209 102 / 0.25),
+      0 0 34px 6px rgb(255 209 102 / 0.6);
+    transition:
+      left 1s cubic-bezier(0.5, 0, 0.2, 1),
+      top 1s cubic-bezier(0.5, 0, 0.2, 1),
+      box-shadow 1s ease;
+  }
+  .hd[data-phase='afternoon'] .hd-orb {
+    left: 37.5%;
+    top: 12.2%;
+  }
+  .hd[data-phase='teatime'] .hd-orb {
+    left: 62.5%;
+    top: 12.2%;
+    background: radial-gradient(circle at 35% 30%, #ffe3c9, #ffab76 55%, #e9784a);
+    box-shadow:
+      0 0 0 7px rgb(255 157 122 / 0.22),
+      0 0 34px 6px rgb(255 157 122 / 0.55);
+  }
+  .hd[data-phase='bedtime'] .hd-orb {
+    left: 87.5%;
+    top: 56.7%;
+    background: radial-gradient(circle at 64% 36%, transparent 0 42%, #f0e8d6 44%);
+    box-shadow:
+      0 0 0 7px rgb(184 157 252 / 0.16),
+      0 0 34px 6px rgb(184 157 252 / 0.5);
+  }
+  .hd-stops {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .hd-stop {
+    min-height: 52px;
+    padding: 6px 2px;
+    border: 0;
+    border-radius: 16px;
+    background: transparent;
+    color: inherit;
+    line-height: 1.15;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+  .hd-stop:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+  .hd-stop b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .hd-stop span {
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.85;
+  }
+  .hd-stop[aria-checked='true'] {
+    background: var(--color-coral-deep);
+    color: #fff;
+  }
+  .hd-stop[aria-checked='true'] span {
+    opacity: 1;
+  }
+
+  /* ---- the devices --------------------------------------------------- */
+  /* Narrow (phones): the tablet takes the full width, and the phone sits
+     under its bottom edge on the right with the hint beside it, so it never
+     covers anything you can tick. */
+  .hd-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(50%, 190px);
+    grid-template-areas:
+      'tablet tablet'
+      'hint phone';
+    column-gap: 14px;
+  }
+  .hd-tablet {
+    grid-area: tablet;
+    position: relative;
+    display: grid;
+    padding: 10px;
+    border-radius: 26px;
+    background: #23263a;
+    box-shadow:
+      0 50px 90px -30px rgb(26 31 58 / 0.5),
+      0 0 0 1px rgb(255 255 255 / 0.08) inset,
+      0 0 90px -20px var(--hd-aura, #ffd166);
+    transition: transform 0.35s ease-out;
+  }
+  .hd-tablet::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border-radius: 18px;
+    background: linear-gradient(115deg, rgb(255 255 255 / 0.22) 0%, rgb(255 255 255 / 0) 30%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+  .hd-phone {
+    grid-area: phone;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    margin-top: -14px;
+    padding: 7px;
+    border-radius: 28px;
+    background: #23263a;
+    box-shadow:
+      0 40px 70px -24px rgb(26 31 58 / 0.6),
+      0 0 60px -14px var(--hd-aura2, #ffb088);
+    transition: transform 0.35s ease-out;
+  }
+  .hd-hint {
+    grid-area: hint;
+    align-self: center;
+    justify-self: start;
+    margin-top: 10px;
+    padding: 7px 14px;
+    border: 1px solid var(--hd-glass-line);
+    border-radius: 18px;
+    background: var(--hd-glass);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: var(--hd-ink);
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.3;
+    transition:
+      background-color 0.9s ease,
+      color 0.9s ease;
+  }
+
+  /* Wide: the tablet stands on the left and the phone leans in front of its
+     bottom right corner, over the bezel and the edge of the schedule card. */
+  @container hd (min-width: 520px) {
+    .hd-stage {
+      display: block;
+      padding-bottom: 40px;
+      perspective: 1500px;
+      --hd-phone-w: clamp(132px, 27%, 168px);
+    }
+    .hd-tablet {
+      width: calc(100% - var(--hd-phone-w) * 0.82);
+      aspect-ratio: 4 / 3;
+      transform: rotateX(var(--hd-rx, 4deg)) rotateY(var(--hd-ry, -6deg));
+    }
+    .hd-phone {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: var(--hd-phone-w);
+      aspect-ratio: 9 / 17.5;
+      margin: 0;
+      transform: rotateX(var(--hd-rx, 4deg)) rotateY(calc(var(--hd-ry, -6deg) - 6deg))
+        translateZ(50px);
+    }
+    .hd-hint {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      max-width: calc(100% - var(--hd-phone-w) - 24px);
+      margin: 0;
+      border-radius: 999px;
+    }
+  }
+
+  .hd-screen {
+    container: hdscreen / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 14px;
+    border-radius: 18px;
+    background: var(--hd-screen);
+    color: var(--hd-screen-ink);
+    transition:
+      background-color 0.9s ease,
+      color 0.9s ease;
+  }
+  .hd-phone .hd-screen {
+    gap: 7px;
+    padding: 18px 8px 10px;
+    border-radius: 22px;
+  }
+  /* the phone's camera notch */
+  .hd-phone .hd-screen::before {
+    content: '';
+    align-self: center;
+    width: 34%;
+    height: 5px;
+    margin: -10px 0 2px;
+    border-radius: 99px;
+    background: color-mix(in srgb, currentColor 22%, transparent);
+  }
+
+  .hd-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hd-clock {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 7cqw, 2.4rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .hd-phone .hd-clock {
+    font-size: 1.2rem;
+  }
+  .hd-greet {
+    margin-top: 3px;
+    font-size: clamp(0.8rem, 2.6cqw, 1rem);
+    font-weight: 800;
+  }
+  .hd-date {
+    color: var(--hd-screen-soft);
+    font-size: clamp(0.72rem, 2cqw, 0.82rem);
+    font-weight: 700;
+  }
+  .hd-wx {
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--hd-card);
+    font-size: clamp(0.72rem, 2.1cqw, 0.86rem);
+    font-weight: 800;
+    white-space: nowrap;
+    transition: background-color 0.9s ease;
+  }
+  .hd-main {
+    display: grid;
+    flex: 1;
+    gap: 10px;
+    align-content: start;
+  }
+  @container hdscreen (min-width: 340px) {
+    .hd-main {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+  /* On a narrow screen the schedule card shrinks to what matters now: the
+     highlighted row, if there is one, and the sticky note. */
+  @container hdscreen (max-width: 339.98px) {
+    .hd-card.hd-side {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 0;
+      background: none;
+    }
+    .hd-side .hd-card-title,
+    .hd-side li:not(.is-hot) {
+      display: none;
+    }
+    .hd-side .hd-rows li.is-hot {
+      padding-block: 6px;
+    }
+    .hd-side .hd-note {
+      margin-top: 0;
+    }
+  }
+  .hd-card {
+    padding: 10px;
+    border-radius: 16px;
+    background: var(--hd-card);
+    transition: background-color 0.9s ease;
+  }
+  .hd-phone .hd-card {
+    padding: 0;
+    background: none;
+  }
+  .hd-card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-family: var(--font-display);
+    font-size: clamp(0.86rem, 2.6cqw, 1.02rem);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  .hd-phone .hd-card-title {
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+  }
+  .hd-ring {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--hd-ring-bg);
+    color: var(--hd-ring-ink);
+    font-family: var(--font-body);
+    font-size: 0.76em;
+    font-weight: 800;
+    white-space: nowrap;
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
+  }
+  .hd-ring.is-done {
+    background: var(--color-coral-deep);
+    color: #fff;
+  }
+  .hd[data-phase='bedtime'] .hd-ring.is-done {
+    background: var(--color-sun);
+    color: #3b2c05;
+  }
+
+  .hd-tasks {
+    display: grid;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hd-task {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 9px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--hd-row);
+    color: inherit;
+    font: inherit;
+    font-size: clamp(0.8rem, 2.3cqw, 0.92rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      transform 0.25s var(--ease-pop),
+      background-color 0.4s ease;
+  }
+  .hd-task:hover {
+    transform: translateX(3px);
+  }
+  .hd-phone .hd-task {
+    gap: 6px;
+    padding: 5px 7px;
+    font-size: 0.78rem;
+  }
+  /* A mouse on a wide layout can hit a slimmer row. Touch keeps 44px. */
+  @media (pointer: fine) {
+    @container hd (min-width: 520px) {
+      .hd-task {
+        min-height: 34px;
+      }
+      .hd-phone .hd-task {
+        min-height: 30px;
+      }
+    }
+  }
+  .hd-box {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.35em;
+    height: 1.35em;
+    border: 2px solid var(--hd-box);
+    border-radius: 50%;
+    transition:
+      background-color 0.25s ease,
+      transform 0.35s var(--ease-pop);
+  }
+  .hd-box svg {
+    width: 70%;
+    height: 70%;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .hd-task[aria-pressed='true'] .hd-box {
+    background: var(--hd-box);
+    transform: scale(1.08);
+  }
+  .hd-task[aria-pressed='true'] .hd-box svg {
+    opacity: 1;
+  }
+  .hd-task[aria-pressed='true'] .hd-t {
+    text-decoration: line-through;
+    opacity: 0.72;
+  }
+  .hd-st {
+    margin-left: auto;
+    color: var(--hd-star);
+    font-size: 0.85em;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .hd-st[hidden],
+  .hd-phone .hd-st {
+    display: none;
+  }
+  .hd-task.is-landed {
+    animation: hd-landed 0.9s ease;
+  }
+  @keyframes hd-landed {
+    0% {
+      box-shadow: 0 0 0 0 rgb(136 217 192 / 0.95);
+    }
+    100% {
+      box-shadow: 0 0 0 14px rgb(136 217 192 / 0);
+    }
+  }
+
+  .hd-rows {
+    display: grid;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(0.78rem, 2.2cqw, 0.88rem);
+    font-weight: 700;
+  }
+  .hd-rows li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 5px 9px;
+    border-radius: 10px;
+    background: var(--hd-row);
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
+  }
+  .hd-k {
+    flex: none;
+    min-width: 3.1em;
+    color: var(--hd-screen-soft);
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+  }
+  .hd-rows li.is-hot {
+    background: var(--color-coral-deep);
+    color: #fff;
+  }
+  .hd-rows li.is-hot .hd-k {
+    color: #fff;
+  }
+  .hd-note {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 8px;
+    padding: 6px 10px;
+    border-radius: 4px 14px 14px 14px;
+    background: var(--color-sun);
+    color: #3b2c05;
+    font-size: clamp(0.76rem, 2.1cqw, 0.84rem);
+    font-weight: 800;
+    transform: rotate(-1.5deg);
+  }
+
+  .hd-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hd-kid {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 12px 4px 5px;
+    border-radius: 999px;
+    background: var(--hd-card);
+    font-size: clamp(0.76rem, 2.2cqw, 0.88rem);
+    font-weight: 800;
+    transition: background-color 0.9s ease;
+  }
+  .hd-av {
+    display: grid;
+    place-items: center;
+    width: 1.9em;
+    height: 1.9em;
+    border-radius: 50%;
+    background: var(--color-lavender);
+  }
+  .hd-kid + .hd-kid .hd-av {
+    background: var(--color-mint);
+  }
+  .hd-n {
+    color: var(--hd-star);
+    font-variant-numeric: tabular-nums;
+  }
+  .hd-kid.is-bump {
+    animation: hd-bump 0.5s var(--ease-pop);
+  }
+  @keyframes hd-bump {
+    50% {
+      transform: scale(1.14);
+    }
+  }
+
+  .hd-sync {
+    position: absolute;
+    top: -16px;
+    right: 52%;
+    z-index: 3;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--color-mint);
+    box-shadow: 0 10px 24px -10px rgb(14 59 47 / 0.6);
+    color: #0e3b2f;
+    font-size: 0.78rem;
+    font-weight: 800;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+    pointer-events: none;
+    transition:
+      opacity 0.3s ease,
+      transform 0.4s var(--ease-pop);
+  }
+  .hd-sync.is-on {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The flying star and the confetti are made by the script, so they are
+     outside this component's scope and need global rules. */
+  :global(.hd-fly) {
+    position: fixed;
+    z-index: 60;
+    color: #f4a93b;
+    font-size: 22px;
+    line-height: 1;
+    pointer-events: none;
+    transition:
+      transform 0.75s cubic-bezier(0.3, 0.1, 0.2, 1),
+      opacity 0.75s ease;
+  }
+  :global(.hd-bit) {
+    position: fixed;
+    z-index: 59;
+    width: 9px;
+    height: 13px;
+    border-radius: 3px;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hd-tablet,
+    .hd-phone,
+    .hd-task:hover {
+      transform: none !important;
+    }
+  }
+</style>
+
+<script>
+  import type { DayKid, DayMoment } from './heroDayData';
+
+  const root = document.querySelector<HTMLElement>('[data-hd]');
+  if (root) initHeroDay(root);
+
+  function initHeroDay(root: HTMLElement) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hero = root.closest<HTMLElement>('[data-hero]');
+    const moments: DayMoment[] = JSON.parse(root.dataset.moments || '[]');
+    const kids: DayKid[] = JSON.parse(root.dataset.kids || '[]');
+    if (!moments.length) return;
+    const last = moments.length - 1;
+    let idx = 0;
+
+    const radios = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="radio"]'));
+    const caption = root.querySelector<HTMLElement>('[data-hd-caption]');
+    const status = root.querySelector<HTMLElement>('[data-hd-status]');
+    const ring = root.querySelector<HTMLElement>('[data-hd-ring]');
+    const sync = root.querySelector<HTMLElement>('[data-hd-sync]');
+    const play = root.querySelector<HTMLButtonElement>('[data-hd-play]');
+    const stage = root.querySelector<HTMLElement>('[data-hd-stage]');
+    const tablet = root.querySelector<HTMLElement>('.hd-tablet');
+
+    const starsText = (n: number) => (n ? `, earns ${n} star${n > 1 ? 's' : ''}` : '');
+    const doneOf = (m: DayMoment) => m.tasks.filter((t) => t.done).length;
+
+    // ---- announce once, politely ------------------------------------------
+    let sayTimer = 0;
+    const say = (msg: string) => {
+      if (!status) return;
+      window.clearTimeout(sayTimer);
+      status.textContent = '';
+      sayTimer = window.setTimeout(() => (status.textContent = msg), 60);
+    };
+
+    // ---- paint the current moment into both devices -----------------------
+    function setText(name: string, value: string) {
+      root.querySelectorAll<HTMLElement>(`[data-bind="${name}"]`).forEach((el) => {
+        if (el.textContent !== value) el.textContent = value;
+      });
+    }
+
+    function paint() {
+      const m = moments[idx];
+      setText('time', m.time);
+      setText('greet', m.greet);
+      setText('weather', m.weather);
+      setText('title', m.title);
+      setText('side', m.side);
+      setText('note', m.note);
+      if (caption) caption.textContent = m.caption;
+
+      root.querySelectorAll<HTMLButtonElement>('.hd-task').forEach((btn) => {
+        const t = m.tasks[Number(btn.dataset.i)];
+        if (!t) return;
+        btn.setAttribute('aria-pressed', String(t.done));
+        const label = btn.querySelector('.hd-t');
+        if (label) label.textContent = t.label;
+        const st = btn.querySelector<HTMLElement>('.hd-st');
+        if (st) {
+          st.textContent = `+${t.stars} ★`;
+          st.hidden = !t.stars;
+        }
+        const sr = btn.querySelector('.hd-sr');
+        if (sr) sr.textContent = starsText(t.stars);
+      });
+
+      root.querySelectorAll<HTMLElement>('[data-hd-row]').forEach((li, i) => {
+        const r = m.rows[i];
+        if (!r) return;
+        li.classList.toggle('is-hot', !!r.hot);
+        const k = li.querySelector('.hd-k');
+        const v = li.querySelector('.hd-v');
+        if (k) k.textContent = r.key;
+        if (v) v.textContent = r.text;
+      });
+
+      if (ring) {
+        const done = doneOf(m);
+        const all = done === m.tasks.length;
+        ring.textContent = all ? 'All done!' : `${done} of ${m.tasks.length}`;
+        ring.classList.toggle('is-done', all);
+      }
+
+      root.querySelectorAll<HTMLElement>('[data-hd-kid]').forEach((el) => {
+        const k = kids[Number(el.dataset.hdKid)];
+        const n = el.querySelector('[data-hd-stars]');
+        if (k && n) n.textContent = String(k.stars);
+      });
+    }
+
+    // ---- the dial ----------------------------------------------------------
+    function setPhase(i: number, opts: { focus?: boolean; announce?: boolean } = {}) {
+      idx = i;
+      const m = moments[i];
+      root.dataset.phase = m.id;
+      if (hero) hero.dataset.phase = m.id;
+      radios.forEach((r, j) => {
+        const on = j === i;
+        r.setAttribute('aria-checked', String(on));
+        r.tabIndex = on ? 0 : -1;
+        if (on && opts.focus) r.focus();
+      });
+      paint();
+      sky.setOn(m.id === 'bedtime');
+      if (opts.announce !== false) {
+        say(`${m.dial}. The screens show ${m.title}, ${doneOf(m)} of ${m.tasks.length} done.`);
+      }
+    }
+
+    radios.forEach((r, i) =>
+      r.addEventListener('click', () => {
+        stopPlay();
+        if (i !== idx) setPhase(i);
+      }),
+    );
+    root.querySelector('[role="radiogroup"]')?.addEventListener('keydown', (e) => {
+      const ev = e as KeyboardEvent;
+      let next = -1;
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') next = (idx + 1) % moments.length;
+      else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') next = (idx + last) % moments.length;
+      else if (ev.key === 'Home') next = 0;
+      else if (ev.key === 'End') next = last;
+      if (next < 0) return;
+      ev.preventDefault();
+      stopPlay();
+      setPhase(next, { focus: true });
+    });
+
+    // ---- Play the day: walks forward to Bedtime, then stops ---------------
+    // Only ever starts from a press, never by itself.
+    let playTimer = 0;
+    function stopPlay() {
+      if (!playTimer || !play) return;
+      window.clearInterval(playTimer);
+      playTimer = 0;
+      play.textContent = 'Play the day';
+      delete play.dataset.playing;
+    }
+    play?.addEventListener('click', () => {
+      if (playTimer) {
+        stopPlay();
+        return;
+      }
+      play.textContent = 'Pause';
+      play.dataset.playing = '';
+      setPhase(idx === last ? 0 : idx + 1);
+      if (idx === last) {
+        stopPlay();
+        return;
+      }
+      playTimer = window.setInterval(() => {
+        setPhase(idx + 1);
+        if (idx >= last) stopPlay();
+      }, 3400);
+    });
+
+    // ---- ticking a job on either screen ------------------------------------
+    let syncTimer = 0;
+    root.addEventListener('click', (e) => {
+      const btn = (e.target as Element).closest<HTMLButtonElement>('.hd-task');
+      if (!btn) return;
+      stopPlay();
+      const i = Number(btn.dataset.i);
+      const m = moments[idx];
+      const t = m.tasks[i];
+      if (!t) return;
+      const fromPhone = !!btn.closest('.hd-phone');
+      t.done = !t.done;
+      const kid = m.who >= 0 && t.stars ? kids[m.who] : undefined;
+      if (kid) kid.stars += t.done ? t.stars : -t.stars;
+      paint();
+
+      // the copy on the other screen pulses as the change lands
+      const other = root.querySelector<HTMLElement>(
+        `${fromPhone ? '.hd-tablet' : '.hd-phone'} .hd-task[data-i="${i}"]`,
+      );
+      if (other && !reduce) {
+        other.classList.remove('is-landed');
+        void other.offsetWidth;
+        other.classList.add('is-landed');
+      }
+      if (sync) {
+        sync.classList.add('is-on');
+        window.clearTimeout(syncTimer);
+        syncTimer = window.setTimeout(() => sync.classList.remove('is-on'), 1600);
+      }
+
+      const all = m.tasks.every((x) => x.done);
+      if (t.done && kid) flyStar(btn, m.who);
+      if (t.done && all) burst();
+
+      let msg = `${t.label} ${t.done ? 'ticked' : 'unticked'} on the tablet and the phone.`;
+      if (kid) msg += ` ${kid.name} has ${kid.stars} stars.`;
+      if (t.done && all) msg += ' All done!';
+      say(msg);
+    });
+
+    function flyStar(from: HTMLElement, kidIndex: number) {
+      const to = root.querySelector<HTMLElement>(`[data-hd-kid="${kidIndex}"]`);
+      if (!to || reduce) return;
+      to.classList.remove('is-bump');
+      void to.offsetWidth;
+      to.classList.add('is-bump');
+      const a = from.getBoundingClientRect();
+      const b = to.getBoundingClientRect();
+      const s = document.createElement('span');
+      s.className = 'hd-fly';
+      s.textContent = '★';
+      s.setAttribute('aria-hidden', 'true');
+      s.style.left = `${a.left + 10}px`;
+      s.style.top = `${a.top + a.height / 2 - 11}px`;
+      document.body.appendChild(s);
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          s.style.transform = `translate(${b.right - a.left - 34}px, ${b.top - a.top - a.height / 2 + 14}px) scale(.6) rotate(220deg)`;
+          s.style.opacity = '0.2';
+        }),
+      );
+      window.setTimeout(() => s.remove(), 850);
+    }
+
+    function burst() {
+      if (reduce || !tablet) return;
+      const r = tablet.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 3;
+      const cols = ['#ff6b6b', '#ffd166', '#88d9c0', '#7fc8e4', '#c5a3ff'];
+      for (let i = 0; i < 26; i++) {
+        const bit = document.createElement('i');
+        bit.className = 'hd-bit';
+        bit.setAttribute('aria-hidden', 'true');
+        bit.style.background = cols[i % cols.length];
+        bit.style.left = `${x}px`;
+        bit.style.top = `${y}px`;
+        document.body.appendChild(bit);
+        const ang = Math.random() * Math.PI * 2;
+        const dist = 70 + Math.random() * 150;
+        bit.animate(
+          [
+            { transform: 'translate(0, 0) rotate(0)', opacity: 1 },
+            {
+              transform: `translate(${Math.cos(ang) * dist}px, ${Math.sin(ang) * dist + 120}px) rotate(${Math.random() * 720 - 360}deg)`,
+              opacity: 0,
+            },
+          ],
+          { duration: 1100 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)' },
+        ).onfinish = () => bit.remove();
+      }
+    }
+
+    // ---- gentle tilt for a mouse; none for touch or reduced motion --------
+    if (stage && !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      stage.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        stage.style.setProperty('--hd-ry', `${(x * 10 - 6).toFixed(2)}deg`);
+        stage.style.setProperty('--hd-rx', `${(-y * 8 + 4).toFixed(2)}deg`);
+      });
+      stage.addEventListener('pointerleave', () => {
+        stage.style.removeProperty('--hd-ry');
+        stage.style.removeProperty('--hd-rx');
+      });
+    }
+
+    // ---- the bedtime starfield ---------------------------------------------
+    // Twinkles only while Bedtime is chosen and the hero is on screen; with
+    // reduced motion it is drawn once and stays still.
+    const sky = makeSky(hero?.querySelector<HTMLCanvasElement>('[data-hd-sky]') ?? null, reduce);
+
+    // Re-apply the server-rendered moment so state and screen agree.
+    setPhase(0, { announce: false });
+  }
+
+  function makeSky(canvas: HTMLCanvasElement | null, reduce: boolean) {
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return { setOn: (_on: boolean) => {} };
+    let stars: [number, number, number, number][] = [];
+    let on = false;
+    let visible = true;
+    let raf = 0;
+    let w = 0;
+    let h = 0;
+
+    const draw = (t: number) => {
+      ctx.clearRect(0, 0, w, h);
+      for (const [x, y, r, p] of stars) {
+        ctx.globalAlpha = reduce ? 0.7 : 0.35 + 0.5 * (0.5 + 0.5 * Math.sin(t / 900 + p));
+        ctx.fillStyle = p > 5.4 ? '#ffd166' : '#f0e8d6';
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+    const size = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = rect.width;
+      h = rect.height;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.round(Math.min(140, (w * h) / 9000));
+      stars = Array.from({ length: count }, () => [
+        Math.random() * w,
+        Math.random() * h,
+        Math.random() * 1.4 + 0.4,
+        Math.random() * Math.PI * 2,
+      ]);
+      if (on) draw(performance.now());
+    };
+    const loop = (t: number) => {
+      draw(t);
+      raf = requestAnimationFrame(loop);
+    };
+    const update = () => {
+      const run = on && visible && !reduce;
+      if (run && !raf) raf = requestAnimationFrame(loop);
+      if (!run && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
+
+    new ResizeObserver(size).observe(canvas);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries.some((e) => e.isIntersecting);
+        update();
+      }).observe(canvas);
+    }
+
+    return {
+      setOn(next: boolean) {
+        if (next === on) return;
+        on = next;
+        if (on) draw(performance.now());
+        update();
+      },
+    };
+  }
+</script>

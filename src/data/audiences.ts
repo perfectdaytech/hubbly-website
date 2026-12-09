@@ -19,7 +19,7 @@ export const AUDIENCES: Audience[] = [
     blurb: 'The whole week in one glance, and one less thing to hold in your head.',
     accent: 'coral',
     points: [
-      "The 5pm dinner panic, gone: tonight's meal is on the planner, the one tap sends the ingredients to the shopping list.",
+      "The 5pm dinner panic, gone: tonight's meal is on the planner, and one tap sends the ingredients to the shopping list.",
       "Both grown-ups add events to the same calendar from their phones. No more 'I told you about that on Tuesday'.",
       'Swimming every Thursday? Set it to repeat, and the kids see what to bring before they leave the house.',
       'Bring in the calendars you already use: connect Apple iCloud, or paste a calendar link from Google, Outlook, a school or a club.',

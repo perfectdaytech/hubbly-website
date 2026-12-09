@@ -34,7 +34,7 @@ export function softwareApplicationSchema() {
     '@context': ctx,
     '@type': 'SoftwareApplication',
     name: 'Hubbly',
-    operatingSystem: 'Android',
+    operatingSystem: 'Android, iOS',
     applicationCategory: 'LifestyleApplication',
     applicationSubCategory: 'Family organiser',
     description: SITE.description,

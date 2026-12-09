@@ -50,7 +50,7 @@ export const MONTHLY_PLAN: PricingPlan = {
     'Cancel anytime. Your data stays safe until you delete it.',
   ],
   cta: 'Start your free trial',
-  note: 'No card to start the trial. Cancel anytime in Google Play.',
+  note: 'No card to start the trial. Cancel anytime in your app store.',
   trialBonus:
     'Invite friends or connect your calendar during the trial to extend it for free.',
 };
@@ -70,7 +70,7 @@ export const ANNUAL_PLAN: PricingPlan = {
     'Cancel anytime. Your data stays safe until you delete it.',
   ],
   cta: 'Start your free trial',
-  note: 'No card to start the trial. Cancel anytime in Google Play.',
+  note: 'No card to start the trial. Cancel anytime in your app store.',
   trialBonus:
     'Invite friends or connect your calendar during the trial to extend it for free.',
 };

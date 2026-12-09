@@ -70,10 +70,10 @@ After changing the OG image inputs, regenerate it: `node scripts/generate-og.mjs
 ## Before launch: remaining items
 
 Company details, pricing, socials and governing law are all confirmed and wired
-in. One store link remains, pending the app listing going live. Launch is Android
-only, UK first, with no date for iPhone and iPad, so the home page shows only a
-Google Play badge. When iOS ships, add the App Store badge back to
-`src/components/ui/StoreButtons.astro` and set `STORES.ios` / `iosLive`.
+in. Both store links remain, pending the app listings going live. Launch is
+Android and iOS together, UK first (owner decision 2026-12-09), so the home page
+shows both badges with a "Soon" ribbon. On launch day set `androidLive` and
+`iosLive` in `src/data/site.ts` and fill in the App Store URL.
 
 1. **Play Store link**: `STORES.android` points at the expected listing URL
    (`com.perfectday.hubbly`); confirm once the Play listing is live.
@@ -90,7 +90,7 @@ Google Play badge. When iOS ships, add the App Store badge back to
   launch, and the site must not type a saving percentage. Source of truth is the
   app repo's `docs/PRICING.md`. Edit in `src/data/pricing.ts`.
 - **Socials**: `@gethubbly` on Instagram, Facebook and X.
-- **Markets**: UK first, Android only. Other countries are planned, not on
+- **Markets**: UK first, on Android and iOS. Other countries are planned, not on
   sale. Review local law before entering other markets.
 
 ### Decisions already taken

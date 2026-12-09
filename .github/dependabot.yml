@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # The build toolchain (Astro, Vite, Tailwind) and the one browser dependency.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      astro:
+        patterns: ['astro', '@astrojs/*']
+  # The workflow pins actions by commit; this keeps those pins moving.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

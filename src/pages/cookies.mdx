@@ -1,10 +1,10 @@
 ---
 layout: ../layouts/LegalLayout.astro
 title: Cookie Policy
-description: "How cookies work on the Hubbly website. The short version: gethubbly.app sets no cookies at all, and visit statistics are anonymous and cookieless."
+description: "How cookies and similar technologies are used on the Hubbly website. The short version: gethubbly.app sets no cookies and stores nothing on your device, and counts visits with a cookieless analytics script."
 eyebrow: Legal
-updated: 12 June 2026
-intro: "This is a short, honest page. The Hubbly website sets no cookies, stores nothing on your device, and counts visits anonymously."
+updated: 9 December 2026
+intro: "This is a short, honest page. The Hubbly website sets no cookies, stores nothing on your device, and counts visits with a cookieless analytics script."
 ---
 import Callout from '../components/legal/Callout.astro';
 import { COMPANY, CONTACT, SITE } from '@/data/site';
@@ -13,10 +13,10 @@ import { COMPANY, CONTACT, SITE } from '@/data/site';
 
 This Cookie Policy explains how cookies and similar technologies are (and are not) used on the **Hubbly website** at [gethubbly.app]({SITE.url}), operated by {COMPANY.legalName}.
 
-It sits alongside our [Privacy Policy](/privacy), which describes how the Hubbly app handles your family's data more broadly.
+It sits alongside our [Privacy Policy](/privacy), which describes how the Hubbly app and this website handle personal data more broadly.
 
 <Callout type="plain">
-The short version: gethubbly.app sets no cookies and stores nothing on your device. We count visits anonymously, and we can never tell who you are from it.
+The short version: gethubbly.app sets no cookies and stores nothing on your device. We count visits with PostHog, set up to keep its data in the page's memory only, and we never ask who you are.
 </Callout>
 
 ## 2. What cookies are
@@ -26,26 +26,32 @@ A **cookie** is a small text file that a website can store on your device when y
 "Similar technologies" includes things like local storage, pixels and tracking scripts that do a comparable job. Cookies and these technologies are broadly grouped into:
 
 - **Strictly necessary**: needed for the website to load and work, and to keep it secure.
-- **Non-essential**: everything else, such as analytics, personalisation and advertising cookies. These normally require your consent.
+- **Non-essential**: everything else, such as analytics, personalisation and advertising.
 
-## 3. Cookies on the Hubbly website (gethubbly.app)
+## 3. What the Hubbly website (gethubbly.app) uses
 
-The Hubbly marketing website is a simple, static informational site. We have deliberately built it to be **privacy-friendly**:
+The Hubbly marketing website is a simple, static informational site, hosted by **GitHub Pages** (GitHub, Inc.). GitHub processes your internet address to deliver the pages to your browser. The site's fonts and images are served from the site itself, not from a third-party font or image service.
 
-- it sets **no cookies at all**, essential or otherwise, and stores nothing in your browser's local storage;
-- it uses **anonymous, cookieless visit statistics** (PostHog, EU-hosted) to count pages viewed, clicks, scroll depth and where visitors came from. This runs in memory only, identifies nobody, builds no profile, and discards IP addresses; it honours your browser's "Do Not Track" signal;
-- there are **no advertising pixels and no behavioural tracking**: we do not follow you around the web; and
-- there is **no cookie consent banner**, because nothing is stored on your device, so there is nothing to consent to.
+- It sets **no cookies at all**, essential or otherwise.
+- It stores **nothing in your browser**: no local storage and no session storage.
+- It has **no advertising pixels** and no advertising or cross-site tracking.
+- It has **no cookie banner**.
 
-Beyond that, the only technology involved is whatever is **strictly necessary** for our hosting provider to deliver the site securely and reliably to your browser. How the visit statistics work is described in full in our [Privacy Policy](/privacy) (section 12).
+It does use one analytics script, **PostHog**, hosted in the EU. This is exactly how it is set up:
+
+- **When it runs.** The script is fetched from PostHog's EU servers shortly after the page has loaded. If your browser sends the "Do Not Track" signal, analytics stays off for your visit.
+- **Memory only.** PostHog is told to keep its data in the page's memory, not in cookies or local storage, so it is gone when you leave or reload the page. Nothing links one visit to the next.
+- **What it records:** each page you view; how far down the page you scrolled when you leave it; the links and buttons you click, including the text on them; which questions you open in the FAQ; named clicks on our own buttons, such as an app-store or pricing button; the domain of any link that takes you to another site; the page address and the site you came from, including any campaign tags in the link; and your browser, device type and screen size. Your browser hands some of these details to the script when it asks, as it does for any script on a web page.
+- **What it does not do.** It never asks who you are, and it never ties a visit to a name, an email address or a Hubbly household. Session recordings and surveys are switched off.
+- **Your internet address.** PostHog's servers receive it with each request, as any website does. [OWNER TO CONFIRM: whether "Discard client IP data" is on in the PostHog website project, and whether PostHog works out a location from the address and at what level; then describe both here and in privacy section 12]
+
+How we use these statistics, and our lawful basis for them, is set out in our [Privacy Policy](/privacy) (section 12).
 
 ## 4. Cookie table
 
-For full transparency, here is what the website may use. In practice the static site sets no cookies of its own; the analytics described above is cookieless and stores nothing on your device, so it does not appear in this table.
-
 | Name | Provider | Purpose | Type | Expiry |
 |---|---|---|---|---|
-| Host security/delivery token | Website hosting provider | Strictly necessary technology used by our host to serve the site securely and balance traffic. Does not identify or track you. | Strictly necessary | Session, or as set by the host |
+| None. This website sets no cookies. | | | | |
 
 If this ever changes, we will update the table above and this policy.
 
@@ -53,23 +59,23 @@ If this ever changes, we will update the table above and this policy.
 
 It is worth being clear about the difference between the **website** and the **app**:
 
-- The **website** (gethubbly.app) counts visits anonymously and without cookies, as described above.
-- The **Hubbly app** does use two services to help us keep it working well: **Sentry** for crash and error diagnostics, and **PostHog** for product analytics (understanding which features are used). These operate **inside the app**: they are not website cookies, and they are not used for advertising. PostHog is configured to avoid collecting personal information that identifies your family members.
+- The **website** (gethubbly.app) counts visits as described above, without cookies.
+- The **Hubbly app** asks on each device, **"Help us improve Hubbly?"**, and only if you say yes on that device does it send usage data to **PostHog** and crash reports to **Sentry**. That data is labelled with random IDs for the device and your household, not with anyone's name, and never includes what your family types. These are not website cookies, and they are not used for advertising. You can change your answer at any time in **Settings > PIN and privacy**.
 
 How the app handles data, including these two services, is explained in full in our [Privacy Policy](/privacy).
 
 ## 6. Managing cookies
 
-Even though this website does not set non-essential cookies, you are always in control of cookies in general. Most browsers let you:
+You are always in control of cookies in general. Most browsers let you:
 
 - view the cookies stored on your device;
 - block or delete cookies, including those from specific sites; and
 - block third-party or cross-site tracking entirely.
 
-Look in your browser's settings under "Privacy" or "Cookies", for example in Chrome, Safari, Firefox or Edge. Blocking cookies will **not** break the Hubbly website, because it does not rely on non-essential cookies to work.
+Look in your browser's settings under "Privacy" or "Cookies", for example in Chrome, Safari, Firefox or Edge. Blocking cookies will **not** break the Hubbly website, because it does not use any. To keep the website's analytics off, turn on your browser's "Do Not Track" setting, or block scripts from posthog.com.
 
 <Callout type="note">
-Browser settings only affect websites. To manage the app's diagnostics and analytics, or any device permissions, see the [Privacy Policy](/privacy) and your device's own settings.
+Browser settings only affect websites. To manage the app's usage data and crash reports, or any device permissions, use the app's Settings and your device's own settings, as described in the [Privacy Policy](/privacy).
 </Callout>
 
 ## 7. Changes & contact

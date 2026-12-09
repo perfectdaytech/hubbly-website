@@ -8,4 +8,5 @@ chips: ["Weekly plan", "Recipe templates"]
 ---
 
 Plan breakfast, lunch, dinner and snacks for the week from a tap-to-add library
-of family favourites. No more "what's for tea?"
+of family favourites, then send the ingredients to the shopping list in one tap.
+No more "what's for tea?"

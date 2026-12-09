@@ -25,6 +25,6 @@ export const SAFETY_POINTS: SafetyPoint[] = [
   {
     emoji: '🧹',
     title: 'Delete anytime',
-    text: 'Leave your family or wipe everything in a couple of taps. Your data is yours; take it or remove it whenever you like.',
+    text: "Delete your whole family's data from Settings whenever you like. Your data is yours.",
   },
 ];

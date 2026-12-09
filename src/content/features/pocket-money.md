@@ -4,8 +4,9 @@ icon: "💷"
 color: sun
 order: 4
 span: 2
-chips: ["Weekly allowance", "Running balance"]
+chips: ["Daily, weekly or monthly", "Spend, Save & Give jars", "Saving goal"]
 ---
 
-Give each child a weekly allowance with a running balance and a tidy log of
-every top-up and treat. Pocket money without the envelopes.
+Give each child pocket money daily, weekly or monthly, with a running balance
+and a tidy log of every top-up and treat. Split it into Spend, Save and Give
+jars, and set a saving goal to work towards.

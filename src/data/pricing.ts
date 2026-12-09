@@ -1,8 +1,8 @@
 // ============================================================
 // Pricing - subscription model (switched 2026-06-15). One
 // subscription covers the whole household on every device.
-// Founders rate for the first 100 households. Optional one-time
-// cosmetic/content packs on top - never required for any feature.
+// Founders rate for the first 100 households. No packs or extras
+// are sold at launch, so none are mentioned here.
 // Keep in lockstep with the app repo's docs/PRICING.md.
 // ============================================================
 
@@ -31,10 +31,10 @@ export interface PricingPlan {
 }
 
 export const PRICING_NOTE =
-  'Prices in GBP; your app store shows the equivalent in your local currency. Optional extras (looks, quote packs and other one-time packs from £0.99, or the £6.99 everything bundle) are cosmetic treats - every family feature above is included in the subscription.';
+  'Prices are in GBP and include VAT. Launching first in the UK; other countries will follow. One subscription covers every family feature.';
 
 export const FOUNDERS_LINE =
-  'Founding families - the first 100 households - pay £2.99/month or £29.99/year and keep that rate for as long as they stay subscribed. They also get every pack, free, forever.';
+  'Founding families (the first 100 households) pay £2.99/month or £29.99/year and keep that rate for as long as they stay subscribed.';
 
 export const MONTHLY_PLAN: PricingPlan = {
   id: 'monthly',
@@ -47,10 +47,12 @@ export const MONTHLY_PLAN: PricingPlan = {
     'Every family feature, no paywalls inside',
     'The kitchen tablet and everyone\'s phones (5 devices included)',
     'Works offline, syncs in real time',
-    'Cancel anytime - your data stays safe for 30 days',
+    'Cancel anytime. Your data stays safe until you delete it.',
   ],
   cta: 'Start your free trial',
-  note: 'No card to start the trial. Cancel anytime in your app store.',
+  note: 'No card to start the trial. Cancel anytime in Google Play.',
+  trialBonus:
+    'Invite friends or connect your calendar during the trial to extend it for free.',
 };
 
 export const ANNUAL_PLAN: PricingPlan = {
@@ -59,16 +61,16 @@ export const ANNUAL_PLAN: PricingPlan = {
   trialLabel: 'Free for 30 days, then',
   price: '£44.99',
   period: '/year',
-  badge: 'Save 25%',
+  badge: 'Best value',
   tagline: 'The same Hubbly, two months cheaper.',
   features: [
     'Everything in Monthly',
     'Works out at about £3.75 a month',
     'One payment covers the whole year',
-    'Cancel anytime - your data stays safe for 30 days',
+    'Cancel anytime. Your data stays safe until you delete it.',
   ],
   cta: 'Start your free trial',
-  note: 'No card to start the trial. Cancel anytime in your app store.',
+  note: 'No card to start the trial. Cancel anytime in Google Play.',
   trialBonus:
     'Invite friends or connect your calendar during the trial to extend it for free.',
 };

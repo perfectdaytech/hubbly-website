@@ -2,7 +2,8 @@
 // Content collections. Adding a feature or an FAQ is one Markdown
 // file with frontmatter — no code change needed.
 // ============================================================
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 /** Brand palette tokens a feature card may be themed with. */

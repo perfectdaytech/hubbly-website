@@ -2,8 +2,8 @@
 title: Timers
 icon: "⏱️"
 color: navy
-order: 11
-span: 2
+order: 17
+span: 3
 chips: ["Quick presets", "Floating timer"]
 ---
 

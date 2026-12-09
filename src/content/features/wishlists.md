@@ -2,8 +2,8 @@
 title: Wishlists
 icon: "🎁"
 color: coral
-order: 14
-span: 2
+order: 19
+span: 4
 chips: ["Birthday & Christmas lists", "Claim with stars"]
 ---
 

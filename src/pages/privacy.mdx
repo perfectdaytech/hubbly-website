@@ -1,275 +1,306 @@
 ---
 layout: ../layouts/LegalLayout.astro
 title: Privacy Policy
-description: "How Hubbly collects, uses and protects your family's data, written in plain English, covering UK & EU GDPR, CCPA and children's privacy."
+description: "How Hubbly collects, uses and protects your family's data, written in plain English: what we keep, who we share it with, how long we keep it, and how to delete it."
 eyebrow: Legal
-updated: 5 July 2026
+updated: 9 December 2026
 intro: "Hubbly is a family organiser, so we take your family's privacy seriously. This policy explains, in plain English, what data Hubbly handles, why, and the choices and rights you have."
 ---
 import Callout from '../components/legal/Callout.astro';
 import { COMPANY, CONTACT, REGULATOR, SITE } from '@/data/site';
 
+<Callout type="plain" title="The short version">
+
+- Hubbly is a family organiser for parents. Children never need an email address or a password, and a parent decides what is entered about them.
+- We collect what Hubbly needs to work. There are no ads in Hubbly, and we never sell your data.
+- Your household's data is stored with Google Firebase in London, UK.
+- Medicines and children's daily mood check-ins are health data. We keep them only with a parent's explicit consent, and withdrawing that consent deletes them.
+- Usage data and crash reports stay off on each device until you say yes on that device.
+- You can delete your whole household at any time in the app: **Settings > PIN and privacy > Delete family**. If you no longer have the app, see [gethubbly.app/delete-account](/delete-account).
+
+</Callout>
+
 ## 1. Introduction & who we are
 
-This Privacy Policy explains how {COMPANY.legalName} ("Hubbly", "we", "us" or "our") handles personal data when you use the **Hubbly** mobile app and visit our website at [gethubbly.app]({SITE.url}).
+Hubbly is a family organiser app: one shared space for a household's calendar, routines, meals, lists and more, kept in sync on every phone and tablet in the home. It is made by **{COMPANY.legalName}** ("Hubbly", "we", "us" or "our"), a company registered in {COMPANY.jurisdiction} (company number {COMPANY.registrationNumber}), with a registered office at {COMPANY.registeredAddress}.
 
-Hubbly is a happy little home for your family's day: routines and chores, a shared calendar, meal planning, lists, wishlists, a trip planner, sticky notes, timers, weather, reading logs, medication reminders and a star-based reward system. It is designed to run on a kitchen tablet and on family members' phones, with everything kept in step across them.
+{COMPANY.legalName} is the **data controller** for the personal data described in this policy. It covers the Hubbly app and this website, [gethubbly.app]({SITE.url}).
 
-{COMPANY.legalName} is the **data controller** for the personal data described in this policy. We are a company registered in {COMPANY.jurisdiction} (company number {COMPANY.registrationNumber}), with a registered office at {COMPANY.registeredAddress}.
-
-This policy covers both the Hubbly app and the Hubbly website. Where the app links out to a third party (for example an app store or a website you save to your wishlist), that third party's own privacy policy applies.
-
-<Callout type="plain">
-Hubbly keeps a copy of your family's information on your device, so it stays fast and works offline, and syncs it to a secure cloud database so it stays in step across your family's devices. We are the company responsible for the app, and this page explains exactly what we do, and don't do, with your data.
-</Callout>
+Hubbly is built around a **household**. Every device that joins your household shares the same data, so most of what this policy describes belongs to the household rather than to one person. The person who sets the household up, normally a parent, decides which devices join it.
 
 ## 2. What data we collect
 
-Almost everything you put into Hubbly is content **you and your family choose to enter**. Hubbly keeps it on your device so the app works offline, and syncs it to your family's private space in our cloud database so it stays consistent across your family's devices. The categories below describe what the app handles.
+### Your household's content
 
-### Family and household content
+What you and your family enter in Hubbly, so it can be shown on every device in your household:
 
-- **Family members**: names, emoji, colours, and whether a member is a parent or a pet.
-- **Tasks, routines and rewards**: task and routine definitions, daily completions, **star** balances, streaks, the reward shop, and **star investments**.
-- **Calendar**: events (title, date, time, members, category, repeat rules, reminders, travel buffers), **birthdays**, and any calendars you import by file or live URL subscription.
-- **Meals**: your weekly meal plan, meal templates (names, ingredients, methods) and any occasions you plan (menus, prep checklists and guest names).
-- **Lists**: shopping lists, to-do lists and any custom lists and their items.
-- **Trips**: trip planning details such as destinations, dates, members, notes, budgets and packing checklists.
-- **Notes**: sticky-note text, colours and author names.
-- **Pocket money**: optional allowance settings, balances and adjustment logs.
-- **Reading**: optional reading targets, logged reading (words, pages, chapters or books) and finished books with their titles and authors.
-- **Wishlist**: wishes including titles, emoji, cost, star cost, occasion and any web links you add.
+- **The people in your household:** each person's name, emoji and colour, whether they are a parent or a child, and the birthdays you add (the year is optional).
+- **Everyday content:** calendar events, routines and tasks, stars and rewards, wishes, pocket-money balances, meals and recipes, shopping and other lists, to-dos, notes, polls, trips and packing lists, occasions and their guest lists, goals, habits, reading logs and water glasses.
+- **Pets**, if you add them: the details you choose to enter, which can include their vet, insurer and policy number, microchip number and an emergency contact. A vet's or an emergency contact's details are about another person, so only add them if you are happy to keep them in Hubbly.
+- **Settings:** for example your household's name, whether a PIN protects Settings, which screens each person sees, and reminder times.
 
-### Sensitive ("special category") data
+### Health information (special category data)
 
-- **Medications ⚠️**: for any family member you choose, medication names, doses, schedules, last-dose timestamps and a medication log. **This is health data**, a special category of personal data under data protection law.
-- **Moods ⚠️**: an optional daily mood emoji for a child. Because it can reveal information about a person's wellbeing, we treat this as sensitive too.
+Two features hold health data. We keep it only with explicit consent, given by a parent or guardian. Section 4 explains how that consent works.
 
-You are never required to use the medication or mood features. They exist only because some families find them useful.
+- **Medicines:** for a person in your household, the medicine's name, the dose, how often it is taken, reminder times, when the last dose was given, and a log of the doses given each day.
+- **Daily mood check-ins:** for a child, the one face they tap each day to say how their day went.
 
-### Security and device data
+### Your weather location
 
-- **PIN**: the 4-digit PIN that protects the Settings screen. It is stored within the app's local data on the device. It is not encrypted separately beyond the protection your device's operating system provides.
-- **Photos**: images you add for the kitchen-display screensaver. These are resized and stored in the app's private folder on the device.
-- **Approximate location**: the weather location you choose (place name, latitude, longitude and country code). It is stored on the device so weather works offline and is sent only to our weather provider to fetch a forecast (see section 6). When you **search for a place** (for example to set your weather location), the text you type is sent via our server to Google Places to return suggestions; the searches themselves are not stored.
-- **Push notification token**: if you enable notifications, each of your family's devices is issued a **push token** (a device identifier issued by Google) so that cross-device notifications can reach it. The token is stored per device, linked to your family, and is deleted when the device is removed from the family or the family is deleted.
-- **Device information**: a randomly generated device identifier, the device's role or label, and app settings such as sound and notification toggles and onboarding flags.
-- **Sync identifiers**: to sync your family's data across devices, an **anonymous Firebase user ID**, a **family identifier**, and a **6-digit family join code**.
-- **Optional recovery sign-in**: if you choose to link a **Google or Apple sign-in** to your family, the linked **email address** is stored with your family record and is used only to label the link and to restore your family's data if every device is lost. Hubbly works fully without it.
+If you set a weather location, either by searching for a place or by tapping **Use my location**, we store the place name, its latitude and longitude, and its country code **in your household's synced data**, so that every device in your household shows the same local weather. It is kept on our servers as well as on your devices. On Android, Hubbly can only ask for your **approximate** location, never your precise location, and never in the background. To fetch the forecast, our servers send the coordinates, rounded to an area about 11 km across, to our weather provider, Open-Meteo (section 6). The words you type when you search for a weather place also go to Open-Meteo, from our servers. When you tap **Use my location**, your phone's built-in place-name service (on Android, provided by Google) also turns the coordinates into a place name.
 
-### Connected calendars
+### Devices and sign-in
 
-Connecting an external calendar is **optional** and stays off until you set it up. It lets that calendar's events appear, read-only, on your family calendar.
+- Each device signs in to Hubbly automatically with a **random, anonymous account**. You do not need to give a name, email address or phone number to use Hubbly.
+- For each device in your household we keep the name you give it (for example "Kitchen tablet"), whether it is a phone or a kitchen tablet, when it joined and when it was last used.
+- If you allow notifications on a device, we keep that device's **push notification token**, so the rest of your household can send it alerts.
+- **Optional recovery account.** If you link a Google account, a Microsoft account (where the app offers it) or an email address (we email you a 6-digit code to prove it is yours), we keep that **email address**, which kind of account it is and, for Google or Microsoft, that account's ID number there, so you can get your household back on a new or reset device. We do not keep your name or photo from Google or Microsoft.
+- If you subscribe after linking a recovery account, we keep that email address with the purchase. Straight after you subscribe, we ask whether you would like occasional Hubbly tips and offers by email. If you answer **"Yes, keep me posted"**, we record that choice (see section 5).
 
-- **Google Calendar and Outlook**: if you connect a Google or Microsoft account, the provider asks you to grant Hubbly **read-only** access to your calendars. For the calendars you choose, Hubbly keeps each event's **title, date and time, end date, all-day flag and location**, covering roughly one month back and one year ahead. Hubbly never changes, adds or deletes anything in your connected calendar, and does not store event guests, descriptions or attachments.
-- **The connection credential**: to keep a connected calendar up to date, Google or Microsoft issues a long-lived access credential (a "refresh token"). Hubbly stores this **only on our server**, inside our Firebase backend; it is never placed on a device, and no app or device can read it. The connected account's **email address** is stored so the calendar can be labelled for you.
-- **Calendar links**: you can also add a calendar by its iCal/ICS file or web link, which needs no sign-in.
+### Connected calendars (optional)
 
-Hubbly uses what it reads from a connected calendar only to show those events on your family calendar. We do not use it for advertising and we do not sell it. Hubbly's use of information received from Google APIs follows the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including its Limited Use requirements, and its use of information received from Microsoft APIs follows Microsoft's API terms of use.
+If you connect a calendar (in **Calendar > Calendar settings**), we keep:
 
-### Diagnostics and analytics
+- **Google (where the app offers it) or Outlook:** a token that lets our servers read your calendars (read-only), the account's email address, and the calendars you picked.
+- **Apple iCloud, or another CalDAV calendar:** your Apple ID (or username) and the app-specific password you create for Hubbly.
+- **A calendar link you paste:** the link.
 
-- **Crash and error data** via **Sentry**: technical information about crashes and errors (for example error messages, a stack trace, app version, device model and operating system version) so we can find and fix bugs.
-- **Product analytics** via **PostHog**: information about how Hubbly's features are used (for example which screens are opened) so we can understand what to improve. PostHog is configured to avoid collecting personal information that identifies your family members, and is never used for advertising.
+The token, the app-specific password and the calendar link are held **only on our servers**, never on your devices, and are stored encrypted. The account's email address (or Apple ID or username) and the names of the calendars you picked are shown on your household's devices, so you can see what is connected. Our servers then fetch the events in those calendars, from about a month ago to a year ahead: each event's title, time, location, description and colour. The events are stored with your household's data and shown on your household's devices. Hubbly does not change, add or delete anything in a connected calendar.
 
-### What we do **not** collect
+### Purchases
 
-- No email address or password is required to use Hubbly; your Hubbly account is anonymous by default. (Linking a Google or Apple sign-in for recovery, and connecting an external calendar, are optional and covered above.)
-- No advertising identifiers and no advertising profiles.
-- No access to your microphone or your contacts.
-- No background location and no precise, continuous location tracking.
+You subscribe and buy through **Google Play**. We receive the purchase record (which product, when, and whether it is still active), linked to your device's random account. We never see your card or payment details.
+
+### Usage data and crash reports (only if you say yes)
+
+When you set Hubbly up on a device, it asks **"Help us improve Hubbly?"**. Only if you say yes on that device do we collect:
+
+- **Usage data**, through PostHog: which screens are opened and which features are used, as counts and yes/no flags. Never names, titles, notes, photos or anything your family types. This does include the fact that a feature was used, the medicines and mood features included, but never what was entered. Each event also carries basic device details: the phone's make and model, its Android version, the app version, and the phone's language and time zone. PostHog also receives the internet address the data comes from. Each install has a random ID, and its events are grouped under your household's random ID. So this data is **pseudonymous, not anonymous**: it does not tell us who you are, but it does tell us that several events came from the same household.
+- **Where you found Hubbly** (Android only): once per install, the campaign labels of the Google Play link you installed from (source, medium, campaign, content and term). Advertising click identifiers in that link are removed on your phone and never sent.
+- **Crash reports**, through Sentry: technical details when something goes wrong, such as the error and where in the app it happened. Each report carries your household's random ID, so that we can match it to an email you send us. Never your family's content.
+
+You can change your answer at any time in **Settings > PIN and privacy**, with the **Share usage data and crash reports** switch. Saying no stops both.
+
+### Support emails
+
+If you email us, we receive what you send. The app's **Contact support** button writes the start of the email for you, with your app version, phone model and Android version, language, time zone and your household ID. You see all of it before you send it, and nothing is sent unless you send the email yourself.
+
+### What we do not collect
+
+- Your **precise** location, or your location in the background.
+- Your contacts, your phone's own calendar app, your microphone, or your text messages.
+- **Your photos.** Screensaver photos and pet photos stay on the device you added them on and are never uploaded. You pick them with your phone's own photo picker, so Hubbly never gets access to your whole photo library. When you scan a recipe or a poster with the camera, the text is read on your phone by Google's ML Kit and the photo is not uploaded. ML Kit sends Google some diagnostic and usage information about the scanning feature itself, such as how well it performed; this does not include your photo or the text.
+- An advertising ID. Hubbly has no ads and no advertising or tracking tools.
 
 <Callout type="plain">
-Most of what Hubbly "knows" is simply what your family typed in (chores, meals, events and so on). It is kept on your device and synced to your family's private space in our cloud so every device stays in step. Beyond that, the data that leaves the app is crash and usage diagnostics (Sentry and PostHog), a weather lookup, and any external calendar you connect. There are no ads and no advertising profiles.
+Most of what Hubbly holds is what your family typed in, kept on your devices and on our servers so every device stays in step. Beyond that: a weather lookup, any calendar you connect, a recovery email if you add one, and usage data and crash reports only from devices that said yes. There are no ads and no advertising profiles.
 </Callout>
 
 ## 3. How we collect it
 
-We collect data in four ways:
-
-- **Directly from you**. Everything your family types into Hubbly: members, tasks, events, meals, lists, trips, notes, reading logs, medications, moods, the PIN and so on.
-- **Automatically**. Crash and error diagnostics (Sentry) and product analytics (PostHog) are generated as you use the app, along with basic device and app-version information needed to make sense of them.
-- **From your device, with your permission**. Your operating system will ask you to allow access before Hubbly can use your **approximate location** (for weather), your **photo library** (to pick screensaver photos) or send **notifications** (event and medication reminders). You can grant or refuse each of these, and change your mind later in your device settings.
-- **From a service you connect, with your permission**. If you connect an external calendar such as Google Calendar or Outlook, you authorise Hubbly to read it, and Hubbly then receives the events from the calendars you pick. You can disconnect a calendar at any time (see section 9). Likewise, if you link a Google or Apple sign-in for recovery, the provider tells us the linked email address.
-
-<Callout type="plain">
-You are in control of the most sensitive permissions: location, photos and notifications all require your say-so, and you can switch them off at any time in your phone or tablet's settings.
-</Callout>
+- **From you and your household,** when you enter something in the app.
+- **From your device, when you allow it:** your approximate location (only when you tap **Use my location**), notifications and the camera (only when you scan something).
+- **From services you choose to connect:** the email address Google or Microsoft confirms when you link a recovery account, and the events in calendars you connect.
+- **From Google Play and RevenueCat,** about purchases.
+- **Automatically, only if you said yes on that device:** usage data and crash reports.
 
 ## 4. Lawful basis for processing
 
 Under the UK GDPR and the EU GDPR, we must have a lawful basis for each thing we do with personal data. We rely on the following.
 
-- **Performance of a contract (Article 6(1)(b))**: to provide Hubbly itself, storing your family's content, running sync between your devices, and giving you the features you signed up for.
-- **Legitimate interests (Article 6(1)(f))**: to keep Hubbly secure, to diagnose crashes (Sentry) and to understand feature usage so we can improve the app (PostHog). We have weighed these interests against your rights: the data involved is limited and is not used to build advertising profiles or to make decisions about individuals, and you can object at any time (see section 10).
-- **Consent (Article 6(1)(a))**: for the device permissions you grant (approximate location, photo-library access and notifications), for connecting an external calendar such as Google Calendar or Outlook, and for linking an optional Google or Apple sign-in for recovery. You can withdraw consent at any time by changing the relevant device setting, removing a connected calendar or unlinking the sign-in.
-- **Legal obligation (Article 6(1)(c))**: where we must process data to comply with the law, for example responding to a valid legal request or meeting our own legal duties.
+- **Performance of a contract (Article 6(1)(b))** to provide Hubbly: syncing your household's content between devices, weather, connected calendars, reminders and notifications, account recovery and purchases. Your phone's own permission prompts (location, notifications, camera) are how you choose whether Hubbly may use those parts of your device; they are not the lawful basis.
+- **Consent (Article 6(1)(a))** for usage data, crash reports and where you found Hubbly, and for marketing emails if you said yes to them after subscribing or turned on **Tips & offers emails** in Settings. You can withdraw it at any time.
+- **Explicit consent (Article 9(2)(a))** for medicines and for children's daily mood check-ins (below).
+- **Legitimate interests (Article 6(1)(f))** to keep Hubbly secure and prevent abuse (for example limiting how often codes can be requested, and checking that requests come from the genuine Hubbly app), to tell you before we delete a household's data, and to keep a record that a deletion took place.
+- **Legal obligation (Article 6(1)(c))** for purchase records we must keep for tax and accounting, and to respond to valid legal requests.
 
-### Special category data (health and moods)
+### Special category data: medicines
 
-Medication data is **health data**, and moods are sensitive, so they need an additional condition under **Article 9** of the UK/EU GDPR. Our basis is your **explicit consent (Article 9(2)(a))**: you choose whether to use these features, and you enter the information yourself, for your own family's use, on your own device. If you do not want us to process this data, simply do not use the medication and mood features, and you can delete that data within the app at any time.
+- **When we ask.** The first time a medicine is added for a person in your household. We never ask for a pet's medicine. A household that already had medicines for people before we started asking is asked the next time it opens the Medicines screen.
+- **Who gives it.** For a child, the parent or guardian adding the medicine. If you add medicines for another adult, they must agree first. If your household uses a Settings PIN, agreeing needs the PIN.
+- **What we store and why.** The medicine, the dose, reminder times and a log of the doses given, to remind you when a dose is due and to keep track of doses across your family's devices. It is visible only on your household's devices, stored with Google Firebase in London, UK, and never used for advertising or sold.
+- **What we keep as a record.** When consent was given or withdrawn, the version of the wording it was given to, and which of your devices recorded it. If the wording changes in a way that matters, we ask again.
+- **How to withdraw.** In the app: **Settings > PIN and privacy > Medicine information consent > Withdraw consent**. Or email us at [{CONTACT.privacy}](mailto:{CONTACT.privacy}). Withdrawing deletes every person's medicines and their whole dose history from all of your household's devices and from our database. Pets' medicines are not affected. In the app it needs an internet connection, so that every copy can be deleted. If your household's access has ended, the subscribe screen shows **Withdraw health consent**, which opens Hubbly for a day, once, so you can do it; after that, email us and we will open it for you in the same way.
+- **Backups.** Deleted data can remain in our backups until they expire, for up to 98 days (section 9).
+
+### Special category data: children's daily mood check-ins
+
+- **Off until a parent turns it on,** separately for each child: **the child's page > ⋯ > Page sections > Mood check-in**. Turning it on asks for the parent's or guardian's explicit consent for that child. If your household uses a Settings PIN, agreeing needs the PIN. It is never offered for a pet.
+- **What we keep.** One face a day, the one the child taps. Everyone using your household's devices can see it, including on the family dashboard, and a 30-day pattern appears in the child's History. The child's mood card tells them that their family can see it. It is stored with Google Firebase in London, UK, and never used for advertising or sold.
+- **What we keep as a record.** As for medicines: when consent was given or withdrawn, the version of the wording, and which of your devices recorded it.
+- **Switching it off is not withdrawing.** Switching the check-in off only hides it; the history stays until you withdraw.
+- **How to withdraw.** **The child's page > ⋯ > Page sections > Withdraw consent and delete mood history**, or email us at [{CONTACT.privacy}](mailto:{CONTACT.privacy}). Withdrawing deletes that child's whole mood history from all of your household's devices and from our database. Other children's check-ins are not affected. While access has ended, the same **Withdraw health consent** link as for medicines applies.
+- **Mood check-ins from before we asked.** If your household logged check-ins before we started asking (October 2026), they are hidden everywhere and kept until a parent either turns check-ins on for that child, which keeps them, or chooses **Delete mood history**, which deletes them.
+- **Backups.** As for medicines, up to 98 days.
 
 <Callout type="plain">
-We only ever process your data for a reason the law recognises, mainly to run the app for you. Health and mood information gets extra protection: it is only handled because you actively chose to use those features.
+We process your data mainly to run Hubbly for you. Health information gets extra protection: we keep it only with a parent's explicit consent, and withdrawing that consent deletes it. Usage data and crash reports are only collected from devices that said yes.
 </Callout>
 
 ## 5. How we use your data
 
-We use the data described above to:
+- **To run Hubbly:** show your household's content on all of your household's devices and keep it in sync.
+- **For reminders and alerts:** reminders for medicines, events and routines are scheduled on your device. Alerts between your household's devices (for example "Ada claimed a wish", or the first few items someone added to a shared list) go through Google's push service and carry a short line of household activity, such as a person's name and what happened, never health information.
+- **For weather, place search and calendars,** through the providers in section 6.
+- **To let you recover your household** on a new device, if you linked a recovery account.
+- **To manage your subscription.**
+- **To send service emails:** sign-in codes and, once automatic deletion is switched on (section 9), a notice before your household's data is deleted after its access ends.
+- **To keep Hubbly secure** and prevent abuse.
+- **To fix bugs and improve Hubbly,** only from devices that said yes to usage data and crash reports.
+- **Marketing emails,** only if you answered "Yes, keep me posted" when we asked after you subscribed, or turned on **Tips & offers emails** in Settings > PIN and privacy. You can turn them off at any time with the same switch, on any of your household's devices that shows it. Every such email will also have an unsubscribe link, and you can email us to stop them.
+- **To meet legal obligations:** comply with applicable law and respond to valid legal requests.
 
-- **Run Hubbly and sync it**: store your family's content and mirror it securely to your family's private space so it stays consistent across your devices.
-- **Send reminders and updates**: generate event and medication reminders as local notifications on your device, and deliver **cross-device notifications** (for example, letting your phone know about a change made on the kitchen tablet) via Google's Firebase Cloud Messaging.
-- **Improve and fix the app**: use Sentry to detect and resolve crashes and errors, and PostHog to understand which features are used so we can make Hubbly better.
-- **Provide support**: respond to questions and help you when you contact us.
-- **Keep Hubbly secure**: protect against unauthorised access, abuse and technical problems.
-- **Meet legal obligations**: comply with applicable law and respond to valid legal requests.
-
-We do **not** use your data for advertising, we do **not** sell it, and we do **not** profile your family members.
-
-<Callout type="plain">
-Your data is used to run Hubbly for you and to make it work better, nothing more. It is never sold or used to target you with ads.
-</Callout>
+We do **not** sell your data, show ads, build advertising profiles, profile children, or make decisions about you by automated means that have legal or similar effects.
 
 ## 6. Who we share it with
 
-We do not sell your personal data and we never share it with advertisers. We do use a small number of carefully chosen service providers ("processors") that handle data on our behalf, strictly to provide the service.
+We use the service providers below to run Hubbly. Each processes data on our instructions and only to provide its service to us, except Google Places: for place searches, Google's own terms make it an independent controller of what it receives, which is only the words you type, sent from our servers with nothing that identifies you.
 
-| Provider | What they do | What they receive |
+| Provider | What it receives | Where |
 |---|---|---|
-| **Firebase / Google** (Google LLC): Authentication, Cloud Firestore, Cloud Functions | Anonymous sign-in and hosting/syncing your family dataset. Firestore is set up in a European region, and our backend functions run in London (`europe-west2`). | Your family's content and an anonymous user ID, synced so it stays in step across your devices. |
-| **Google Calendar API** (Google LLC) | Provides events from any Google calendars you choose to connect, read-only; Hubbly cannot change your Google Calendar. | A read-only, authorised request for your calendar list and event details, sent only if you connect a Google calendar. |
-| **Microsoft Graph API** (Microsoft Corporation) | Provides events from any Outlook calendars you choose to connect, read-only; Hubbly cannot change your Outlook calendar. | A read-only, authorised request for your calendar list and event details, sent only if you connect an Outlook calendar. |
-| **Firebase Cloud Messaging** (Google LLC) | Delivers cross-device notifications to your family's devices, as our processor. | A per-device push token and the content of the notification being delivered. Tokens are deleted when a device is removed or the family is deleted. |
-| **Google Places API** (Google LLC) | Returns place suggestions when you search for a location, for example when setting your weather location. Requests go via our server. | The text of your place search, used only to return suggestions; searches are not stored. |
-| **RevenueCat** (RevenueCat, Inc.) | Verifies and manages your subscription and any one-time packs so they unlock Hubbly for your household. | An anonymous app identifier and purchase information from your app store (product, price, currency, date). Never your card details. |
-| **Open-Meteo** | Provides weather forecasts. Requests go via our server, which caches one shared forecast per local area so many families share a single lookup. | Approximate coordinates (latitude/longitude) for a forecast lookup only; no account or personal identifier accompanies the request. |
-| **Sentry** (Functional Software, Inc.) | Crash and error diagnostics. | Technical crash/error data and basic device and app-version information. |
-| **PostHog** (PostHog Inc.) | Product analytics for the app, and anonymous, cookieless visit statistics for the website (both EU-hosted). | App: limited usage events, configured to avoid personal information identifying family members. Website: anonymous pageviews, clicks, scroll depth and referrers; no cookies, IP addresses discarded (see section 12). |
-| **Expo / EAS** (650 Industries) | Build and delivery infrastructure for the app. | Build-time data only; not your family content. |
-| **Google Play / Apple App Store** | App distribution, downloads, updates and any in-app purchases. | Download, device and (where applicable) purchase information governed by their own privacy policies. |
+| **Google Cloud and Firebase** (Google) | Everything Hubbly syncs: your household's content, health information, weather location, device and sign-in records, and connected-calendar credentials. Also: delivering push notifications (Firebase Cloud Messaging), app-integrity checks that help show requests come from the genuine Hubbly app (Firebase App Check with Google Play Integrity), and the keys that encrypt stored calendar credentials (Cloud Key Management). | Household data stored in London, UK. Sign-in accounts, push delivery and app checks are Google global services and may be processed in the US. |
+| **Google Places** (Google) | The words you type when you search for a place for an event, trip or occasion. Not your location. | US and worldwide |
+| **Open-Meteo** (OpenMeteo GmbH) | Your weather location, rounded to an area about 11 km across, and the words you type when you search for a weather place. No account or identifier. | Switzerland |
+| **Resend** | Your email address and the email we send you: sign-in codes and, once automatic deletion is switched on, deletion notices. | US |
+| **RevenueCat** | Purchase records, linked to your device's random account. | US |
+| **Sentry** (only if you said yes) | Crash reports. | EU (Germany) |
+| **Google ML Kit** (only when you scan with the camera) | Diagnostic and usage information about the scanning feature. Not your photo or the text. | US and worldwide |
+| **PostHog** (only if you said yes) | Usage data and where you found Hubbly, with basic device details and the internet address it comes from. | EU |
+| **Google or Microsoft** (only if you use them) | Sign-in: they confirm your email address to us. Calendars: our servers read the calendars you connected. | US and worldwide |
+| **Apple iCloud, or your CalDAV provider** (only if you connect one) | Your Apple ID (or username) and app-specific password, sent from our servers each time they read your calendar. | Apple: US |
+| **The host of a calendar link you paste** | A request from our servers for that link. | Wherever it is hosted |
+| **GitHub Pages** (GitHub, Inc.) | Hosts this website. It processes your internet address to deliver the pages. Not used by the app. | US |
+| **PostHog** (website) | Cookieless visit statistics for this website, with no name or account attached (section 12). | EU |
 
-Each provider acts under a contract that requires them to protect the data and to use it only for the purposes we specify. We may also disclose data where we are legally required to, or to protect the rights, safety or property of Hubbly, our users or others.
+**Google Play.** When you subscribe, you pay Google Play under Google's own terms and privacy policy. Google is responsible for that payment information.
+
+**Google user data.** If you connect a Google Calendar, Hubbly asks Google for **read-only** access to your calendars. We use it only to show events from the calendars you choose on your household's Hubbly calendar, on your household's devices. The access token is held only on our servers. We do not use Google user data for advertising, we do not sell it, and we do not use it to train artificial intelligence or machine-learning models. People at Hubbly do not read it, except with your permission when you ask us for help, where it is needed for security, or where the law requires it. We transfer it only to provide this feature, to Google Firebase, which stores your household's data. Disconnecting the account (**Calendar > Calendar settings**, tap the calendar, then **Disconnect Google account**) removes its events from Hubbly, deletes the stored token and revokes Hubbly's access at Google. If you link a Google account for recovery, we receive your email address from Google and keep only that.
+
+Hubbly's use and transfer to any other app of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
+
+**Microsoft user data.** If you connect an Outlook calendar, Hubbly asks Microsoft for read-only access to your calendars and uses it only to show those events on your household's devices. Disconnecting deletes the stored token and the events from Hubbly. To remove Hubbly from your Microsoft account's list of connected apps as well, remove it in your Microsoft account's app permissions.
+
+**Other disclosures.** We may disclose data if the law requires it, or to protect the safety of our users. If {COMPANY.legalName} were ever sold or merged, your data would pass to the new owner under this policy, and we would tell you first.
 
 <Callout type="plain">
-We work with a handful of trusted suppliers, mainly Google's Firebase for sync and notifications, plus Open-Meteo for weather, Google Places for place search, Sentry and PostHog for diagnostics, RevenueCat for the subscription and packs, and the Google or Microsoft calendar APIs if you connect a calendar. We never sell your data and there are no advertisers in the picture.
+Google's Firebase stores and syncs your household's data. A few other providers each get only what they need: Open-Meteo for weather, Google Places for place search, Resend for sign-in emails, RevenueCat for purchases, Sentry and PostHog only from devices that said yes, and your calendar provider if you connect one. We never sell your data and there are no advertisers in the picture.
 </Callout>
 
 ## 7. Children's data
 
-Hubbly is designed to be **used by whole families, including children, but it has no child accounts**. A parent or guardian, who must be **18 or over**, sets up Hubbly, creates the family and controls all of its content and settings. Children do not log in, do not create accounts, and do not provide data directly to us. The "kid view", star widgets and routines are surfaces a parent sets up; they are not authenticated accounts.
+Hubbly is designed for **parents** and is **not designed for children under 13**. Children never need an email address or a password. A parent or guardian sets up the household, decides which devices join it, adds each child's details, and can protect Settings with a PIN. Children use Hubbly on a device their parent has set up: they tick off their routines and, only if a parent has agreed for that child, tap a daily mood face. A teenager may use Hubbly on their own phone once a parent has invited that phone into the household. Like every device, that phone signs in with its own random, anonymous account.
 
-- **United States (COPPA)**: because Hubbly does not knowingly collect personal information directly from children online and is set up and controlled by a parent or guardian, the parent controls what information about a child is entered. We do not show children advertising or use children's data for marketing.
-- **European Union (GDPR, Article 8)**: the account holder is an adult who provides any consent required, including the explicit consent for special category data such as a child's medication or mood entries.
-- **United Kingdom, Age Appropriate Design Code ("Children's Code")**: we have designed Hubbly with children's best interests in mind: there is **no profiling of children**, **no behavioural advertising** and **no marketing to children**, and a family's data is kept private to that family, used only to run Hubbly for them. PostHog analytics are configured to avoid collecting personal information that would identify a child.
+There is **no profiling of children**, **no behavioural advertising** and **no marketing to children**. Health information about a child is kept only with a parent's or guardian's explicit consent (section 4). Usage data and crash reports are off on every device until someone says yes on that device, and they never include anything your family types.
 
-Sensitive information about a child may be present in Hubbly: names, photos, medications and moods. Parents and guardians are responsible for deciding what to enter and can review, edit or delete any of it at any time within the app. If you believe a child's data has been provided to us without proper parental control, contact us at [{CONTACT.privacy}](mailto:{CONTACT.privacy}) and we will help.
+Parents and guardians decide what to enter about a child and can review, edit or delete any of it at any time within the app. If you believe a child's data has been provided to us without a parent's control, contact us at [{CONTACT.privacy}](mailto:{CONTACT.privacy}) and we will help.
 
 <Callout type="important">
-Hubbly never creates accounts for children, never profiles them, never shows them ads and never markets to them. A parent or guardian sets everything up and stays in control of all family data.
+Hubbly never creates accounts with a child's email address, never profiles children, never shows them ads and never markets to them. A parent or guardian sets everything up and stays in control of the household's data.
 </Callout>
 
 ## 8. International data transfers
 
-Your family's data is hosted in **Google Cloud infrastructure used by Firebase**, with Firestore configured in a **European region**. Some of our providers (for example Sentry and PostHog) may process limited data in the United States or other countries.
-
-Where data is transferred outside the UK or the European Economic Area, we make sure it is protected by an appropriate safeguard recognised under UK and EU data protection law, such as:
-
-- an **adequacy decision** for the destination country;
-- the **UK and EU Standard Contractual Clauses**; and/or
-- the **UK Extension to the EU–US Data Privacy Framework**, where the provider is certified.
-
-<Callout type="plain">
-Your synced data is stored in Europe. Where any data does travel abroad, we make sure it carries legal protections that keep your rights intact.
-</Callout>
+Your household's data is stored with Google Firebase in **London, UK**, and our servers run there. Some providers in section 6 are based in, or may process data in, the United States or elsewhere: Google, Resend, RevenueCat, Sentry, Microsoft, Apple and GitHub. Open-Meteo is in Switzerland, which the UK recognises as giving adequate protection. Where data is transferred outside the UK or the European Economic Area, we make sure it is protected, using the UK International Data Transfer Addendum or the EU Standard Contractual Clauses, or the UK Extension to the EU-US Data Privacy Framework where the provider is certified.
 
 ## 9. Data retention
 
-We keep personal data only for as long as we need it.
+| Data | How long we keep it |
+|---|---|
+| Your household's content, health information and weather location | Until you delete it, or until your household is deleted. Removing a person from your household deletes their history. |
+| A device's record and push token | Until the device leaves or is removed from your household, or the household is deleted. A device's push token is also deleted when notifications are switched off in Hubbly on that device. |
+| Your recovery account's email address | Until you remove the recovery account, or the household is deleted. |
+| The email address and marketing choice kept with a purchase | Until the household is deleted, or until you ask us to remove it. It is also removed if you remove your recovery account, or if the device that subscribed leaves the household. |
+| Sign-in codes | A code works for 10 minutes (5 minutes once used). Expired codes are deleted every night. |
+| Connected-calendar credentials and synced events | Until you disconnect the calendar, or the household is deleted. |
+| Weather requests | Our servers keep one shared forecast for each area about 11 km across, refreshed every hour by day and every 3 hours at night while it is being used. It holds the coordinates of the last request for that area, with no identifier, until the next request for that area replaces them. |
+| Place searches for weather | The words searched and the results, with no identifier. They are shared by everyone who searches the same words, are not linked to you or your household, and are kept until the same search is made again more than 30 days later, which replaces them. |
+| Usage data (PostHog) | Up to 7 years. |
+| Crash reports (Sentry) | Up to 90 days. |
+| Purchase records | As long as Google Play and RevenueCat keep them, and as long as tax and accounting law requires. |
+| Support emails | Up to 2 years after your last message. |
+| Backups | Our database is backed up for disaster recovery: point-in-time recovery covers the last 7 days, and daily backups are kept for 98 days. Data you delete stays in these backups until they expire, for up to 98 days. We do not restore deleted data from them, except to recover from a fault on our side. |
+| On uninstall | Removing the app deletes the Hubbly data stored on that device. The household's synced copy stays for your other devices; delete the household to remove it. |
 
-- **Your family content**: kept on your device and synced to your family's private Firestore space for as long as you use Hubbly. When your family is deleted, the synced copy is deleted.
-- **If your trial ends without a subscription, or your subscription ends**: you keep access until the end of the trial or the period you have paid for. After that, your synced family data is kept for **30 days** so you can pick up where you left off, and is then **permanently deleted**, along with the family's anonymous accounts. The app shows you this clearly, and you can choose to delete everything immediately instead.
-- **Connected calendars**: a calendar you connect stays connected, and its events refresh, until you disconnect it, which you can do in Settings at any time. Disconnecting a calendar stops the sync and deletes that calendar's events from Hubbly, and disconnecting the **last calendar of a connected account** also revokes Hubbly's access with the provider and deletes the stored credential. You can also withdraw Hubbly's access from your Google or Microsoft account's security settings at any time.
-- **Push tokens**: a device's push notification token is deleted when that device is removed from the family or when the family is deleted.
-- **On uninstall**: removing the app deletes the Hubbly data stored locally on that device. Your other devices and the synced copy are separate; delete the family to remove the synced copy.
-- **Backups**: synced data may persist briefly in routine system backups before being overwritten or expiring in the ordinary course.
-- **Diagnostics and analytics**: crash data (Sentry) and usage data (PostHog) are kept only as long as needed to investigate issues and understand trends, after which they are deleted or aggregated, in line with each provider's standard retention windows.
+**When your free trial or subscription ends**, you keep access until the end of the trial or the period you have paid for. After that, Hubbly locks, but your household's data is not deleted. We keep it while your household exists, so that you can subscribe again and carry on where you left off. You can delete it yourself at any time, even while Hubbly is locked: on the subscribe screen, tap **Delete my data now**, or ask us (see [gethubbly.app/delete-account](/delete-account)). We do not currently delete locked households automatically. Before we start, we will update this policy and tell you in the app, at least 30 days before it applies to you.
+
+### Delete your data
+
+You can delete your household, and everything in it, at any time:
+
+- **In the app:** **Settings > PIN and privacy**, then under **Danger zone**, **Delete family**, and hold to confirm. If your household has a recovery account, you are asked to sign in with it first, so that a child's device cannot delete the household. It is deleted at once, for every device in the household.
+- **If your access has ended:** on the subscribe screen, tap **Delete my data now**.
+- **Without the app:** see [gethubbly.app/delete-account](/delete-account).
+
+Deleting your household deletes, from every device and from our database: everything listed in section 2 under "Your household's content", health information and weather location; every device's sign-in, record and push token; your recovery account's email address and any unused sign-in codes; the email address and marketing choice kept with a purchase; connected-calendar credentials and synced events; and active invite codes.
+
+Some things are not deleted by it, or not straight away:
+
+- **Your Google Play subscription is not cancelled.** Cancel it first in the Play Store: **Payments & subscriptions > Subscriptions**.
+- **Backups** keep the data until they expire, for up to 98 days.
+- **Usage data and crash reports** already sent stay with PostHog and Sentry until their retention period ends (above).
+- **Purchase records** stay with Google Play and RevenueCat.
+- **Records that a device removal, or an automatic deletion, happened.** If a device left or was removed from your household, we keep a record of when, with the name that device was given. If we delete a locked household automatically, we keep a record that it was deleted, with no personal content.
+- **Google or Microsoft access.** We delete the stored token, so Hubbly can no longer read the calendar. To remove Hubbly from your account's list of connected apps as well, remove it in your Google or Microsoft account settings, or disconnect the calendar in Hubbly before deleting.
+- **Founding families.** If your household was one of our first 100 founding subscribers, we keep your founder number, but not the email address the founder subscription was linked to.
+
+**Leaving is not deleting.** **Leave family** (Settings > PIN and privacy) on one device removes that device only. The household and its data stay for the other devices.
 
 <Callout type="plain">
-Your information sticks around only while you are using Hubbly. Delete your family or uninstall the app and the relevant data goes too. Diagnostics are kept briefly and then cleared.
+Your household's data stays until you delete it, and you can delete it at any time, in the app or by asking us. Backups age out within 98 days.
 </Callout>
 
 ## 10. Your rights
 
-Under the UK GDPR and EU GDPR you have the right to:
+You have strong rights over your data: you can see it, correct it, delete it or ask us for a copy to take with you. Under UK and EU data protection law you have the right to:
 
-- **be informed** about how your data is used (this policy);
 - **access** the personal data we hold about you;
-- **rectification**: correct inaccurate or incomplete data;
-- **erasure**: ask us to delete your data ("the right to be forgotten");
-- **restrict** processing in certain circumstances;
-- **data portability**: receive your data in a portable format (contact us at the address below and we will provide your family's dataset in a structured, commonly used format);
-- **object** to processing based on legitimate interests, including our analytics;
-- **withdraw consent** at any time, for example by turning off a device permission; and
-- **not be subject to a decision based solely on automated processing**. Hubbly does not make any such decisions: there is no automated profiling or automated decision-making about individuals.
+- **correct** it (most of it you can correct yourself in the app);
+- **erase** it (see "Delete your data" in section 9);
+- **restrict** or **object to** how we use it;
+- **data portability:** receive a copy in a commonly used format;
+- **withdraw consent** at any time, where we rely on it, without affecting what we did before; and
+- **complain** to the {REGULATOR.name} or your local data protection authority. We would appreciate the chance to put things right first.
 
-### California residents
-
-If you are a California resident, the California Consumer Privacy Act, as amended by the CPRA, gives you the right to:
-
-- **know** what personal information we collect and how it is used and shared;
-- **delete** personal information we hold about you;
-- **correct** inaccurate personal information;
-- **opt out** of the "sale" or "sharing" of personal information; and
-- **not be discriminated against** for exercising your rights.
-
-We **do not sell** personal information and **do not share** it for cross-context behavioural advertising, as those terms are defined under California law. We do not offer financial incentives in exchange for personal information, so there is no related discrimination.
-
-<Callout type="plain">
-You have strong rights over your data: you can see it, correct it, delete it or ask us for a copy to take with you. We never sell or "share" your data, so there is nothing to opt out of.
-</Callout>
+**California residents.** You have the right to know what personal information we collect and to ask us to delete it. We do not sell or share personal information as those terms are defined under California law.
 
 ## 11. How to exercise your rights
 
-To make a request, email us at [{CONTACT.privacy}](mailto:{CONTACT.privacy}). Please tell us:
+Email [{CONTACT.privacy}](mailto:{CONTACT.privacy}) (support@gethubbly.app, the address shown in the app, reaches the same team). Tell us which right you want to use, and give us enough to find your household: the email address of your recovery account, or your household ID. The app's **Settings > About and support > Contact support** button puts your household ID in the email for you. We may ask you to confirm that you control that email address before we act, because deleting or handing over the wrong household's data cannot be undone.
 
-- which right you want to exercise;
-- enough detail to identify the data or family in question; and
-- an address we can reply to.
+If your household never linked a recovery account and you no longer have any device with Hubbly on it, we have no way to tell which household is yours. We will not guess, because deleting the wrong one cannot be undone.
 
-We may ask you for information to **verify your identity**, so that we do not disclose data to the wrong person; this is for your protection. We will respond **within one month** of a valid request under the UK/EU GDPR (extendable by two further months for complex requests, and we will tell you if so), and **within 45 days** for a request under California law. Exercising your rights is **free of charge**, except where a request is manifestly unfounded or excessive, in which case we may charge a reasonable fee or decline it and explain why.
+We reply within one month under UK and EU law (45 days under California law). We will tell you if we need longer, and why. Exercising your rights is free of charge, except where a request is manifestly unfounded or excessive.
 
 ## 12. Cookies & website analytics
 
-The **Hubbly website** at [gethubbly.app]({SITE.url}) sets **no cookies** and stores **nothing on your device**: no analytics cookies, no advertising pixels, no local storage. Because nothing is stored on your device, there is no cookie consent banner; there is nothing to consent to.
+The **Hubbly website** at [gethubbly.app]({SITE.url}) sets **no cookies** and stores **nothing on your device**: no cookies, no local storage, no session storage and no advertising pixels. The website is hosted by **GitHub Pages** (GitHub, Inc.), which processes your internet address to deliver the pages to your browser.
 
-To understand how the website is doing, we collect **anonymous, cookieless usage statistics** using **PostHog**, hosted in the **EU**. For each visit this records: the pages viewed, anonymous clicks and taps, how far down a page you scrolled, the site or link you arrived from (including campaign tags), your browser and device type, and a country-level location. It works like this:
+To understand how the website is doing, we use **PostHog**, hosted in the **EU**. The PostHog script is loaded from PostHog's EU servers shortly after the page has loaded, and it is set up like this:
 
-- **No cookies and no device storage**: the analytics runs in memory only, so nothing identifies you across visits. Each visit is counted afresh.
-- **No identification**: we never tie website visits to a name, an email address or a Hubbly family. No advertising profiles are built and nothing is shared with advertisers.
-- **IP addresses are not retained**: your IP address is technically processed to deliver the request and derive a country-level location, and our analytics is configured to discard it rather than store it.
-- **Do Not Track is honoured**: if your browser sends the "Do Not Track" signal, analytics stays off for your visit.
-- **No session recordings**: we never record your screen, keystrokes or form input.
+- **Nothing is stored on your device.** PostHog is told to keep its data in the page's memory only, so it is gone when you leave or reload the page, and nothing links one visit to the next.
+- **What it records:** each page you view, how far down the page you scrolled when you leave it, the links and buttons you click (including the text on them), which questions you open in the FAQ, named clicks on our own buttons (such as an app-store or pricing button), the domain of any link that takes you to another site, the page address and the site you came from (including any campaign tags in the link), and your browser, device type and screen size.
+- **What it does not do:** it never asks who you are and never ties a visit to a name, an email address or a Hubbly household. There are no session recordings and no surveys.
+- **Your internet address:** PostHog's servers receive it with each request, as any website does. We have set PostHog not to store it. Before it is discarded, PostHog uses it to work out an approximate location: country, region, town or city, and a rough postcode area.
+- **Do Not Track is honoured:** if your browser sends the "Do Not Track" signal, the analytics stays off for your visit.
 
-Our lawful basis for these statistics is our **legitimate interest** (Article 6(1)(f)) in understanding and improving our own website; the data involved is anonymous and minimal. In-app analytics are described separately in this policy (the **Hubbly app** uses Sentry and PostHog as set out above). For full details, see our [Cookie Policy](/cookies).
+Our lawful basis for these statistics is our **legitimate interest** (Article 6(1)(f)) in understanding and improving our own website. The **Hubbly app** handles usage data differently: it only collects it from devices that said yes (section 2). For full details of the website, see our [Cookie Policy](/cookies).
 
 <Callout type="plain">
-The website sets no cookies and stores nothing on your device. We count visits anonymously (pages, clicks, scroll, where visitors came from) to see what's working, and we can never tell who you are from it.
+The website sets no cookies and stores nothing on your device. We count visits (pages, clicks, scroll and where visitors came from) to see what is working, and we never ask who you are.
 </Callout>
 
 ## 13. Security measures
 
-We take reasonable and appropriate steps to protect personal data:
+- All data travels between your devices and our servers encrypted (HTTPS/TLS), and Google encrypts the data it stores for us.
+- Our database rules let each device read and write only its own household's data. Sign-in codes, invite codes, calendar credentials and recovery records cannot be read by any device at all; only our servers can use them.
+- Connected-calendar tokens, passwords and pasted calendar links are additionally encrypted with keys held in Google Cloud Key Management.
+- The app uses Firebase App Check with Google Play Integrity, which helps our servers tell requests from the genuine Hubbly app apart from others, and our servers limit how often codes and sign-ins can be tried.
+- You can choose to protect Settings, and deleting your household, with a 4-digit PIN. It is off unless you turn it on, and it is stored with your household's synced data so it works on every device in your home. It keeps children out of Settings; it is not a password. A household with a recovery account must sign in with it before it can be deleted.
+- Invite codes to join a household work once and expire after 10 minutes.
+- Hubbly turns off Android's automatic app backup, so your household's data is not copied to anyone's Google Drive backup.
 
-- **In transit**: all communication with Firebase and our other providers uses **HTTPS/TLS encryption**.
-- **At rest**: data synced to Firestore is **encrypted at rest (AES-256)** by Google, and connected-calendar credentials are additionally encrypted with a dedicated key (Cloud KMS) before storage.
-- **On your device**: local Hubbly data sits inside your operating system's **app sandbox**, protected by your device's own security; Settings are further protected by a **4-digit PIN gate**.
-- **Access control**: sync uses **anonymous authentication**, and Firestore **security rules** ensure that only members of a family can read or write that family's data. Family join codes are write-once and cannot be repointed. Calendar-connection credentials, such as Google and Microsoft refresh tokens, are held only in our backend, in records that no app or device can read.
-
-To be transparent: Hubbly does **not** currently use client-side end-to-end encryption. Synced data is encrypted in transit and at rest as described above, but it is not encrypted with a key only your family holds. No method of storage or transmission is ever 100% secure.
-
-<Callout type="plain">
-Your data is encrypted while it travels and while it is stored with Google, and only your own family can reach your synced data. We are honest that there is no end-to-end encryption: we will not claim a protection we have not built.
-</Callout>
+To be transparent: Hubbly does **not** use end-to-end encryption. Your data is encrypted in transit and at rest as described above, but it is not encrypted with a key only your family holds. No method of storage or transmission is ever 100% secure.
 
 ## 14. Data breach procedure
 
@@ -277,7 +308,7 @@ We have procedures to deal with a suspected personal data breach. If a breach oc
 
 ## 15. Changes to this policy
 
-We may update this Privacy Policy from time to time, for example if our features, providers or legal obligations change. When we do, we will revise the **"last updated"** date at the top of this page, and for significant changes we will give you a clearer notice, such as a message in the app. Please check back occasionally.
+We may update this policy. When we do, we will revise the **"last updated"** date at the top of this page. If a change is significant, we will flag it in the app. If we change how we use health information in a way that matters, we will ask for your consent again.
 
 ## 16. Contact us
 
@@ -286,12 +317,10 @@ If you have questions about this policy or about how Hubbly handles your data, c
 - **Company:** {COMPANY.legalName}
 - **Registered office:** {COMPANY.registeredAddress}
 - **Company number:** {COMPANY.registrationNumber}
-- **Email:** [{CONTACT.privacy}](mailto:{CONTACT.privacy})
-
-We have **not appointed a statutory Data Protection Officer**, as our processing does not meet the threshold that legally requires one. The contact above handles all privacy questions and data rights requests.
+- **Email:** [{CONTACT.privacy}](mailto:{CONTACT.privacy}) (support@gethubbly.app reaches the same team)
 
 If you are in the UK and are unhappy with how we have handled your data, you have the right to complain to the {REGULATOR.name} at [{REGULATOR.url}]({REGULATOR.url}). If you are in the EU, you may complain to your local data protection supervisory authority. We would, however, appreciate the chance to address your concerns first.
 
 ## 17. Effective date
 
-This Privacy Policy is effective from **12 June 2026**.
+This policy takes effect on the date shown as "last updated" at the top of this page.

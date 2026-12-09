@@ -22,10 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Set up Node 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           # Matches local dev (.nvmrc). npm 10 (Node 20) rejects lockfiles
           # written by npm 11, which is what broke deploys before.
@@ -33,12 +33,17 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        # npm install, not npm ci: the wasm-fallback packages (@emnapi /
-        # @tailwindcss/oxide-wasm32-wasi bundled deps) trip a long-standing
-        # arborist bug where npm ci rejects lockfiles npm itself generated.
-        # install resolves from the same lockfile and heals instead of
-        # refusing - fine for a static marketing site.
-        run: npm install --no-audit --no-fund
+        # npm ci first: it installs exactly what the lockfile says and fails
+        # if package.json and the lockfile disagree. It used to reject this
+        # lockfile over the wasm-fallback packages (an arborist bug), so if it
+        # refuses, fall back to npm install and then fail the build if that
+        # had to change the lockfile. Either way the build never runs on
+        # versions the lockfile does not name.
+        run: |
+          npm ci --no-audit --no-fund || {
+            npm install --no-audit --no-fund
+            git diff --exit-code package-lock.json
+          }
 
       - name: Build site
         run: npm run build
@@ -51,7 +56,7 @@ jobs:
           PUBLIC_POSTHOG_HOST: https://eu.i.posthog.com
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: dist
 
@@ -64,4 +69,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

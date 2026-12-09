@@ -2,8 +2,8 @@
 title: Teaching clock
 icon: "🕰️"
 color: lavender
-order: 15
-span: 2
+order: 18
+span: 3
 chips: ["Learn & play", "Read & set the hands"]
 ---
 

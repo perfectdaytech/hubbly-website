@@ -2,7 +2,7 @@
 title: Sticky notes
 icon: "📝"
 color: lavender
-order: 10
+order: 14
 span: 2
 chips: ["Pinned to the hub", "Six cheerful colours"]
 ---

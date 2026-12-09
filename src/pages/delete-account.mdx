@@ -1,0 +1,80 @@
+---
+layout: ../layouts/LegalLayout.astro
+title: Delete your Hubbly account and data
+description: "How to delete your Hubbly household (your account) and the data in it, in the app or by asking us, and what is kept afterwards."
+eyebrow: Legal
+updated: 9 December 2026
+intro: "In Hubbly, your household is your account. This page explains how to delete it and the data in it, with or without the app."
+---
+import Callout from '../components/legal/Callout.astro';
+import { COMPANY, CONTACT } from '@/data/site';
+
+## About this page
+
+Hubbly is made by **{COMPANY.legalName}**. This page explains how to delete your Hubbly household (your account) and the data in it, with or without the app.
+
+In Hubbly, your **household** is your account. Every phone and tablet that joined it shares it, so deleting it deletes it for everyone in your home.
+
+## Before you start: cancel your subscription
+
+Deleting your household **does not cancel a Google Play subscription**. Cancel it first in the Play Store: tap your profile picture, then **Payments & subscriptions > Subscriptions > Hubbly > Cancel subscription**.
+
+## Delete it in the app (quickest)
+
+1. Open Hubbly and go to **Settings > PIN and privacy**.
+2. Under **Danger zone**, tap **Delete family** and hold to confirm.
+3. If your household has a recovery account (Google, Microsoft or email), sign in with it when asked. This stops a child's device from deleting the household.
+
+Your household is deleted straight away, on every device. If your free trial or subscription has ended, Hubbly shows the subscribe screen instead: tap **Delete my data now** there.
+
+## Ask us to delete it (without the app)
+
+Email [{CONTACT.privacy}](mailto:{CONTACT.privacy}) (support@gethubbly.app reaches the same team) with the subject **Delete my Hubbly data**, and include one of these so we can find your household:
+
+- the **email address of your recovery account**: the Google or Microsoft account, or the email address, you linked in Hubbly; or
+- your **household ID**. If you still have a device with Hubbly on it, open **Settings > About and support > Contact support**: the email it writes includes your household ID.
+
+We may ask you to confirm that you control that email address. We delete the household within one month of your request, and tell you when it is done.
+
+**If we cannot find your household.** If your household never linked a recovery account, and no device with Hubbly on it is left, we have no way to tell which household is yours, so we cannot delete it on request. We will not guess from names, because deleting the wrong household cannot be undone. Its data stays stored until we switch on automatic deletion of locked households, which we will announce in our [Privacy Policy](/privacy).
+
+## What is deleted
+
+- Everything your household entered: people and their birthdays, pets, calendar events, routines, tasks, stars, rewards, wishes, pocket money, meals and recipes, lists, to-dos, notes, polls, trips, occasions, goals, habits, reading and water logs, and settings.
+- Health information: medicines and their dose history, and children's mood check-ins.
+- Your weather location.
+- Every device's sign-in, device record and push notification token. Every device goes back to the start.
+- Your recovery account's email address, any unused sign-in codes, and active invite codes.
+- The email address and marketing choice kept with a purchase.
+- Connected calendars: the stored Google, Outlook, iCloud or link credentials, and the events synced from them.
+
+## What is kept, and for how long
+
+- **Backups:** our database backups keep deleted data until they expire, for up to 98 days. We do not restore deleted data from them, except to recover from a fault on our side.
+- **Usage data and crash reports** already sent, from devices that agreed to send them: kept by PostHog for up to 7 years and by Sentry for up to 90 days. Neither contains your family's content.
+- **Purchase records:** kept by Google Play and RevenueCat, and as long as tax and accounting law requires.
+- **Records of removals:** for any device that left or was removed from your household, a record of when, with the name it was given. If your household was deleted automatically after its access ended, a record that it was deleted, with no personal content.
+- **Founding families:** if your household was one of our first 100 founding subscribers, we keep your founder number, but not the email address the founder subscription was linked to.
+- **Google or Microsoft:** we delete our stored access token, so Hubbly can no longer read your calendar. Hubbly may still appear in your Google or Microsoft account's list of connected apps until you remove it there.
+
+## Delete some data
+
+You can delete some of your data without deleting your household:
+
+- **Medicines:** **Settings > PIN and privacy > Medicine information consent > Withdraw consent** deletes every person's medicines and their whole dose history. Pets' medicines stay.
+- **One medicine:** open it on the medicines page and tap **Delete**. Its dose history goes from that device, and from our database when that device is next online and your household has access. A dose another of your devices logs for it afterwards is kept out of sight, and goes when you withdraw consent, remove the person or delete your family.
+- **A child's mood check-ins:** the child's page > ⋯ > Page sections > **Withdraw consent and delete mood history**.
+- **A person:** removing someone from your household deletes their history.
+- **A connected calendar:** **Calendar > Calendar settings**, tap the calendar, then **Disconnect**. Its events are removed and our stored token is deleted. For Google, Hubbly's access is also revoked at Google; for Outlook, also remove Hubbly in your Microsoft account's app permissions.
+- **Your recovery account:** **Settings > PIN and privacy**, then **Remove** next to it. If you subscribed, email us to remove the copy of the address kept with the purchase.
+- **Your weather location:** **Settings > Home name, place and currency > Weather location > Clear**.
+- **Usage data and crash reports:** **Settings > PIN and privacy**, then switch off **Share usage data and crash reports**. To have data already sent deleted, email us.
+- **One device:** **Settings > PIN and privacy > Leave family** removes that device. The household stays for the others.
+
+You can also email [{CONTACT.privacy}](mailto:{CONTACT.privacy}) to ask us to delete any of these.
+
+<Callout type="note">
+Leaving is not deleting. **Leave family** removes one device only; the household and its data stay for the other devices. To delete everything, use **Delete family**, or email us.
+</Callout>
+
+Our full privacy policy is at [gethubbly.app/privacy](/privacy).

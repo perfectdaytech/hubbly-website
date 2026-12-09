@@ -1,0 +1,4 @@
+Contact: mailto:contact@gethubbly.app
+Expires: 2027-12-09T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://gethubbly.app/.well-known/security.txt

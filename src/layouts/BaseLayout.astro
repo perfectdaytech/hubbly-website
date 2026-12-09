@@ -37,6 +37,14 @@ const schema = [organizationSchema(), ...extra];
 <!doctype html>
 <html lang="en-GB">
   <head>
+    <!-- GitHub Pages cannot send response headers, so the policy rides in the
+         page. Inline scripts and styles are Astro's own (JSON-LD, small
+         bundles); the only outside hosts are PostHog's EU endpoints. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://eu-assets.i.posthog.com; connect-src 'self' https://eu.i.posthog.com https://eu-assets.i.posthog.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; base-uri 'self'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <Seo title={fullTitle} description={metaDesc} image={ogImage} noindex={noindex} type={type} />
     <JsonLd schema={schema} />
     <slot name="head" />

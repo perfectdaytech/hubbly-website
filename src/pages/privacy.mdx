@@ -90,7 +90,7 @@ If you email us, we receive what you send. The app's **Contact support** button 
 
 - Your **precise** location, or your location in the background.
 - Your contacts, your phone's own calendar app, your microphone, or your text messages.
-- **Your photos.** Screensaver photos and pet photos stay on the device you added them on and are never uploaded. You pick them with your phone's own photo picker, so Hubbly never gets access to your whole photo library. When you scan a recipe or a poster with the camera, the text is read on your phone by Google's ML Kit and the photo is not uploaded. [OWNER TO CONFIRM: whether Google ML Kit sends Google any diagnostics from the device; if it does, add a Google ML Kit row to section 6]
+- **Your photos.** Screensaver photos and pet photos stay on the device you added them on and are never uploaded. You pick them with your phone's own photo picker, so Hubbly never gets access to your whole photo library. When you scan a recipe or a poster with the camera, the text is read on your phone by Google's ML Kit and the photo is not uploaded. ML Kit sends Google some diagnostic and usage information about the scanning feature itself, such as how well it performed; this does not include your photo or the text.
 - An advertising ID. Hubbly has no ads and no advertising or tracking tools.
 
 <Callout type="plain">
@@ -148,7 +148,7 @@ We process your data mainly to run Hubbly for you. Health information gets extra
 - **To send service emails:** sign-in codes and, once automatic deletion is switched on (section 9), a notice before your household's data is deleted after its access ends.
 - **To keep Hubbly secure** and prevent abuse.
 - **To fix bugs and improve Hubbly,** only from devices that said yes to usage data and crash reports.
-- **Marketing emails,** only if you answered "Yes, keep me posted" when we asked after you subscribed, or turned on **Tips & offers emails** in Settings > PIN and privacy. You can turn them off at any time with the same switch, on any of your household's devices that shows it. Every such email will also have an unsubscribe link, and you can email us to stop them. [OWNER TO CONFIRM: the app build with the Tips & offers emails switch is released and the setMarketingOptIn function is deployed; if not, remove the Settings switch from this bullet and from section 4]
+- **Marketing emails,** only if you answered "Yes, keep me posted" when we asked after you subscribed, or turned on **Tips & offers emails** in Settings > PIN and privacy. You can turn them off at any time with the same switch, on any of your household's devices that shows it. Every such email will also have an unsubscribe link, and you can email us to stop them.
 - **To meet legal obligations:** comply with applicable law and respond to valid legal requests.
 
 We do **not** sell your data, show ads, build advertising profiles, profile children, or make decisions about you by automated means that have legal or similar effects.
@@ -164,7 +164,8 @@ We use the service providers below to run Hubbly. Each processes data on our ins
 | **Open-Meteo** (OpenMeteo GmbH) | Your weather location, rounded to an area about 11 km across, and the words you type when you search for a weather place. No account or identifier. | Switzerland |
 | **Resend** | Your email address and the email we send you: sign-in codes and, once automatic deletion is switched on, deletion notices. | US |
 | **RevenueCat** | Purchase records, linked to your device's random account. | US |
-| **Sentry** (only if you said yes) | Crash reports. | [OWNER TO CONFIRM: Sentry data storage location, EU or US, from Sentry > Settings > Organization] |
+| **Sentry** (only if you said yes) | Crash reports. | EU (Germany) |
+| **Google ML Kit** (only when you scan with the camera) | Diagnostic and usage information about the scanning feature. Not your photo or the text. | US and worldwide |
 | **PostHog** (only if you said yes) | Usage data and where you found Hubbly, with basic device details and the internet address it comes from. | EU |
 | **Google or Microsoft** (only if you use them) | Sign-in: they confirm your email address to us. Calendars: our servers read the calendars you connected. | US and worldwide |
 | **Apple iCloud, or your CalDAV provider** (only if you connect one) | Your Apple ID (or username) and app-specific password, sent from our servers each time they read your calendar. | Apple: US |
@@ -200,7 +201,7 @@ Hubbly never creates accounts with a child's email address, never profiles child
 
 ## 8. International data transfers
 
-Your household's data is stored with Google Firebase in **London, UK**, and our servers run there. [OWNER TO CONFIRM: Firestore > Settings shows the database location europe-west2 (London); this covers every mention of London on this page] Some providers in section 6 are based in, or may process data in, the United States or elsewhere: Google, Resend, RevenueCat, Sentry, Microsoft, Apple and GitHub. Open-Meteo is in Switzerland, which the UK recognises as giving adequate protection. Where data is transferred outside the UK or the European Economic Area, we make sure it is protected, using the UK International Data Transfer Addendum or the EU Standard Contractual Clauses, or the UK Extension to the EU-US Data Privacy Framework where the provider is certified.
+Your household's data is stored with Google Firebase in **London, UK**, and our servers run there. Some providers in section 6 are based in, or may process data in, the United States or elsewhere: Google, Resend, RevenueCat, Sentry, Microsoft, Apple and GitHub. Open-Meteo is in Switzerland, which the UK recognises as giving adequate protection. Where data is transferred outside the UK or the European Economic Area, we make sure it is protected, using the UK International Data Transfer Addendum or the EU Standard Contractual Clauses, or the UK Extension to the EU-US Data Privacy Framework where the provider is certified.
 
 ## 9. Data retention
 
@@ -209,7 +210,7 @@ Your household's data is stored with Google Firebase in **London, UK**, and our 
 | Your household's content, health information and weather location | Until you delete it, or until your household is deleted. Removing a person from your household deletes their history. |
 | A device's record and push token | Until the device leaves or is removed from your household, or the household is deleted. A device's push token is also deleted when notifications are switched off in Hubbly on that device. |
 | Your recovery account's email address | Until you remove the recovery account, or the household is deleted. |
-| The email address and marketing choice kept with a purchase | Until the household is deleted, or until you ask us to remove it. [OWNER TO CONFIRM: whether the #955 functions deploy has shipped; once it has, also say that removing the recovery account, or the subscribing device leaving the household, removes it] |
+| The email address and marketing choice kept with a purchase | Until the household is deleted, or until you ask us to remove it. It is also removed if you remove your recovery account, or if the device that subscribed leaves the household. |
 | Sign-in codes | A code works for 10 minutes (5 minutes once used). Expired codes are deleted every night. |
 | Connected-calendar credentials and synced events | Until you disconnect the calendar, or the household is deleted. |
 | Weather requests | Our servers keep one shared forecast for each area about 11 km across, refreshed every hour by day and every 3 hours at night while it is being used. It holds the coordinates of the last request for that area, with no identifier, until the next request for that area replaces them. |
@@ -217,7 +218,7 @@ Your household's data is stored with Google Firebase in **London, UK**, and our 
 | Usage data (PostHog) | [OWNER TO CONFIRM: the PostHog project's data retention period] |
 | Crash reports (Sentry) | [OWNER TO CONFIRM: the Sentry organisation's data retention period] |
 | Purchase records | As long as Google Play and RevenueCat keep them, and as long as tax and accounting law requires. |
-| Support emails | [OWNER TO CONFIRM: how long support emails are kept] |
+| Support emails | Up to 2 years after your last message. |
 | Backups | Our database is backed up for disaster recovery: point-in-time recovery covers the last 7 days, and daily backups are kept for 98 days. Data you delete stays in these backups until they expire, for up to 98 days. We do not restore deleted data from them, except to recover from a fault on our side. |
 | On uninstall | Removing the app deletes the Hubbly data stored on that device. The household's synced copy stays for your other devices; delete the household to remove it. |
 
@@ -231,7 +232,7 @@ You can delete your household, and everything in it, at any time:
 - **If your access has ended:** on the subscribe screen, tap **Delete my data now**.
 - **Without the app:** see [gethubbly.app/delete-account](/delete-account).
 
-Deleting your household deletes, from every device and from our database: everything listed in section 2 under "Your household's content", health information and weather location; every device's sign-in, record and push token; your recovery account's email address and any unused sign-in codes; the email address and marketing choice kept with a purchase made on a device still in the household; connected-calendar credentials and synced events; and active invite codes.
+Deleting your household deletes, from every device and from our database: everything listed in section 2 under "Your household's content", health information and weather location; every device's sign-in, record and push token; your recovery account's email address and any unused sign-in codes; the email address and marketing choice kept with a purchase; connected-calendar credentials and synced events; and active invite codes.
 
 Some things are not deleted by it, or not straight away:
 
@@ -239,10 +240,9 @@ Some things are not deleted by it, or not straight away:
 - **Backups** keep the data until they expire, for up to 98 days.
 - **Usage data and crash reports** already sent stay with PostHog and Sentry until their retention period ends (above).
 - **Purchase records** stay with Google Play and RevenueCat.
-- **The email kept with a purchase, if the device that subscribed has already left the household.** Email us and we will delete it.
 - **Records that a device removal, or an automatic deletion, happened.** If a device left or was removed from your household, we keep a record of when, with the name that device was given. If we delete a locked household automatically, we keep a record that it was deleted, with no personal content.
 - **Google or Microsoft access.** We delete the stored token, so Hubbly can no longer read the calendar. To remove Hubbly from your account's list of connected apps as well, remove it in your Google or Microsoft account settings, or disconnect the calendar in Hubbly before deleting.
-- **Founding families.** If your household was one of our first 100 founding subscribers, we keep your founder number, and we may keep the email address the founder subscription was linked to. [OWNER TO CONFIRM: whether the #955 functions deploy has shipped; once it has, the email is removed with the household, so delete the words about the email address]
+- **Founding families.** If your household was one of our first 100 founding subscribers, we keep your founder number, but not the email address the founder subscription was linked to.
 
 **Leaving is not deleting.** **Leave family** (Settings > PIN and privacy) on one device removes that device only. The household and its data stay for the other devices.
 
@@ -266,7 +266,7 @@ You have strong rights over your data: you can see it, correct it, delete it or 
 
 ## 11. How to exercise your rights
 
-Email [{CONTACT.privacy}](mailto:{CONTACT.privacy}) (support@gethubbly.app, the address shown in the app, reaches the same team) [OWNER TO CONFIRM: support@ inbox works]. Tell us which right you want to use, and give us enough to find your household: the email address of your recovery account, or your household ID. The app's **Settings > About and support > Contact support** button puts your household ID in the email for you. We may ask you to confirm that you control that email address before we act, because deleting or handing over the wrong household's data cannot be undone.
+Email [{CONTACT.privacy}](mailto:{CONTACT.privacy}) (support@gethubbly.app, the address shown in the app, reaches the same team). Tell us which right you want to use, and give us enough to find your household: the email address of your recovery account, or your household ID. The app's **Settings > About and support > Contact support** button puts your household ID in the email for you. We may ask you to confirm that you control that email address before we act, because deleting or handing over the wrong household's data cannot be undone.
 
 If your household never linked a recovery account and you no longer have any device with Hubbly on it, we have no way to tell which household is yours. We will not guess, because deleting the wrong one cannot be undone.
 
@@ -281,7 +281,7 @@ To understand how the website is doing, we use **PostHog**, hosted in the **EU**
 - **Nothing is stored on your device.** PostHog is told to keep its data in the page's memory only, so it is gone when you leave or reload the page, and nothing links one visit to the next.
 - **What it records:** each page you view, how far down the page you scrolled when you leave it, the links and buttons you click (including the text on them), which questions you open in the FAQ, named clicks on our own buttons (such as an app-store or pricing button), the domain of any link that takes you to another site, the page address and the site you came from (including any campaign tags in the link), and your browser, device type and screen size.
 - **What it does not do:** it never asks who you are and never ties a visit to a name, an email address or a Hubbly household. There are no session recordings and no surveys.
-- **Your internet address:** PostHog's servers receive it with each request, as any website does. [OWNER TO CONFIRM: whether "Discard client IP data" is on in the PostHog website project, and whether PostHog works out a location from the address and at what level, such as country or city; then describe both here]
+- **Your internet address:** PostHog's servers receive it with each request, as any website does. We have set PostHog not to store it. Before it is discarded, PostHog uses it to work out an approximate location, which can be as fine as a town or city.
 - **Do Not Track is honoured:** if your browser sends the "Do Not Track" signal, the analytics stays off for your visit.
 
 Our lawful basis for these statistics is our **legitimate interest** (Article 6(1)(f)) in understanding and improving our own website. The **Hubbly app** handles usage data differently: it only collects it from devices that said yes (section 2). For full details of the website, see our [Cookie Policy](/cookies).
@@ -317,7 +317,7 @@ If you have questions about this policy or about how Hubbly handles your data, c
 - **Company:** {COMPANY.legalName}
 - **Registered office:** {COMPANY.registeredAddress}
 - **Company number:** {COMPANY.registrationNumber}
-- **Email:** [{CONTACT.privacy}](mailto:{CONTACT.privacy}) (support@gethubbly.app reaches the same team) [OWNER TO CONFIRM: support@ inbox works]
+- **Email:** [{CONTACT.privacy}](mailto:{CONTACT.privacy}) (support@gethubbly.app reaches the same team)
 
 If you are in the UK and are unhappy with how we have handled your data, you have the right to complain to the {REGULATOR.name} at [{REGULATOR.url}]({REGULATOR.url}). If you are in the EU, you may complain to your local data protection supervisory authority. We would, however, appreciate the chance to address your concerns first.
 

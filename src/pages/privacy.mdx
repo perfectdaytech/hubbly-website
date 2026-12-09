@@ -215,8 +215,8 @@ Your household's data is stored with Google Firebase in **London, UK**, and our 
 | Connected-calendar credentials and synced events | Until you disconnect the calendar, or the household is deleted. |
 | Weather requests | Our servers keep one shared forecast for each area about 11 km across, refreshed every hour by day and every 3 hours at night while it is being used. It holds the coordinates of the last request for that area, with no identifier, until the next request for that area replaces them. |
 | Place searches for weather | The words searched and the results, with no identifier. They are shared by everyone who searches the same words, are not linked to you or your household, and are kept until the same search is made again more than 30 days later, which replaces them. |
-| Usage data (PostHog) | [OWNER TO CONFIRM: the PostHog project's data retention period] |
-| Crash reports (Sentry) | [OWNER TO CONFIRM: the Sentry organisation's data retention period] |
+| Usage data (PostHog) | Up to 7 years. |
+| Crash reports (Sentry) | Up to 90 days. |
 | Purchase records | As long as Google Play and RevenueCat keep them, and as long as tax and accounting law requires. |
 | Support emails | Up to 2 years after your last message. |
 | Backups | Our database is backed up for disaster recovery: point-in-time recovery covers the last 7 days, and daily backups are kept for 98 days. Data you delete stays in these backups until they expire, for up to 98 days. We do not restore deleted data from them, except to recover from a fault on our side. |
@@ -281,7 +281,7 @@ To understand how the website is doing, we use **PostHog**, hosted in the **EU**
 - **Nothing is stored on your device.** PostHog is told to keep its data in the page's memory only, so it is gone when you leave or reload the page, and nothing links one visit to the next.
 - **What it records:** each page you view, how far down the page you scrolled when you leave it, the links and buttons you click (including the text on them), which questions you open in the FAQ, named clicks on our own buttons (such as an app-store or pricing button), the domain of any link that takes you to another site, the page address and the site you came from (including any campaign tags in the link), and your browser, device type and screen size.
 - **What it does not do:** it never asks who you are and never ties a visit to a name, an email address or a Hubbly household. There are no session recordings and no surveys.
-- **Your internet address:** PostHog's servers receive it with each request, as any website does. We have set PostHog not to store it. Before it is discarded, PostHog uses it to work out an approximate location, which can be as fine as a town or city.
+- **Your internet address:** PostHog's servers receive it with each request, as any website does. We have set PostHog not to store it. Before it is discarded, PostHog uses it to work out an approximate location: country, region, town or city, and a rough postcode area.
 - **Do Not Track is honoured:** if your browser sends the "Do Not Track" signal, the analytics stays off for your visit.
 
 Our lawful basis for these statistics is our **legitimate interest** (Article 6(1)(f)) in understanding and improving our own website. The **Hubbly app** handles usage data differently: it only collects it from devices that said yes (section 2). For full details of the website, see our [Cookie Policy](/cookies).

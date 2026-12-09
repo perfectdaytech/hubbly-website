@@ -20,7 +20,7 @@
     "@fontsource-variable/nunito": "^5.2.5",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
-    "posthog-js": "^1.386.6",
+    "posthog-js": "^1.457.11",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.8.3"

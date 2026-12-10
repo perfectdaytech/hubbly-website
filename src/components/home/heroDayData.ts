@@ -7,14 +7,19 @@ export type PhaseId = 'morning' | 'afternoon' | 'teatime' | 'bedtime';
 
 export interface DayTask {
   label: string;
+  /** Shown big on the phone's picture tiles, as the app does. */
+  emoji: string;
   /** Stars the job earns. 0 for list items that earn nothing. */
   stars: number;
   done: boolean;
 }
 
+/** A row of the tablet's "Today's plan" card. */
 export interface DayRow {
-  key: string;
+  time: string;
   text: string;
+  /** Index into KIDS, or -1 for the whole family. */
+  who: number;
   /** Highlighted row: the thing that needs doing now. */
   hot?: boolean;
 }
@@ -26,29 +31,46 @@ export interface DayMoment {
   time: string;
   /** Line above the dial that says what this moment shows. */
   caption: string;
+  /** Line under the devices: says what can be ticked, and where. */
+  hint: string;
   greet: string;
-  weather: string;
+  /** The tablet's weather pill: an emoji, the temperature and the sky. */
+  wx: string;
+  temp: string;
+  sky: string;
+  /** What the phone is showing, for the live region. */
   title: string;
   /** Index into KIDS of the child the jobs belong to, or -1 for nobody. */
   who: number;
   tasks: DayTask[];
-  side: string;
+  planTitle: string;
   rows: DayRow[];
+  /** The post-it on the tablet, and who stuck it there. */
   note: string;
+  noteBy: string;
 }
 
 export interface DayKid {
   name: string;
   avatar: string;
+  /** The member colour: card edge, progress bar and done tiles. */
+  color: string;
   stars: number;
 }
 
 export const KIDS: DayKid[] = [
-  { name: 'Lily', avatar: '🦄', stars: 24 },
-  { name: 'Max', avatar: '🦖', stars: 18 },
+  { name: 'Lily', avatar: '🦄', color: '#FF6B6B', stars: 24 },
+  { name: 'Max', avatar: '🦖', color: '#7FC8E4', stars: 18 },
 ];
 
-const SHORT_DAY = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'short' });
+/** Plan rows that belong to the whole family. */
+export const FAMILY = { avatar: '🏠', color: '#88D9C0' };
+
+/** The moments whose jobs fill the tablet's two routine cards. */
+export const MORNING = 0;
+export const EVENING = 3;
+/** The moment whose list is pinned on the tablet's Home. */
+export const SHOPPING = 1;
 
 /** A school day, so the school run and the clubs make sense on screen. */
 export function demoDate(now = new Date()): Date {
@@ -63,104 +85,182 @@ export function dateLine(d: Date): string {
   return `${d.toLocaleDateString('en-GB', { weekday: 'long' })} ${d.getDate()} ${d.toLocaleDateString('en-GB', { month: 'long' })}`;
 }
 
-export function buildMoments(d: Date): DayMoment[] {
-  const plus = (n: number) => {
-    const x = new Date(d);
-    x.setDate(x.getDate() + n);
-    return SHORT_DAY(x);
-  };
+const PHONE_HINT = 'Tick one on the phone and watch the kitchen tablet.';
+
+export function buildMoments(): DayMoment[] {
   return [
     {
       id: 'morning',
       dial: 'Morning',
       time: '7:42',
       caption: 'Morning: routines and the day ahead',
+      hint: PHONE_HINT,
       greet: 'Good morning, family',
-      weather: '14° and sunny',
+      wx: '☀️',
+      temp: '14°',
+      sky: 'Sunny',
       title: "Lily's morning routine",
       who: 0,
       tasks: [
-        { label: 'Make the bed', stars: 1, done: true },
-        { label: 'Brush teeth', stars: 1, done: true },
-        { label: 'Get dressed', stars: 1, done: false },
-        { label: 'Pack the bag', stars: 1, done: false },
+        { label: 'Make the bed', emoji: '🛏️', stars: 1, done: true },
+        { label: 'Brush teeth', emoji: '🦷', stars: 1, done: true },
+        { label: 'Get dressed', emoji: '👕', stars: 1, done: false },
+        { label: 'Pack the bag', emoji: '🎒', stars: 1, done: false },
       ],
-      side: 'Today',
+      planTitle: "Today's plan",
       rows: [
-        { key: '8:40', text: 'School run' },
-        { key: '16:30', text: "Lily's swimming" },
-        { key: '17:00', text: "Max's football" },
+        { time: '8:40', text: 'School run', who: -1 },
+        { time: '16:30', text: "Lily's swimming", who: 0 },
+        { time: '17:00', text: "Max's football", who: 1 },
       ],
       note: 'Swimming kit by the door!',
+      noteBy: '👩 Mum',
     },
     {
       id: 'afternoon',
       dial: 'School run',
       time: '16:10',
       caption: 'School run: a nudge before you leave',
+      hint: 'Tick one on either screen. They stay in step.',
       greet: 'Good afternoon, family',
-      weather: '16° and bright',
-      title: 'Shopping list',
+      wx: '🌤️',
+      temp: '16°',
+      sky: 'Bright',
+      title: 'the shopping list',
       who: -1,
       tasks: [
-        { label: 'Milk', stars: 0, done: true },
-        { label: 'Bananas', stars: 0, done: false },
-        { label: 'Pasta', stars: 0, done: false },
-        { label: 'Birthday candles', stars: 0, done: false },
+        { label: 'Milk', emoji: '🥛', stars: 0, done: true },
+        { label: 'Bananas', emoji: '🍌', stars: 0, done: false },
+        { label: 'Pasta', emoji: '🍝', stars: 0, done: false },
+        { label: 'Birthday candles', emoji: '🕯️', stars: 0, done: false },
       ],
-      side: 'Today',
+      planTitle: "Today's plan",
       rows: [
-        { key: '16:15', text: 'Leave for swimming', hot: true },
-        { key: '16:30', text: "Lily's swimming" },
-        { key: '17:00', text: "Max's football" },
+        { time: '16:15', text: 'Leave for swimming', who: 0, hot: true },
+        { time: '16:30', text: "Lily's swimming", who: 0 },
+        { time: '17:00', text: "Max's football", who: 1 },
       ],
       note: 'Leave in 5 minutes',
+      noteBy: '👨 Dad',
     },
     {
       id: 'teatime',
       dial: 'Teatime',
       time: '17:45',
       caption: 'Teatime: jobs, stars and dinner',
-      greet: 'Nearly teatime',
-      weather: '13° and clear',
+      hint: PHONE_HINT,
+      greet: 'Good evening, family',
+      wx: '🌥️',
+      temp: '13°',
+      sky: 'Clear',
       title: "Max's jobs",
       who: 1,
       tasks: [
-        { label: 'Feed the cat', stars: 2, done: true },
-        { label: 'Lay the table', stars: 1, done: false },
-        { label: 'Read 10 pages', stars: 2, done: false },
-        { label: 'Tidy the shoes', stars: 1, done: false },
+        { label: 'Feed the cat', emoji: '🐱', stars: 2, done: true },
+        { label: 'Lay the table', emoji: '🍽️', stars: 1, done: false },
+        { label: 'Read 10 pages', emoji: '📖', stars: 2, done: false },
+        { label: 'Tidy the shoes', emoji: '👟', stars: 1, done: false },
       ],
-      side: 'Dinners this week',
+      planTitle: "Today's plan",
       rows: [
-        { key: plus(0), text: 'Fish and chips', hot: true },
-        { key: plus(1), text: 'Pasta bake' },
-        { key: plus(2), text: 'Curry night' },
+        { time: '18:00', text: 'Fish and chips', who: -1, hot: true },
+        { time: '19:00', text: "Lily's bath", who: 0 },
+        { time: '19:30', text: 'Bedtime story', who: 1 },
       ],
       note: 'Ingredients are on the list',
+      noteBy: '👨 Dad',
     },
     {
       id: 'bedtime',
       dial: 'Bedtime',
       time: '19:30',
       caption: 'Bedtime: calm, dark and quiet',
-      greet: 'Sleepy time',
-      weather: 'Quiet hours on',
+      hint: PHONE_HINT,
+      greet: 'Good evening, family',
+      wx: '🌙',
+      temp: '9°',
+      sky: 'Clear',
       title: "Lily's evening routine",
       who: 0,
       tasks: [
-        { label: 'Bath', stars: 1, done: true },
-        { label: 'Pyjamas', stars: 1, done: false },
-        { label: 'Brush teeth', stars: 1, done: false },
-        { label: 'Story', stars: 1, done: false },
+        { label: 'Bath', emoji: '🛁', stars: 1, done: true },
+        { label: 'Pyjamas', emoji: '👚', stars: 1, done: false },
+        { label: 'Brush teeth', emoji: '🦷', stars: 1, done: false },
+        { label: 'Story', emoji: '📚', stars: 1, done: false },
       ],
-      side: 'Reading tonight',
+      planTitle: "Tomorrow's plan",
       rows: [
-        { key: 'Book', text: 'The Sleepy Lighthouse' },
-        { key: 'Up to', text: 'Chapter 4' },
-        { key: '20:00', text: 'Lights out' },
+        { time: '8:40', text: 'School run', who: -1 },
+        { time: '16:00', text: 'Dentist for Max', who: 1 },
+        { time: '16:30', text: "Lily's swimming", who: 0 },
       ],
       note: 'Sweet dreams',
+      noteBy: '👩 Mum',
     },
   ];
 }
+
+// ---- the numbers both screens show ------------------------------------------
+// One set of words, used by the build for the first paint and by the script
+// for every tick after it, so the two cannot drift.
+
+export type Readout =
+  | 'big'
+  | 'earn'
+  | 'sum'
+  | 'stars'
+  | 'kidbig'
+  | 'frac'
+  | 'toget'
+  | 'listsum';
+
+export function tally(m: DayMoment) {
+  const n = m.tasks.length;
+  const done = m.tasks.filter((t) => t.done).length;
+  const stars = m.tasks.reduce((s, t) => s + t.stars, 0);
+  const earned = m.tasks.reduce((s, t) => s + (t.done ? t.stars : 0), 0);
+  return { n, done, stars, earned, all: n > 0 && done === n, pct: n ? (done / n) * 100 : 0 };
+}
+
+export function readout(kind: Readout, m: DayMoment): string {
+  const { n, done, stars, earned, all } = tally(m);
+  const left = stars - earned;
+  const when = m.id === 'bedtime' ? 'this evening' : 'this morning';
+  switch (kind) {
+    case 'big':
+      return all ? 'All done! 🌟' : `${done} of ${n} done`;
+    case 'earn':
+      return left ? `${left} star${left > 1 ? 's' : ''} to earn ${when}` : `Every star earned ${when}`;
+    case 'sum':
+      return all ? 'All done! 🌟' : `${done} of ${n} tasks done`;
+    case 'stars':
+      return `${earned} / ${stars}`;
+    case 'kidbig':
+      return all ? 'All done! 🎉' : `${done} of ${n} done!`;
+    case 'frac':
+      return `${done}/${n}`;
+    case 'toget':
+      return all ? 'All got!' : `${n - done} to get`;
+    case 'listsum':
+      return `${n - done} to get · ${done} done`;
+  }
+}
+
+/** A child's jobs across the whole day, for their People card. */
+export function kidTally(moments: DayMoment[], kid: number) {
+  const jobs = moments.filter((m) => m.who === kid).flatMap((m) => m.tasks);
+  const done = jobs.filter((t) => t.done).length;
+  return { n: jobs.length, done, pct: jobs.length ? (done / jobs.length) * 100 : 0 };
+}
+
+/** Today's meals on the tablet at teatime. */
+export const MEALS = [
+  { emoji: '🥞', name: 'Pancakes' },
+  { emoji: '🐟', name: 'Fish and chips' },
+];
+
+/** The post-its that stay up all day, beside the moment's own one. */
+export const NOTES = [
+  { text: 'Dentist on Thursday', by: '👨 Dad' },
+  { text: 'Bins out tonight', by: '👩 Mum' },
+];

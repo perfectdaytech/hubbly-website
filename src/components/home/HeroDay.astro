@@ -1,20 +1,67 @@
 ---
 // The hero's day dial and the two live devices (a kitchen tablet and a
-// phone) that share one state. The Morning moment is rendered here at build
-// time, so the hero looks right before the script runs and with no script at
-// all. The script below only swaps text and states in place; it never builds
-// markup, so focus stays where it is when a job is ticked.
-import { KIDS, buildMoments, dateLine, demoDate } from './heroDayData';
+// phone) that share one state. Both screens are drawn to look like the real
+// app: the tablet shows Home, and the phone shows the page for the moment
+// (a routine, the shopping list, a child's day). Every moment's screens are
+// rendered here at build time and data-phase picks which ones show, so the
+// hero looks right before the script runs and with no script at all. The
+// script below only swaps text and states in place; it never builds markup,
+// so focus stays where it is when a job is ticked.
+import {
+  EVENING,
+  FAMILY,
+  KIDS,
+  MEALS,
+  MORNING,
+  NOTES,
+  SHOPPING,
+  buildMoments,
+  dateLine,
+  demoDate,
+  kidTally,
+  readout,
+  tally,
+} from './heroDayData';
 
 const date = demoDate();
-const moments = buildMoments(date);
+const moments = buildMoments();
 const first = moments[0];
-const doneCount = first.tasks.filter((t) => t.done).length;
 const starsText = (n: number) => (n ? `, earns ${n} star${n > 1 ? 's' : ''}` : '');
-const devices = [
-  { key: 'tablet', label: 'Kitchen tablet' },
-  { key: 'phone', label: 'Phone' },
-] as const;
+const who = (i: number) => (i >= 0 ? KIDS[i] : FAMILY);
+const list = moments[SHOPPING];
+
+// Lucide's shapes (Sunrise, Moon, Settings, Calendar, Utensils, the chevrons,
+// Check, ListChecks, Star), drawn inline so the hero needs no icon font.
+const ICON = {
+  sunrise:
+    '<path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  cog: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  calendar:
+    '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+  utensils:
+    '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  left: '<path d="m15 18-6-6 6-6"/>',
+  right: '<path d="m9 18 6-6-6-6"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  lists:
+    '<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
+  star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
+};
+
+// The tablet's two routine cards, morning and evening.
+const routines = [
+  { mi: MORNING, cls: 'hd-rc-m', name: 'Morning routine', icon: ICON.sunrise, deco: '☀️' },
+  { mi: EVENING, cls: 'hd-rc-e', name: 'Evening routine', icon: ICON.moon, deco: '✨' },
+];
+// The post-its: the moment's own note first, then the ones that stay up.
+const notes = [{ text: first.note, by: first.noteBy, bind: true }, ...NOTES.map((n) => ({ ...n, bind: false }))];
+const noteLook = [
+  { cls: 'hd-pi-sun', tilt: '-2.4deg' },
+  { cls: 'hd-pi-lav', tilt: '1.6deg' },
+  { cls: 'hd-pi-mint', tilt: '-1deg' },
+];
 ---
 <div
   class="hd"
@@ -22,6 +69,7 @@ const devices = [
   data-phase={first.id}
   data-moments={JSON.stringify(moments)}
   data-kids={JSON.stringify(KIDS)}
+  data-family={JSON.stringify(FAMILY)}
 >
   <noscript>
     <style is:inline>
@@ -71,155 +119,382 @@ const devices = [
   </div>
 
   <div class="hd-stage" data-hd-stage>
-    {
-      devices.map((dev) => (
-        <div class={`hd-${dev.key}`} role="group" aria-label={dev.label}>
-          {dev.key === 'phone' && (
-            <span class="hd-sync" data-hd-sync aria-hidden="true">
-              Synced to every screen
-            </span>
-          )}
-          <div class="hd-screen">
-            {dev.key === 'tablet' ? (
-              <div class="hd-head">
-                <div>
-                  <p class="hd-clock" data-bind="time">{first.time}</p>
-                  <p class="hd-greet" data-bind="greet">{first.greet}</p>
-                  <p class="hd-date">{dateLine(date)}</p>
-                </div>
-                <span class="hd-wx" data-bind="weather">{first.weather}</span>
-              </div>
-            ) : (
-              <p class="hd-clock" data-bind="time">{first.time}</p>
-            )}
+    <!-- ---- the kitchen tablet: Home -------------------------------------- -->
+    <div class="hd-tablet" role="group" aria-label="Kitchen tablet">
+      <div class="hd-screen hd-tab">
+        <span class="hd-blob hd-blob-a" aria-hidden="true"></span>
+        <span class="hd-blob hd-blob-b" aria-hidden="true"></span>
 
-            <div class="hd-main">
-              <div class="hd-card">
-                <p class="hd-card-title">
-                  <span data-bind="title">{first.title}</span>
-                  {dev.key === 'tablet' && (
-                    <span class="hd-ring" data-hd-ring>
-                      {doneCount} of {first.tasks.length}
+        <div class="hd-head">
+          <div class="hd-when">
+            <p class="hd-clock" data-bind="time">{first.time}</p>
+            <p class="hd-greet" data-bind="greet">{first.greet}</p>
+            <p class="hd-date">{dateLine(date)}</p>
+          </div>
+          <ul class="hd-notes">
+            {
+              notes.map((n, i) => (
+                <li class={`hd-pi ${noteLook[i].cls}`} style={`--tilt:${noteLook[i].tilt}`}>
+                  <p class="hd-pi-t" data-bind={n.bind ? 'note' : undefined}>
+                    {n.text}
+                  </p>
+                  <p class="hd-pi-by" data-bind={n.bind ? 'noteBy' : undefined}>
+                    {n.by}
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="hd-tools">
+            <p class="hd-wx">
+              <span class="hd-wx-e" data-bind="wx" aria-hidden="true">{first.wx}</span>
+              <span>
+                <b data-bind="temp">{first.temp}</b>
+                <small data-bind="sky">{first.sky}</small>
+              </span>
+            </p>
+            <span class="hd-cog" aria-hidden="true">
+              <svg class="hd-i" viewBox="0 0 24 24" set:html={ICON.cog} />
+            </span>
+          </div>
+        </div>
+
+        <div class="hd-routines">
+          {
+            routines.map((r) => {
+              const c = tally(moments[r.mi]);
+              return (
+                <div class={`hd-rc ${r.cls}`} data-hd-rc={r.mi}>
+                  <span class="hd-rc-deco" aria-hidden="true">
+                    {r.deco}
+                  </span>
+                  <span class="hd-rc-ico" aria-hidden="true">
+                    <svg class="hd-i" viewBox="0 0 24 24" set:html={r.icon} />
+                  </span>
+                  <div class="hd-rc-body">
+                    <p class="hd-rc-title">{r.name}</p>
+                    <p class="hd-rc-line">
+                      <span data-hd-of={r.mi} data-hd-show="sum">
+                        {readout('sum', moments[r.mi])}
+                      </span>
+                      <span class="hd-rc-stars">
+                        <span aria-hidden="true">⭐</span>{' '}
+                        <span data-hd-of={r.mi} data-hd-show="stars">
+                          {readout('stars', moments[r.mi])}
+                        </span>{' '}
+                        stars
+                      </span>
+                    </p>
+                    <span class="hd-bar" aria-hidden="true">
+                      <span data-hd-of={r.mi} data-hd-show="bar" style={`width:${c.pct}%`} />
                     </span>
-                  )}
+                  </div>
+                </div>
+              );
+            })
+          }
+        </div>
+
+        <div class="hd-bottom">
+          <div class="hd-card hd-plan">
+            <p class="hd-ct">
+              <svg class="hd-i" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON.calendar} />
+              <span data-bind="planTitle">{first.planTitle}</span>
+            </p>
+            <ul class="hd-plan-rows">
+              {
+                first.rows.map((r) => (
+                  <li data-hd-row class={r.hot ? 'is-hot' : undefined} style={`--m:${who(r.who).color}`}>
+                    <b class="hd-k">{r.time}</b>
+                    <span class="hd-v">{r.text}</span>
+                    <span class="hd-pav" aria-hidden="true">
+                      {who(r.who).avatar}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="hd-card hd-meals">
+            <p class="hd-ct">
+              <svg class="hd-i" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON.utensils} />
+              Today's meals
+            </p>
+            {
+              MEALS.map((meal) => (
+                <p class="hd-meal">
+                  <span aria-hidden="true">{meal.emoji}</span>
+                  {meal.name}
                 </p>
-                <ul class="hd-tasks">
-                  {first.tasks.map((t, i) => (
+              ))
+            }
+            <p class="hd-meals-more">Tap to plan the week</p>
+          </div>
+
+          <div class="hd-card hd-list">
+            <p class="hd-ct">
+              <span aria-hidden="true">🛒</span>
+              <span>
+                Shopping · <span data-hd-of={SHOPPING} data-hd-show="listsum">
+                  {readout('listsum', list)}
+                </span>
+              </span>
+            </p>
+            <ul class="hd-sq-rows">
+              {
+                list.tasks.map((t, i) => (
+                  <li>
+                    <button
+                      type="button"
+                      class="hd-task hd-sq-row"
+                      data-m={SHOPPING}
+                      data-i={i}
+                      aria-pressed={t.done ? 'true' : 'false'}
+                    >
+                      <span class="hd-sq" aria-hidden="true">
+                        <svg class="hd-i" viewBox="0 0 24 24" set:html={ICON.check} />
+                      </span>
+                      <span class="hd-t">{t.label}</span>
+                    </button>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="hd-people">
+            {
+              KIDS.map((k, i) => {
+                const c = kidTally(moments, i);
+                return (
+                  <div class="hd-kid" data-hd-kid={i} style={`--k:${k.color}`}>
+                    <div class="hd-kid-top">
+                      <span class="hd-av" aria-hidden="true">
+                        {k.avatar}
+                      </span>
+                      <div class="hd-kid-who">
+                        <p class="hd-kid-name">{k.name}</p>
+                        <p class="hd-kid-stars">
+                          <span aria-hidden="true">⭐</span> <b data-hd-stars>{k.stars}</b>{' '}
+                          stars
+                          <span class="sr-only" data-hd-kidsum>
+                            , {c.done} of {c.n} tasks done
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+                    <span class="hd-bar" aria-hidden="true">
+                      <span data-hd-kidbar style={`width:${c.pct}%`} />
+                    </span>
+                  </div>
+                );
+              })
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- the phone: the page for the moment ---------------------------- -->
+    <div class="hd-phone" role="group" aria-label="Phone">
+      <span class="hd-sync" data-hd-sync aria-hidden="true">Synced to every screen</span>
+      <div class="hd-screen hd-ph">
+        <p class="hd-sbar" aria-hidden="true"><span data-bind="time">{first.time}</span></p>
+        {
+          moments.map((m, mi) => {
+            const kid = m.who >= 0 ? KIDS[m.who] : undefined;
+            const c = tally(m);
+            const tint = kid ? `--m:${kid.color}` : undefined;
+            if (m.id === 'afternoon') {
+              return (
+                <section class="hd-pg hd-pg-list" data-pg={m.id}>
+                  <div class="hd-pg-head">
+                    <span class="hd-back" aria-hidden="true">
+                      <svg class="hd-i" viewBox="0 0 24 24" set:html={ICON.left} />
+                    </span>
+                    <span class="hd-badge hd-badge-mint" aria-hidden="true">
+                      <svg class="hd-i" viewBox="0 0 24 24" set:html={ICON.lists} />
+                    </span>
+                    <p class="hd-pg-title">Lists</p>
+                  </div>
+                  <p class="hd-pg-big" data-hd-of={mi} data-hd-show="toget">
+                    {readout('toget', m)}
+                  </p>
+                  <p class="hd-pg-sub">
+                    in Shopping
+                    <svg class="hd-i" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON.right} />
+                  </p>
+                  <ul class="hd-lrows">
+                    {m.tasks.map((t, i) => (
+                      <li>
+                        <button
+                          type="button"
+                          class="hd-task hd-lrow"
+                          data-m={mi}
+                          data-i={i}
+                          aria-pressed={t.done ? 'true' : 'false'}
+                        >
+                          <span class="hd-circ" aria-hidden="true">
+                            <svg class="hd-i" viewBox="0 0 24 24" set:html={ICON.check} />
+                          </span>
+                          <span class="hd-t">{t.label}</span>
+                          <svg class="hd-i hd-lrow-go" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON.right} />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            }
+            return (
+              <section class={`hd-pg hd-pg-${m.id}`} data-pg={m.id} style={tint}>
+                {m.id === 'teatime' ? (
+                  <>
+                    <div class="hd-pg-head">
+                      <span class="hd-back" aria-hidden="true">
+                        <svg class="hd-i" viewBox="0 0 24 24" set:html={ICON.left} />
+                      </span>
+                      <span class="hd-pg-av" aria-hidden="true">
+                        {kid?.avatar}
+                      </span>
+                      <p class="hd-pg-title">{kid?.name}'s today</p>
+                    </div>
+                    <div class="hd-reward">
+                      <span class="hd-jar" data-hd-of={mi} data-hd-show="jar" style={`--fill:${c.pct}%`} aria-hidden="true">
+                        <span>⭐</span>
+                      </span>
+                      <p data-hd-of={mi} data-hd-show="kidbig">
+                        {readout('kidbig', m)}
+                      </p>
+                    </div>
+                    <p class="hd-tap">
+                      <span aria-hidden="true">👆</span> Tap a picture when you've done it
+                    </p>
+                    <div class="hd-sec">
+                      <span class="hd-badge hd-badge-kid" aria-hidden="true">
+                        <svg class="hd-i" viewBox="0 0 24 24" set:html={ICON.star} />
+                      </span>
+                      <p>Anytime</p>
+                      <span class="hd-frac" data-hd-of={mi} data-hd-show="frac">
+                        {readout('frac', m)}
+                      </span>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div class="hd-pg-head">
+                      <span class="hd-back" aria-hidden="true">
+                        <svg class="hd-i" viewBox="0 0 24 24" set:html={ICON.left} />
+                      </span>
+                      <span class={`hd-badge ${m.id === 'bedtime' ? 'hd-badge-night' : 'hd-badge-morn'}`} aria-hidden="true">
+                        <svg class="hd-i" viewBox="0 0 24 24" set:html={m.id === 'bedtime' ? ICON.moon : ICON.sunrise} />
+                      </span>
+                      <p class="hd-pg-title">{m.id === 'bedtime' ? 'Evening routine' : 'Morning routine'}</p>
+                      {m.id === 'bedtime' && (
+                        <span class="hd-moon" aria-hidden="true">
+                          🌙
+                        </span>
+                      )}
+                    </div>
+                    <div class="hd-pg-sum">
+                      <p class="hd-pg-big" data-hd-of={mi} data-hd-show="big">
+                        {readout('big', m)}
+                      </p>
+                      <span class="hd-pill" aria-hidden="true">
+                        {kid?.avatar}
+                        <span class="hd-pill-name">{kid?.name}</span>
+                        <svg class="hd-i" viewBox="0 0 24 24" set:html={ICON.down} />
+                      </span>
+                    </div>
+                    <p class="hd-pg-sub" data-hd-of={mi} data-hd-show="earn">
+                      {readout('earn', m)}
+                    </p>
+                  </>
+                )}
+                <ul class="hd-tiles">
+                  {m.tasks.map((t, i) => (
                     <li>
                       <button
                         type="button"
-                        class="hd-task"
+                        class="hd-task hd-tile"
+                        data-m={mi}
                         data-i={i}
                         aria-pressed={t.done ? 'true' : 'false'}
                       >
-                        <span class="hd-box" aria-hidden="true">
-                          <svg
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            stroke="#fff"
-                            stroke-width="2.6"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          >
-                            <path d="M3.5 8.5l3 3 6-7" />
-                          </svg>
+                        <span class="hd-tick" aria-hidden="true">
+                          <svg class="hd-i" viewBox="0 0 24 24" set:html={ICON.check} />
+                        </span>
+                        <span class="hd-tile-e" aria-hidden="true">
+                          {t.emoji}
                         </span>
                         <span class="hd-t">{t.label}</span>
-                        <span class="hd-st" aria-hidden="true" hidden={!t.stars}>
-                          +{t.stars} ★
+                        <span class="hd-chip" aria-hidden="true">
+                          ⭐ {t.stars}
                         </span>
-                        <span class="hd-sr sr-only">{starsText(t.stars)}</span>
+                        <span class="sr-only">{starsText(t.stars)}</span>
                       </button>
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              {dev.key === 'tablet' && (
-                <div class="hd-card hd-side">
-                  <p class="hd-card-title">
-                    <span data-bind="side">{first.side}</span>
-                  </p>
-                  <ul class="hd-rows">
-                    {first.rows.map((r) => (
-                      <li data-hd-row class={r.hot ? 'is-hot' : ''}>
-                        <span class="hd-k">{r.key}</span>
-                        <span class="hd-v">{r.text}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p class="hd-note" data-bind="note">{first.note}</p>
-                </div>
-              )}
-            </div>
-
-            {dev.key === 'tablet' && (
-              <div class="hd-foot">
-                {KIDS.map((k, i) => (
-                  <span class="hd-kid" data-hd-kid={i}>
-                    <span class="hd-av" aria-hidden="true">{k.avatar}</span>
-                    {k.name}
-                    <span class="hd-n">
-                      <span data-hd-stars>{k.stars}</span>
-                      <span aria-hidden="true">★</span>
-                      <span class="sr-only">stars</span>
-                    </span>
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      ))
-    }
-    <p class="hd-hint">Go on, tick one. Both screens are live.</p>
+              </section>
+            );
+          })
+        }
+      </div>
+    </div>
+    <p class="hd-hint" data-bind="hint">{first.hint}</p>
   </div>
 
   <p class="sr-only" role="status" data-hd-status></p>
 </div>
 
 <style>
+  /* The tablet's skin colours. Registered, so the gradients that use them
+     fade from the light skin to Hubbly Dark instead of jumping. */
+  @property --hdt-bg1 {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #fff8ee;
+  }
+  @property --hdt-bg2 {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #fbefd8;
+  }
+  @property --hdt-rc1 {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #ffe5c2;
+  }
+  @property --hdt-rc2 {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #ffb088;
+  }
+
   .hd {
     container: hd / inline-size;
     width: 100%;
     max-width: 640px;
     margin-inline: auto;
-    /* Screen colours for the light phases. Bedtime overrides them below. */
+    /* Colours around the devices for the light phases. Bedtime overrides
+       them below. */
     --hd-ink: #2d3142;
     --hd-glass: rgb(255 255 255 / 0.62);
     --hd-glass-line: rgb(45 49 66 / 0.14);
     --hd-focus: var(--color-coral-deep);
-    --hd-screen: #fffdf8;
-    --hd-card: #fff3e2;
-    --hd-screen-ink: #2d3142;
-    --hd-screen-soft: #5d6278;
-    --hd-row: rgb(255 255 255 / 0.75);
-    --hd-star: #8a5a0f;
-    --hd-box: #d64545;
-    --hd-ring-bg: rgb(255 255 255 / 0.85);
-    --hd-ring-ink: var(--color-coral-deep);
+    --hd-fade:
+      background-color 0.9s ease,
+      color 0.9s ease,
+      border-color 0.9s ease;
     color: var(--hd-ink);
-  }
-  .hd[data-phase='afternoon'] {
-    --hd-card: #e6f5f0;
-  }
-  .hd[data-phase='teatime'] {
-    --hd-card: #ffe9dc;
   }
   .hd[data-phase='bedtime'] {
     --hd-ink: #f0e8d6;
     --hd-glass: rgb(37 43 74 / 0.7);
     --hd-glass-line: rgb(240 232 214 / 0.22);
     --hd-focus: #ffb4ae;
-    --hd-screen: #1d2242;
-    --hd-card: #2a305a;
-    --hd-screen-ink: #f0e8d6;
-    --hd-screen-soft: #b4b7d3;
-    --hd-row: rgb(240 232 214 / 0.09);
-    --hd-star: var(--color-sun);
-    --hd-box: var(--color-coral);
-    --hd-ring-bg: rgb(240 232 214 / 0.14);
-    --hd-ring-ink: var(--color-sun);
   }
   .hd :focus-visible {
     outline: 3px solid var(--hd-focus);
@@ -372,7 +647,8 @@ const devices = [
   /* ---- the devices --------------------------------------------------- */
   /* Narrow (phones): the tablet takes the full width, and the phone sits
      under its bottom edge on the right with the hint beside it, so it never
-     covers anything you can tick. */
+     covers anything you can tick. Both keep one shape in every moment, so
+     nothing below them jumps when the moment changes. */
   .hd-stage {
     position: relative;
     display: grid;
@@ -386,6 +662,8 @@ const devices = [
     grid-area: tablet;
     position: relative;
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    aspect-ratio: 6 / 5;
     padding: 10px;
     border-radius: 26px;
     background: #23263a;
@@ -400,15 +678,18 @@ const devices = [
     position: absolute;
     inset: 10px;
     border-radius: 18px;
-    background: linear-gradient(115deg, rgb(255 255 255 / 0.22) 0%, rgb(255 255 255 / 0) 30%);
+    background: linear-gradient(115deg, rgb(255 255 255 / 0.18) 0%, rgb(255 255 255 / 0) 26%);
     mix-blend-mode: screen;
     pointer-events: none;
   }
   .hd-phone {
     grid-area: phone;
+    align-self: start;
     position: relative;
     z-index: 2;
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    aspect-ratio: 9 / 17.5;
     margin-top: -14px;
     padding: 7px;
     border-radius: 28px;
@@ -439,18 +720,29 @@ const devices = [
       color 0.9s ease;
   }
 
+  /* A wider tablet is a landscape one. */
+  @container hd (min-width: 400px) {
+    .hd-tablet {
+      aspect-ratio: 3 / 2;
+    }
+  }
+
   /* Wide: the tablet stands on the left and the phone leans in front of its
-     bottom right corner, over the bezel and the edge of the schedule card. */
+     bottom right corner. The stage is made just tall enough that the phone's
+     top clears the tablet's header, so the clock and the weather stay in
+     view. */
   @container hd (min-width: 520px) {
     .hd-stage {
       display: block;
-      padding-bottom: 40px;
-      perspective: 1500px;
       --hd-phone-w: clamp(132px, 27%, 168px);
+      padding-bottom: max(
+        40px,
+        calc(var(--hd-phone-w) * 17.5 / 9 - (100% - var(--hd-phone-w) * 0.82) / 1.5 + 64px)
+      );
+      perspective: 1500px;
     }
     .hd-tablet {
       width: calc(100% - var(--hd-phone-w) * 0.82);
-      aspect-ratio: 4 / 3;
       transform: rotateX(var(--hd-rx, 4deg)) rotateY(var(--hd-ry, -6deg));
     }
     .hd-phone {
@@ -458,7 +750,6 @@ const devices = [
       right: 0;
       bottom: 0;
       width: var(--hd-phone-w);
-      aspect-ratio: 9 / 17.5;
       margin: 0;
       transform: rotateX(var(--hd-rx, 4deg)) rotateY(calc(var(--hd-ry, -6deg) - 6deg))
         translateZ(50px);
@@ -474,238 +765,369 @@ const devices = [
   }
 
   .hd-screen {
-    container: hdscreen / inline-size;
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    font-family: var(--font-body);
+  }
+  .hd-i {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .hd-t {
+    min-width: 0;
+  }
+
+  /* ---- tablet: Home, in the light skin and in Hubbly Dark ------------ */
+  .hd-tab {
+    container: hdtab / inline-size;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    min-width: 0;
-    padding: 14px;
-    border-radius: 18px;
-    background: var(--hd-screen);
-    color: var(--hd-screen-ink);
-    transition:
-      background-color 0.9s ease,
-      color 0.9s ease;
-  }
-  .hd-phone .hd-screen {
     gap: 7px;
-    padding: 18px 8px 10px;
-    border-radius: 22px;
+    padding: 9px 10px;
+    background: linear-gradient(170deg, var(--hdt-bg1), var(--hdt-bg2));
+    color: var(--t-ink);
+    --hdt-bg1: #fff8ee;
+    --hdt-bg2: #fbefd8;
+    --hdt-rc1: #ffe5c2;
+    --hdt-rc2: #ffb088;
+    --t-card: #fff;
+    --t-chip: #f7f2ea;
+    --t-ink: #2d3142;
+    --t-soft: #4a4f66;
+    --t-date: #5f6377;
+    --t-line: rgb(74 79 102 / 0.7);
+    --t-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+    --t-blob-a: rgb(255 176 136 / 0.22);
+    --t-blob-b: rgb(136 217 192 / 0.22);
+    /* the app's #a23e3e, a shade deeper so small text passes 4.5:1 on the
+       peach end of the card */
+    --t-rc-ink: #943636;
+    --t-rc-sub: #7a3030;
+    --t-rc-fill: #ff6b6b;
+    --t-rc-track: rgb(255 255 255 / 0.45);
+    --t-rc-ico: rgb(255 248 238 / 0.6);
+    --t-pi-sun: #f6d272;
+    --t-pi-lav: #cfb9f7;
+    --t-pi-mint: #a3dcc9;
+    --t-pi-ink: #2d3142;
+    --t-pi-by: #4a4f66;
+    --t-tape: rgb(255 255 255 / 0.55);
+    transition:
+      var(--hd-fade),
+      --hdt-bg1 0.9s ease,
+      --hdt-bg2 0.9s ease,
+      --hdt-rc1 0.9s ease,
+      --hdt-rc2 0.9s ease;
   }
-  /* the phone's camera notch */
-  .hd-phone .hd-screen::before {
-    content: '';
-    align-self: center;
-    width: 34%;
-    height: 5px;
-    margin: -10px 0 2px;
-    border-radius: 99px;
-    background: color-mix(in srgb, currentColor 22%, transparent);
+  /* Hubbly Dark: the skin a household picks for the evening, not one that
+     switches on by itself. Same layout, cool slate neutrals, muted accents. */
+  .hd[data-phase='bedtime'] .hd-tab {
+    --hdt-bg1: #13151e;
+    --hdt-bg2: #13151e;
+    --hdt-rc1: #2a2634;
+    --hdt-rc2: #201e2b;
+    --t-card: #1e2230;
+    --t-chip: #2a2f40;
+    --t-ink: #e7e9f1;
+    --t-soft: #9ba1b6;
+    --t-date: #9ba1b6;
+    --t-line: rgb(155 161 182 / 0.7);
+    --t-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+    --t-blob-a: rgb(231 165 130 / 0.14);
+    --t-blob-b: rgb(132 210 187 / 0.1);
+    --t-rc-ink: #e7e9f1;
+    --t-rc-sub: #9ba1b6;
+    --t-rc-fill: #e7a582;
+    --t-rc-track: rgb(255 255 255 / 0.14);
+    --t-rc-ico: rgb(255 255 255 / 0.08);
+    --t-pi-sun: #3f3b30;
+    --t-pi-lav: #36344c;
+    --t-pi-mint: #2d4044;
+    --t-pi-ink: #e7e9f1;
+    --t-pi-by: #b4b9cb;
+    --t-tape: rgb(255 255 255 / 0.12);
+  }
+  .hd-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(20px);
+    pointer-events: none;
+    transition: background-color 0.9s ease;
+  }
+  .hd-blob-a {
+    top: -30%;
+    right: -12%;
+    width: 52%;
+    aspect-ratio: 1;
+    background-color: var(--t-blob-a);
+  }
+  .hd-blob-b {
+    bottom: -34%;
+    left: -14%;
+    width: 46%;
+    aspect-ratio: 1;
+    background-color: var(--t-blob-b);
+  }
+  .hd-head,
+  .hd-routines,
+  .hd-bottom {
+    position: relative;
   }
 
   .hd-head {
     display: flex;
     align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
+    gap: 9px;
+  }
+  .hd-when {
+    flex: none;
   }
   .hd-clock {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 7cqw, 2.4rem);
+    font-size: 26px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     line-height: 1;
-  }
-  .hd-phone .hd-clock {
-    font-size: 1.2rem;
+    letter-spacing: -0.01em;
   }
   .hd-greet {
     margin-top: 3px;
-    font-size: clamp(0.8rem, 2.6cqw, 1rem);
-    font-weight: 800;
+    color: var(--t-soft);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: var(--hd-fade);
   }
   .hd-date {
-    color: var(--hd-screen-soft);
-    font-size: clamp(0.72rem, 2cqw, 0.82rem);
-    font-weight: 700;
-  }
-  .hd-wx {
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: var(--hd-card);
-    font-size: clamp(0.72rem, 2.1cqw, 0.86rem);
-    font-weight: 800;
-    white-space: nowrap;
-    transition: background-color 0.9s ease;
-  }
-  .hd-main {
-    display: grid;
-    flex: 1;
-    gap: 10px;
-    align-content: start;
-  }
-  @container hdscreen (min-width: 340px) {
-    .hd-main {
-      grid-template-columns: 1.2fr 1fr;
-    }
-  }
-  /* On a narrow screen the schedule card shrinks to what matters now: the
-     highlighted row, if there is one, and the sticky note. */
-  @container hdscreen (max-width: 339.98px) {
-    .hd-card.hd-side {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding: 0;
-      background: none;
-    }
-    .hd-side .hd-card-title,
-    .hd-side li:not(.is-hot) {
-      display: none;
-    }
-    .hd-side .hd-rows li.is-hot {
-      padding-block: 6px;
-    }
-    .hd-side .hd-note {
-      margin-top: 0;
-    }
-  }
-  .hd-card {
-    padding: 10px;
-    border-radius: 16px;
-    background: var(--hd-card);
-    transition: background-color 0.9s ease;
-  }
-  .hd-phone .hd-card {
-    padding: 0;
-    background: none;
-  }
-  .hd-card-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
-    font-family: var(--font-display);
-    font-size: clamp(0.86rem, 2.6cqw, 1.02rem);
-    font-weight: 600;
-    line-height: 1.15;
-  }
-  .hd-phone .hd-card-title {
-    margin-bottom: 6px;
-    font-size: 0.8rem;
-  }
-  .hd-ring {
-    padding: 2px 9px;
-    border-radius: 999px;
-    background: var(--hd-ring-bg);
-    color: var(--hd-ring-ink);
-    font-family: var(--font-body);
-    font-size: 0.76em;
-    font-weight: 800;
-    white-space: nowrap;
-    transition:
-      background-color 0.4s ease,
-      color 0.4s ease;
-  }
-  .hd-ring.is-done {
-    background: var(--color-coral-deep);
-    color: #fff;
-  }
-  .hd[data-phase='bedtime'] .hd-ring.is-done {
-    background: var(--color-sun);
-    color: #3b2c05;
+    color: var(--t-date);
+    font-size: 10px;
+    line-height: 1.25;
+    transition: var(--hd-fade);
   }
 
-  .hd-tasks {
-    display: grid;
-    gap: 5px;
+  /* Post-its: the first thing to go when the screen is narrow. */
+  .hd-notes {
+    display: none;
+    flex: 1;
+    min-width: 0;
+    gap: 9px;
     margin: 0;
-    padding: 0;
+    padding: 3px 2px 0;
     list-style: none;
   }
-  .hd-task {
+  .hd-pi {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 128px;
+    padding: 8px 7px 5px;
+    border-radius: 4px;
+    background-color: var(--pi);
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.12);
+    color: var(--t-pi-ink);
+    transform: rotate(var(--tilt));
+    transition: var(--hd-fade);
+  }
+  .hd-pi::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 32%;
+    width: 36%;
+    height: 7px;
+    background: var(--t-tape);
+    transition: background-color 0.9s ease;
+  }
+  .hd-pi-sun {
+    --pi: var(--t-pi-sun);
+  }
+  .hd-pi-lav {
+    --pi: var(--t-pi-lav);
+  }
+  .hd-pi-mint {
+    --pi: var(--t-pi-mint);
+  }
+  .hd-pi-t {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .hd-pi-by {
+    margin-top: 4px;
+    padding-top: 3px;
+    border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    color: var(--t-pi-by);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: var(--hd-fade);
+  }
+  .hd-tools {
+    display: flex;
+    flex: none;
+    align-items: flex-start;
+    gap: 5px;
+    margin-left: auto;
+  }
+  .hd-wx {
     display: flex;
     align-items: center;
-    gap: 9px;
-    width: 100%;
-    min-height: 44px;
-    padding: 6px 9px;
-    border: 0;
-    border-radius: 12px;
-    background: var(--hd-row);
-    color: inherit;
-    font: inherit;
-    font-size: clamp(0.8rem, 2.3cqw, 0.92rem);
-    font-weight: 700;
-    line-height: 1.2;
-    text-align: left;
-    cursor: pointer;
-    transition:
-      transform 0.25s var(--ease-pop),
-      background-color 0.4s ease;
+    gap: 5px;
+    padding: 4px 9px 4px 6px;
+    border-radius: 10px;
+    background-color: var(--t-card);
+    box-shadow: var(--t-shadow);
+    line-height: 1.15;
+    transition: var(--hd-fade);
   }
-  .hd-task:hover {
-    transform: translateX(3px);
+  .hd-wx-e {
+    font-size: 16px;
+    line-height: 1;
   }
-  .hd-phone .hd-task {
-    gap: 6px;
-    padding: 5px 7px;
-    font-size: 0.78rem;
+  .hd-wx b {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
   }
-  /* A mouse on a wide layout can hit a slimmer row. Touch keeps 44px. */
-  @media (pointer: fine) {
-    @container hd (min-width: 520px) {
-      .hd-task {
-        min-height: 34px;
-      }
-      .hd-phone .hd-task {
-        min-height: 30px;
-      }
-    }
+  .hd-wx small {
+    display: block;
+    color: var(--t-soft);
+    font-size: 10px;
+    font-weight: 600;
+    transition: var(--hd-fade);
   }
-  .hd-box {
+  .hd-cog {
     display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background-color: var(--t-card);
+    box-shadow: var(--t-shadow);
+    font-size: 15px;
+    transition: var(--hd-fade);
+  }
+
+  /* Routine cards: the morning one in the skin, the evening one always
+     the night palette, as the app draws them. */
+  .hd-routines {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .hd-rc {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+    padding: 7px 10px 8px;
+    border-radius: 12px;
+    box-shadow: var(--t-shadow);
+    color: var(--rc-sub);
+    --bar-track: var(--rc-track);
+    --bar-fill: var(--rc-fill);
+    transition: var(--hd-fade);
+  }
+  .hd-rc-m {
+    background: linear-gradient(135deg, var(--hdt-rc1), var(--hdt-rc2));
+    --rc-ink: var(--t-rc-ink);
+    --rc-sub: var(--t-rc-sub);
+    --rc-fill: var(--t-rc-fill);
+    --rc-track: var(--t-rc-track);
+    --rc-ico: var(--t-rc-ico);
+  }
+  .hd-rc-e {
+    background: linear-gradient(135deg, #1a1f3a, #252b4a);
+    --rc-ink: #f0e8d6;
+    --rc-sub: #d6d3e3;
+    --rc-fill: #b89dfc;
+    --rc-track: rgb(255 255 255 / 0.15);
+    --rc-ico: rgb(255 255 255 / 0.08);
+  }
+  .hd-rc-ico {
+    display: none;
     flex: none;
     place-items: center;
-    width: 1.35em;
-    height: 1.35em;
-    border: 2px solid var(--hd-box);
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
-    transition:
-      background-color 0.25s ease,
-      transform 0.35s var(--ease-pop);
+    background-color: var(--rc-ico);
+    color: var(--rc-ink);
+    font-size: 17px;
+    transition: var(--hd-fade);
   }
-  .hd-box svg {
-    width: 70%;
-    height: 70%;
-    opacity: 0;
-    transition: opacity 0.2s ease;
+  .hd-rc-body {
+    flex: 1;
+    min-width: 0;
   }
-  .hd-task[aria-pressed='true'] .hd-box {
-    background: var(--hd-box);
-    transform: scale(1.08);
+  .hd-rc-title {
+    overflow: hidden;
+    padding-right: 14px;
+    color: var(--rc-ink);
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.15;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: var(--hd-fade);
   }
-  .hd-task[aria-pressed='true'] .hd-box svg {
-    opacity: 1;
-  }
-  .hd-task[aria-pressed='true'] .hd-t {
-    text-decoration: line-through;
-    opacity: 0.72;
-  }
-  .hd-st {
-    margin-left: auto;
-    color: var(--hd-star);
-    font-size: 0.85em;
-    font-weight: 800;
+  .hd-rc-line {
+    display: flex;
+    flex-direction: column;
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.25;
     white-space: nowrap;
   }
-  .hd-st[hidden],
-  .hd-phone .hd-st {
-    display: none;
+  .hd-rc-stars {
+    font-weight: 800;
   }
-  .hd-task.is-landed {
+  .hd-rc-deco {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    font-size: 12px;
+    line-height: 1;
+    opacity: 0.6;
+  }
+  .hd-bar {
+    display: block;
+    height: 5px;
+    margin-top: 4px;
+    overflow: hidden;
+    border-radius: 3px;
+    background-color: var(--bar-track);
+    transition: background-color 0.9s ease;
+  }
+  .hd-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background-color: var(--bar-fill);
+    transition:
+      width 0.5s ease,
+      background-color 0.9s ease;
+  }
+  .is-landed {
     animation: hd-landed 0.9s ease;
   }
   @keyframes hd-landed {
@@ -713,94 +1135,860 @@ const devices = [
       box-shadow: 0 0 0 0 rgb(136 217 192 / 0.95);
     }
     100% {
-      box-shadow: 0 0 0 14px rgb(136 217 192 / 0);
+      box-shadow: 0 0 0 12px rgb(136 217 192 / 0);
     }
   }
 
-  .hd-rows {
+  /* The bottom row: Today's plan, then the moment's own card. Which cards
+     show is set by data-phase alone, so it is right with no script too. */
+  .hd-bottom {
     display: grid;
+    flex: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: start;
+    min-height: 0;
+  }
+  .hd-card {
+    min-width: 0;
+    padding: 7px 9px 8px;
+    border-radius: 12px;
+    background-color: var(--t-card);
+    box-shadow: var(--t-shadow);
+    transition: var(--hd-fade);
+  }
+  .hd-ct {
+    display: flex;
+    align-items: center;
     gap: 5px;
+    margin-bottom: 5px;
+    overflow: hidden;
+    color: var(--t-soft);
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: var(--hd-fade);
+  }
+  .hd-ct > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hd-ct .hd-i {
+    font-size: 12px;
+  }
+  .hd-meals,
+  .hd-list,
+  .hd-people {
+    display: none;
+  }
+  .hd[data-phase='afternoon'] .hd-list,
+  .hd[data-phase='teatime'] .hd-meals {
+    display: block;
+  }
+  /* The list goes on the left, clear of the phone that leans over the
+     tablet's right edge, so every item stays easy to tick. */
+  .hd[data-phase='afternoon'] .hd-list {
+    order: -1;
+  }
+  .hd[data-phase='morning'] .hd-people,
+  .hd[data-phase='teatime'] .hd-people,
+  .hd[data-phase='bedtime'] .hd-people {
+    display: grid;
+  }
+  /* A small tablet has room for two cards at teatime: dinner and the
+     children, whose stars are the point of the moment. */
+  .hd[data-phase='teatime'] .hd-plan {
+    display: none;
+  }
+
+  .hd-plan-rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: clamp(0.78rem, 2.2cqw, 0.88rem);
-    font-weight: 700;
   }
-  .hd-rows li {
+  .hd-plan-rows li {
     display: flex;
-    align-items: baseline;
-    gap: 8px;
-    padding: 5px 9px;
-    border-radius: 10px;
-    background: var(--hd-row);
-    transition:
-      background-color 0.4s ease,
-      color 0.4s ease;
+    align-items: center;
+    gap: 5px;
+    min-height: 21px;
+    padding: 2px 5px 2px 4px;
+    border-radius: 7px;
+    background-color: var(--t-chip);
+    font-size: 10.5px;
+    line-height: 1.2;
+    transition: var(--hd-fade);
+  }
+  .hd-plan-rows li::before {
+    content: '';
+    flex: none;
+    align-self: stretch;
+    width: 3px;
+    border-radius: 2px;
+    background-color: var(--m);
+    transition: background-color 0.4s ease;
   }
   .hd-k {
     flex: none;
-    min-width: 3.1em;
-    color: var(--hd-screen-soft);
     font-variant-numeric: tabular-nums;
     font-weight: 800;
   }
-  .hd-rows li.is-hot {
-    background: var(--color-coral-deep);
-    color: #fff;
+  .hd-v {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--t-soft);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: var(--hd-fade);
   }
-  .hd-rows li.is-hot .hd-k {
-    color: #fff;
+  .hd-pav {
+    display: none;
+    flex: none;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--m) 24%, var(--t-card));
+    font-size: 10px;
+    line-height: 1;
   }
-  .hd-note {
-    width: fit-content;
-    max-width: 100%;
-    margin-top: 8px;
-    padding: 6px 10px;
-    border-radius: 4px 14px 14px 14px;
-    background: var(--color-sun);
-    color: #3b2c05;
-    font-size: clamp(0.76rem, 2.1cqw, 0.84rem);
-    font-weight: 800;
-    transform: rotate(-1.5deg);
+  .hd-plan-rows li.is-hot {
+    background-color: color-mix(in srgb, var(--m) 22%, var(--t-card));
+  }
+  .hd-plan-rows li.is-hot .hd-v {
+    color: var(--t-ink);
+    font-weight: 700;
   }
 
-  .hd-foot {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+  .hd-meals {
+    background: linear-gradient(135deg, #ffeadb, #fff4d6);
   }
-  .hd-kid {
+  .hd-meal {
     display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 4px 12px 4px 5px;
-    border-radius: 999px;
-    background: var(--hd-card);
-    font-size: clamp(0.76rem, 2.2cqw, 0.88rem);
-    font-weight: 800;
-    transition: background-color 0.9s ease;
+    gap: 5px;
+    margin-top: 3px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .hd-meals-more {
+    margin-top: 5px;
+    color: var(--t-soft);
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  /* The pinned list: square tick boxes, tickable here as on the phone. */
+  .hd-sq-rows {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hd-sq-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 22px;
+    padding: 1px 3px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: left;
+    cursor: pointer;
+    transition: var(--hd-fade);
+  }
+  .hd-sq-row:hover {
+    background-color: var(--t-chip);
+  }
+  .hd-sq {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--t-line);
+    border-radius: 4px;
+    color: #fff;
+    font-size: 10px;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.35s var(--ease-pop);
+  }
+  .hd-sq .hd-i,
+  .hd-circ .hd-i,
+  .hd-tick .hd-i {
+    stroke-width: 3.4;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .hd-sq-row[aria-pressed='true'] .hd-sq {
+    border-color: #ffd166;
+    background-color: #ffd166;
+    transform: scale(1.06);
+  }
+  .hd-sq-row[aria-pressed='true'] .hd-i,
+  .hd-lrow[aria-pressed='true'] .hd-circ .hd-i,
+  .hd-tile[aria-pressed='true'] .hd-tick .hd-i {
+    opacity: 1;
+  }
+  .hd-sq-row[aria-pressed='true'] .hd-t,
+  .hd-lrow[aria-pressed='true'] .hd-t {
+    color: var(--t-soft);
+    text-decoration: line-through;
+  }
+  /* A finger needs a bigger target than a row this size, and a small tablet
+     has no height for four rows, so on either the list takes the whole row
+     and its items sit side by side. The two blocks are the same rules. */
+  @media (pointer: coarse) {
+    .hd-sq-rows {
+      gap: 4px;
+    }
+    .hd-sq-row {
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      min-height: 46px;
+      background-color: var(--t-chip);
+      text-align: center;
+    }
+    @container hdtab (max-width: 459.98px) {
+      .hd[data-phase='afternoon'] .hd-plan {
+        display: none;
+      }
+      .hd-list {
+        grid-column: 1 / -1;
+      }
+      .hd-sq-rows {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    @container hdtab (min-width: 460px) {
+      .hd-sq-rows {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  }
+  @container hdtab (max-width: 379.98px) {
+    .hd[data-phase='afternoon'] .hd-plan {
+      display: none;
+    }
+    .hd-list {
+      grid-column: 1 / -1;
+    }
+    .hd-sq-rows {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .hd-sq-row {
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      min-height: 46px;
+      background-color: var(--t-chip);
+      text-align: center;
+    }
+  }
+
+  /* People cards: one per child, edged in their colour. The flying star
+     lands on the count. */
+  .hd-people {
+    gap: 6px;
+    align-content: start;
+  }
+  .hd-kid {
+    padding: 5px 8px 7px 7px;
+    border-left: 5px solid var(--k);
+    border-radius: 10px;
+    background-color: var(--t-card);
+    box-shadow: var(--t-shadow);
+    --bar-track: color-mix(in srgb, var(--k) 16%, transparent);
+    --bar-fill: var(--k);
+    transition: var(--hd-fade);
+  }
+  .hd-kid .hd-bar {
+    height: 6px;
+    margin-top: 5px;
+  }
+  .hd-kid-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
   .hd-av {
     display: grid;
+    flex: none;
     place-items: center;
-    width: 1.9em;
-    height: 1.9em;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    background: var(--color-lavender);
+    background-color: color-mix(in srgb, var(--k) 20%, var(--t-card));
+    font-size: 13px;
+    line-height: 1;
+    transition: background-color 0.9s ease;
   }
-  .hd-kid + .hd-kid .hd-av {
-    background: var(--color-mint);
+  .hd-kid-who {
+    min-width: 0;
   }
-  .hd-n {
-    color: var(--hd-star);
+  .hd-kid-name {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .hd-kid-stars {
+    color: var(--t-soft);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    transition: var(--hd-fade);
+  }
+  .hd-kid-stars b {
+    color: var(--t-ink);
+    font-weight: 800;
     font-variant-numeric: tabular-nums;
+    transition: var(--hd-fade);
   }
   .hd-kid.is-bump {
     animation: hd-bump 0.5s var(--ease-pop);
   }
   @keyframes hd-bump {
     50% {
-      transform: scale(1.14);
+      transform: scale(1.08);
+    }
+  }
+
+  /* The tablet grows into the app's tablet layout as it gets wider: the
+     routine icons, a post-it, the avatars on the plan, a third column. */
+  @container hdtab (min-width: 380px) {
+    .hd-notes {
+      display: flex;
+    }
+    .hd-notes li:nth-child(n + 2) {
+      display: none;
+    }
+    .hd-rc-ico {
+      display: grid;
+    }
+    .hd[data-phase='teatime'] .hd-plan {
+      display: block;
+    }
+    .hd[data-phase='teatime'] .hd-bottom {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr) minmax(0, 1fr);
+    }
+  }
+  @container hdtab (min-width: 460px) {
+    .hd-tab {
+      gap: 9px;
+      padding: 11px 12px;
+    }
+    .hd-notes li:nth-child(2) {
+      display: block;
+    }
+    .hd-pav {
+      display: grid;
+    }
+    .hd[data-phase='teatime'] .hd-pav {
+      display: none;
+    }
+    .hd-clock {
+      font-size: 32px;
+    }
+    .hd-greet {
+      font-size: 12px;
+    }
+    .hd-date,
+    .hd-pi-t {
+      font-size: 11px;
+    }
+    .hd-wx b {
+      font-size: 13px;
+    }
+    .hd-cog {
+      width: 34px;
+      height: 34px;
+    }
+    .hd-rc {
+      padding: 9px 12px 10px;
+    }
+    .hd-rc-ico {
+      width: 36px;
+      height: 36px;
+      font-size: 19px;
+    }
+    .hd-rc-title {
+      font-size: 14px;
+    }
+    .hd-rc-line,
+    .hd-kid-stars,
+    .hd-meals-more {
+      font-size: 11px;
+    }
+    .hd-bar {
+      height: 6px;
+    }
+    .hd-card {
+      padding: 9px 11px 10px;
+    }
+    .hd-ct {
+      font-size: 11.5px;
+    }
+    .hd-plan-rows li,
+    .hd-sq-row {
+      min-height: 25px;
+      font-size: 11.5px;
+    }
+    .hd-sq {
+      width: 16px;
+      height: 16px;
+    }
+    .hd-meal {
+      font-size: 13px;
+    }
+    .hd-kid {
+      padding: 7px 10px 9px 9px;
+    }
+    .hd-kid .hd-bar {
+      height: 8px;
+      margin-top: 7px;
+    }
+    .hd-av {
+      width: 28px;
+      height: 28px;
+      font-size: 15px;
+    }
+    .hd-kid-name {
+      font-size: 13.5px;
+    }
+  }
+
+  /* ---- phone: the page for the moment ------------------------------- */
+  .hd-ph {
+    container: hdph / inline-size;
+    display: grid;
+    border-radius: 22px;
+    background: #fff8ee;
+    color: #2d3142;
+  }
+  .hd-sbar {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 17px;
+    padding: 4px 0 0 14px;
+    font-size: 10px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    pointer-events: none;
+    transition: color 0.9s ease;
+  }
+  /* the camera notch */
+  .hd-sbar::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    width: 30%;
+    height: 5px;
+    border-radius: 99px;
+    background: currentColor;
+    opacity: 0.22;
+    transform: translateX(-50%);
+  }
+  .hd[data-phase='bedtime'] .hd-sbar {
+    color: #f0e8d6;
+  }
+  .hd-pg {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    min-height: 0;
+    overflow: hidden;
+    padding: 20px 7px 7px;
+    --pg-soft: #4a4f66;
+    --tile: #fff;
+    --tile-done: color-mix(in srgb, var(--m) 25%, #fff8ee);
+    --chip: rgb(255 209 102 / 0.28);
+  }
+  .hd[data-phase='morning'] .hd-pg-morning,
+  .hd[data-phase='afternoon'] .hd-pg-list,
+  .hd[data-phase='teatime'] .hd-pg-teatime,
+  .hd[data-phase='bedtime'] .hd-pg-bedtime {
+    display: flex;
+    animation: hd-pg-in 0.45s ease;
+  }
+  @keyframes hd-pg-in {
+    from {
+      opacity: 0;
+      transform: translateX(10px);
+    }
+  }
+  .hd-pg-morning {
+    background: linear-gradient(170deg, #ffe5c2, #ffb088);
+  }
+  .hd-pg-bedtime {
+    background:
+      radial-gradient(1.2px 1.2px at 14% 30%, #f0e8d6 98%, transparent),
+      radial-gradient(1px 1px at 56% 18%, #f0e8d6 98%, transparent),
+      radial-gradient(1.4px 1.4px at 88% 40%, #ffd166 98%, transparent),
+      radial-gradient(1px 1px at 30% 62%, #f0e8d6 98%, transparent),
+      radial-gradient(1.2px 1.2px at 74% 88%, #f0e8d6 98%, transparent),
+      radial-gradient(1px 1px at 8% 92%, #f0e8d6 98%, transparent),
+      linear-gradient(170deg, #1a1f3a, #252b4a);
+    color: #f0e8d6;
+    --pg-soft: #d6d3e3;
+    --tile: #2d3359;
+    --tile-done: #363d6a;
+    --chip: rgb(0 0 0 / 0.28);
+  }
+  .hd-moon {
+    margin-left: auto;
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .hd-pg-head {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 22px;
+  }
+  .hd-back {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 12px;
+    color: var(--pg-soft);
+    font-size: 13px;
+  }
+  .hd-pg-list .hd-back,
+  .hd-pg-teatime .hd-back {
+    color: #2d3142;
+  }
+  .hd-badge {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 11px;
+  }
+  .hd-badge-morn {
+    background: #ffb088;
+    color: #a23e3e;
+  }
+  .hd-badge-night {
+    border-color: rgb(255 255 255 / 0.2);
+    background: #3b4170;
+    color: #ffd166;
+  }
+  .hd-badge-mint {
+    background: #88d9c0;
+    color: #1d5a49;
+  }
+  .hd-badge-kid {
+    background: var(--m);
+    color: #1d4a5c;
+  }
+  .hd-pg-av {
+    flex: none;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .hd-pg-title {
+    min-width: 0;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .hd-pg-sum {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin-top: 2px;
+  }
+  .hd-pg-big {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .hd-pill {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 5px;
+    border-radius: 99px;
+    background: rgb(255 248 238 / 0.65);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .hd-pg-bedtime .hd-pill {
+    background: #2d3359;
+  }
+  .hd-pill .hd-i {
+    font-size: 10px;
+  }
+  .hd-pill-name {
+    display: none;
+    font-size: 10px;
+  }
+  .hd-pg-sub {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-top: -3px;
+    color: var(--pg-soft);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  /* Picture tiles, two to a row, as the app lays them out. */
+  .hd-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hd-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 100%;
+    height: 100%;
+    min-height: 66px;
+    padding: 5px 3px 4px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background-color: var(--tile);
+    box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+    color: inherit;
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      transform 0.25s var(--ease-pop);
+  }
+  .hd-tile:hover {
+    transform: translateY(-2px);
+  }
+  .hd-tile-e {
+    font-size: 19px;
+    line-height: 1;
+  }
+  .hd-tile .hd-t {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .hd-chip {
+    padding: 1px 6px;
+    border-radius: 8px;
+    background: var(--chip);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .hd-tile[aria-pressed='true'] {
+    border-color: var(--m);
+    background-color: var(--tile-done);
+  }
+  .hd-tile[aria-pressed='true'] .hd-t {
+    text-decoration: line-through;
+  }
+  .hd-pg-bedtime .hd-tile[aria-pressed='true'] {
+    border-color: #ff6b6b;
+  }
+  .hd-tick {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--m);
+    color: #fff;
+    font-size: 10px;
+    transform: scale(0);
+    transition: transform 0.35s var(--ease-pop);
+  }
+  .hd-pg-bedtime .hd-tick {
+    background: #ff6b6b;
+  }
+  .hd-tile[aria-pressed='true'] .hd-tick {
+    transform: scale(1);
+  }
+
+  /* A child's today: the star jar fills as the jobs get done. */
+  .hd-reward {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 7px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--m) 20%, #fff8ee);
+  }
+  .hd-reward p {
+    font-family: var(--font-display);
+    font-size: 13px;
+    white-space: nowrap;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .hd-jar {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 26px;
+    height: 30px;
+    overflow: hidden;
+    border: 2px solid color-mix(in srgb, var(--m) 55%, #fff);
+    border-radius: 8px;
+    background: linear-gradient(to top, #ffe6a1 var(--fill), #fff var(--fill));
+    font-size: 13px;
+  }
+  .hd-tap {
+    color: var(--pg-soft);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .hd-sec {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .hd-sec p {
+    flex: 1;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .hd-frac {
+    padding: 1px 7px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--m) 22%, #fff8ee);
+    font-size: 10px;
+    font-weight: 800;
+  }
+
+  /* Lists: round tick circles in one grouped card. */
+  .hd-pg-list .hd-pg-head {
+    margin-bottom: 2px;
+  }
+  .hd-pg-list .hd-pg-sub .hd-i {
+    font-size: 11px;
+  }
+  .hd-lrows {
+    margin: 4px 0 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgb(0 0 0 / 0.08);
+    list-style: none;
+  }
+  .hd-lrows li + li {
+    border-top: 1px solid #f0e9de;
+  }
+  .hd-lrow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    min-height: 34px;
+    padding: 4px 6px 4px 8px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: left;
+    cursor: pointer;
+    --t-soft: #4a4f66;
+  }
+  .hd-lrow .hd-t {
+    flex: 1;
+  }
+  .hd-circ {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid rgb(74 79 102 / 0.7);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 10px;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.35s var(--ease-pop);
+  }
+  .hd-lrow[aria-pressed='true'] .hd-circ {
+    border-color: #2f9c7d;
+    background: #2f9c7d;
+    transform: scale(1.06);
+  }
+  .hd-lrow-go {
+    color: #4a4f66;
+    font-size: 11px;
+  }
+  @media (pointer: coarse) {
+    .hd-lrow {
+      min-height: 44px;
+    }
+  }
+
+  @container hdph (min-width: 160px) {
+    .hd-pill-name {
+      display: inline;
+    }
+  }
+  /* A very small phone keeps the tiles and drops the coaching line. */
+  @container hdph (max-width: 149.98px) {
+    .hd-tap {
+      display: none;
     }
   }
 
@@ -854,14 +2042,18 @@ const devices = [
   @media (prefers-reduced-motion: reduce) {
     .hd-tablet,
     .hd-phone,
-    .hd-task:hover {
+    .hd-tile:hover {
       transform: none !important;
+    }
+    .hd-pg {
+      animation: none !important;
     }
   }
 </style>
 
 <script>
-  import type { DayKid, DayMoment } from './heroDayData';
+  import { kidTally, readout, tally, MORNING, EVENING } from './heroDayData';
+  import type { DayKid, DayMoment, Readout } from './heroDayData';
 
   const root = document.querySelector<HTMLElement>('[data-hd]');
   if (root) initHeroDay(root);
@@ -871,6 +2063,7 @@ const devices = [
     const hero = root.closest<HTMLElement>('[data-hero]');
     const moments: DayMoment[] = JSON.parse(root.dataset.moments || '[]');
     const kids: DayKid[] = JSON.parse(root.dataset.kids || '[]');
+    const family: Pick<DayKid, 'avatar' | 'color'> = JSON.parse(root.dataset.family || '{}');
     if (!moments.length) return;
     const last = moments.length - 1;
     let idx = 0;
@@ -878,14 +2071,15 @@ const devices = [
     const radios = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="radio"]'));
     const caption = root.querySelector<HTMLElement>('[data-hd-caption]');
     const status = root.querySelector<HTMLElement>('[data-hd-status]');
-    const ring = root.querySelector<HTMLElement>('[data-hd-ring]');
     const sync = root.querySelector<HTMLElement>('[data-hd-sync]');
     const play = root.querySelector<HTMLButtonElement>('[data-hd-play]');
     const stage = root.querySelector<HTMLElement>('[data-hd-stage]');
     const tablet = root.querySelector<HTMLElement>('.hd-tablet');
 
-    const starsText = (n: number) => (n ? `, earns ${n} star${n > 1 ? 's' : ''}` : '');
     const doneOf = (m: DayMoment) => m.tasks.filter((t) => t.done).length;
+    const who = (i: number) => (i >= 0 ? kids[i] : family);
+    const shown = (el: Element | null): el is HTMLElement =>
+      !!el && (el as HTMLElement).offsetParent !== null;
 
     // ---- announce once, politely ------------------------------------------
     let sayTimer = 0;
@@ -897,58 +2091,59 @@ const devices = [
     };
 
     // ---- paint the current moment into both devices -----------------------
-    function setText(name: string, value: string) {
-      root.querySelectorAll<HTMLElement>(`[data-bind="${name}"]`).forEach((el) => {
-        if (el.textContent !== value) el.textContent = value;
-      });
+    function setText(el: Element | null, value: string) {
+      if (el && el.textContent !== value) el.textContent = value;
+    }
+    function bind(name: string, value: string) {
+      root.querySelectorAll(`[data-bind="${name}"]`).forEach((el) => setText(el, value));
     }
 
     function paint() {
       const m = moments[idx];
-      setText('time', m.time);
-      setText('greet', m.greet);
-      setText('weather', m.weather);
-      setText('title', m.title);
-      setText('side', m.side);
-      setText('note', m.note);
-      if (caption) caption.textContent = m.caption;
+      bind('time', m.time);
+      bind('greet', m.greet);
+      bind('wx', m.wx);
+      bind('temp', m.temp);
+      bind('sky', m.sky);
+      bind('note', m.note);
+      bind('noteBy', m.noteBy);
+      bind('planTitle', m.planTitle);
+      bind('hint', m.hint);
+      setText(caption, m.caption);
 
+      // Every tickable copy of every job, on both screens.
       root.querySelectorAll<HTMLButtonElement>('.hd-task').forEach((btn) => {
-        const t = m.tasks[Number(btn.dataset.i)];
-        if (!t) return;
-        btn.setAttribute('aria-pressed', String(t.done));
-        const label = btn.querySelector('.hd-t');
-        if (label) label.textContent = t.label;
-        const st = btn.querySelector<HTMLElement>('.hd-st');
-        if (st) {
-          st.textContent = `+${t.stars} ★`;
-          st.hidden = !t.stars;
-        }
-        const sr = btn.querySelector('.hd-sr');
-        if (sr) sr.textContent = starsText(t.stars);
+        const t = moments[Number(btn.dataset.m)]?.tasks[Number(btn.dataset.i)];
+        if (t) btn.setAttribute('aria-pressed', String(t.done));
+      });
+
+      // Counts, words and bars that follow a moment's jobs, wherever they show.
+      root.querySelectorAll<HTMLElement>('[data-hd-of]').forEach((el) => {
+        const of = moments[Number(el.dataset.hdOf)];
+        const kind = el.dataset.hdShow;
+        if (!of || !kind) return;
+        if (kind === 'bar') el.style.width = `${tally(of).pct}%`;
+        else if (kind === 'jar') el.style.setProperty('--fill', `${tally(of).pct}%`);
+        else setText(el, readout(kind as Readout, of));
       });
 
       root.querySelectorAll<HTMLElement>('[data-hd-row]').forEach((li, i) => {
         const r = m.rows[i];
         if (!r) return;
         li.classList.toggle('is-hot', !!r.hot);
-        const k = li.querySelector('.hd-k');
-        const v = li.querySelector('.hd-v');
-        if (k) k.textContent = r.key;
-        if (v) v.textContent = r.text;
+        li.style.setProperty('--m', who(r.who).color);
+        setText(li.querySelector('.hd-k'), r.time);
+        setText(li.querySelector('.hd-v'), r.text);
+        setText(li.querySelector('.hd-pav'), who(r.who).avatar);
       });
 
-      if (ring) {
-        const done = doneOf(m);
-        const all = done === m.tasks.length;
-        ring.textContent = all ? 'All done!' : `${done} of ${m.tasks.length}`;
-        ring.classList.toggle('is-done', all);
-      }
-
       root.querySelectorAll<HTMLElement>('[data-hd-kid]').forEach((el) => {
-        const k = kids[Number(el.dataset.hdKid)];
-        const n = el.querySelector('[data-hd-stars]');
-        if (k && n) n.textContent = String(k.stars);
+        const k = Number(el.dataset.hdKid);
+        const c = kidTally(moments, k);
+        setText(el.querySelector('[data-hd-stars]'), String(kids[k]?.stars ?? 0));
+        setText(el.querySelector('[data-hd-kidsum]'), `, ${c.done} of ${c.n} tasks done`);
+        const bar = el.querySelector<HTMLElement>('[data-hd-kidbar]');
+        if (bar) bar.style.width = `${c.pct}%`;
       });
     }
 
@@ -956,7 +2151,8 @@ const devices = [
     function setPhase(i: number, opts: { focus?: boolean; announce?: boolean } = {}) {
       idx = i;
       const m = moments[i];
-      // The whole page takes its colours from this (see global.css).
+      // The whole page takes its colours from this (see global.css), and the
+      // screens pick their pages from it.
       root.dataset.phase = m.id;
       document.documentElement.dataset.phase = m.id;
       radios.forEach((r, j) => {
@@ -968,7 +2164,7 @@ const devices = [
       paint();
       sky.setOn(m.id === 'bedtime');
       if (opts.announce !== false) {
-        say(`${m.dial}. The screens show ${m.title}, ${doneOf(m)} of ${m.tasks.length} done.`);
+        say(`${m.dial}. The phone shows ${m.title}, ${doneOf(m)} of ${m.tasks.length} done.`);
       }
     }
 
@@ -1020,14 +2216,27 @@ const devices = [
     });
 
     // ---- ticking a job on either screen ------------------------------------
+    // The tablet shows each job's copy differently: the list row itself, or
+    // the routine card or the People card it counts towards.
+    function landing(mi: number, i: number, fromPhone: boolean): HTMLElement | null {
+      const copy = root.querySelector(
+        `${fromPhone ? '.hd-tablet' : '.hd-phone'} .hd-task[data-m="${mi}"][data-i="${i}"]`,
+      );
+      if (shown(copy)) return copy;
+      if (!fromPhone) return null;
+      const card = root.querySelector(`[data-hd-rc="${mi}"]`);
+      return mi === MORNING || mi === EVENING ? (card as HTMLElement | null) : null;
+    }
+
     let syncTimer = 0;
     root.addEventListener('click', (e) => {
       const btn = (e.target as Element).closest<HTMLButtonElement>('.hd-task');
       if (!btn) return;
       stopPlay();
+      const mi = Number(btn.dataset.m);
       const i = Number(btn.dataset.i);
-      const m = moments[idx];
-      const t = m.tasks[i];
+      const m = moments[mi];
+      const t = m?.tasks[i];
       if (!t) return;
       const fromPhone = !!btn.closest('.hd-phone');
       t.done = !t.done;
@@ -1036,9 +2245,7 @@ const devices = [
       paint();
 
       // the copy on the other screen pulses as the change lands
-      const other = root.querySelector<HTMLElement>(
-        `${fromPhone ? '.hd-tablet' : '.hd-phone'} .hd-task[data-i="${i}"]`,
-      );
+      const other = landing(mi, i, fromPhone);
       if (other && !reduce) {
         other.classList.remove('is-landed');
         void other.offsetWidth;
@@ -1061,23 +2268,27 @@ const devices = [
     });
 
     function flyStar(from: HTMLElement, kidIndex: number) {
-      const to = root.querySelector<HTMLElement>(`[data-hd-kid="${kidIndex}"]`);
-      if (!to || reduce) return;
-      to.classList.remove('is-bump');
-      void to.offsetWidth;
-      to.classList.add('is-bump');
+      const card = root.querySelector<HTMLElement>(`[data-hd-kid="${kidIndex}"]`);
+      const to = card?.querySelector<HTMLElement>('[data-hd-stars]') ?? card;
+      if (!card || !to || reduce || !shown(card)) return;
+      card.classList.remove('is-bump');
+      void card.offsetWidth;
+      card.classList.add('is-bump');
       const a = from.getBoundingClientRect();
       const b = to.getBoundingClientRect();
       const s = document.createElement('span');
       s.className = 'hd-fly';
       s.textContent = '★';
       s.setAttribute('aria-hidden', 'true');
-      s.style.left = `${a.left + 10}px`;
-      s.style.top = `${a.top + a.height / 2 - 11}px`;
+      // starts on the tile's star chip and ends on the count
+      const x0 = a.left + a.width / 2 - 11;
+      const y0 = a.top + a.height * 0.7 - 11;
+      s.style.left = `${x0}px`;
+      s.style.top = `${y0}px`;
       document.body.appendChild(s);
       requestAnimationFrame(() =>
         requestAnimationFrame(() => {
-          s.style.transform = `translate(${b.right - a.left - 34}px, ${b.top - a.top - a.height / 2 + 14}px) scale(.6) rotate(220deg)`;
+          s.style.transform = `translate(${b.left + b.width / 2 - 11 - x0}px, ${b.top + b.height / 2 - 11 - y0}px) scale(.6) rotate(220deg)`;
           s.style.opacity = '0.2';
         }),
       );

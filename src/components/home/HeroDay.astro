@@ -185,13 +185,13 @@ const devices = [
     max-width: 640px;
     margin-inline: auto;
     /* Screen colours for the light phases. Bedtime overrides them below. */
-    --hd-ink: var(--color-navy);
+    --hd-ink: #2d3142;
     --hd-glass: rgb(255 255 255 / 0.62);
     --hd-glass-line: rgb(45 49 66 / 0.14);
     --hd-focus: var(--color-coral-deep);
     --hd-screen: #fffdf8;
     --hd-card: #fff3e2;
-    --hd-screen-ink: var(--color-navy);
+    --hd-screen-ink: #2d3142;
     --hd-screen-soft: #5d6278;
     --hd-row: rgb(255 255 255 / 0.75);
     --hd-star: #8a5a0f;
@@ -956,8 +956,9 @@ const devices = [
     function setPhase(i: number, opts: { focus?: boolean; announce?: boolean } = {}) {
       idx = i;
       const m = moments[i];
+      // The whole page takes its colours from this (see global.css).
       root.dataset.phase = m.id;
-      if (hero) hero.dataset.phase = m.id;
+      document.documentElement.dataset.phase = m.id;
       radios.forEach((r, j) => {
         const on = j === i;
         r.setAttribute('aria-checked', String(on));

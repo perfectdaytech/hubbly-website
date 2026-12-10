@@ -8,7 +8,9 @@ import { SITE, COMPANY } from '@/data/site';
 
 const year = new Date().getFullYear();
 ---
-<footer class="relative overflow-hidden bg-navy text-cream">
+<!-- theme-keep: the footer is navy in every phase, so it keeps the daytime
+     tokens inside; only its background deepens at Bedtime (--color-footer). -->
+<footer class="theme-keep relative overflow-hidden bg-[var(--color-footer)] text-cream">
   <!-- soft glow + watermark mark -->
   <div
     class="halo pointer-events-none absolute -left-24 -top-24 size-72 rounded-full bg-coral/25"

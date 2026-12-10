@@ -3,32 +3,24 @@ import Section from '@/components/ui/Section.astro';
 import Eyebrow from '@/components/ui/Eyebrow.astro';
 import Icon from '@/components/ui/Icon.astro';
 import StoreButtons from '@/components/ui/StoreButtons.astro';
-import TabletMockup from './TabletMockup.astro';
+import HeroDay from './HeroDay.astro';
 
 const avatars = ['👩', '👨', '🦄', '🦖'];
 ---
-<section class="relative overflow-hidden">
-  <!-- background wash -->
-  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-cream via-cream to-paper"></div>
-  <div
-    class="halo absolute -right-32 -top-24 size-[34rem] rounded-full bg-peach/30"
-    aria-hidden="true"
-    data-parallax="0.06"
-  >
-  </div>
-  <div
-    class="halo absolute -left-40 top-1/3 size-[30rem] rounded-full bg-mint/25"
-    aria-hidden="true"
-    data-parallax="0.04"
-  >
-  </div>
-  <div
-    class="halo absolute bottom-0 left-1/2 size-[26rem] -translate-x-1/2 rounded-full bg-sun/20"
-    aria-hidden="true"
-  >
+<!-- The hero follows one family day. HeroDay's dial sets data-phase on <html>,
+     and the whole page takes its light from that (see global.css). -->
+<section class="hero-day relative isolate overflow-hidden" data-hero>
+  <!-- background: phase wash, two auras, the bedtime sky, and a settle into
+       the page colour at the bottom edge -->
+  <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="hd-wash"></div>
+    <div class="hd-aura hd-aura-a" data-parallax="0.06"></div>
+    <div class="hd-aura hd-aura-b" data-parallax="0.04"></div>
+    <canvas class="hd-sky" data-hd-sky></canvas>
+    <div class="hd-settle"></div>
   </div>
 
-  <Section pad="none" innerClass="pt-[calc(var(--nav-h)+2.5rem)] pb-14 sm:pb-20">
+  <Section pad="none" innerClass="pt-[calc(var(--nav-h)+2.5rem)] pb-24">
     <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-10 xl:gap-16 2xl:gap-20">
       <!-- copy -->
       <div class="max-w-xl xl:max-w-2xl">
@@ -96,59 +88,86 @@ const avatars = ['👩', '👨', '🦄', '🦖'];
         </div>
       </div>
 
-      <!-- device -->
-      <div class="relative" data-tilt-zone>
-        <div class="relative mx-auto max-w-[560px] xl:max-w-[620px] 2xl:max-w-[680px] motion-safe:animate-float-y">
-          <div data-tilt class="transition-transform duration-300 ease-out will-change-transform">
-            <TabletMockup />
-          </div>
-
-          <!-- floating accents -->
-          <div
-            class="absolute -left-5 -top-7 motion-safe:animate-twinkle sm:-left-9"
-            data-parallax="-0.08"
-            aria-hidden="true"
-          >
-            <Icon name="star" size={46} class="text-sun drop-shadow-[0_8px_14px_rgba(255,209,102,0.5)]" />
-          </div>
-
-          <svg
-            class="absolute -right-4 -top-9 w-28 motion-safe:animate-drift sm:-right-10"
-            data-parallax="0.1"
-            viewBox="0 0 120 64"
-            aria-hidden="true"
-          >
-            <g fill="#ffffff" opacity="0.95">
-              <circle cx="38" cy="40" r="22"></circle>
-              <circle cx="64" cy="30" r="26"></circle>
-              <circle cx="90" cy="42" r="20"></circle>
-              <rect x="34" y="44" width="62" height="18" rx="9"></rect>
-            </g>
-          </svg>
-
-          <div
-            class="absolute -bottom-8 -left-6 w-40 -rotate-6 motion-safe:animate-bob sm:-left-12"
-            data-parallax="-0.05"
-            aria-hidden="true"
-          >
-            <div class="rounded-xl bg-sun px-3.5 py-3 shadow-card">
-              <div class="mx-auto -mt-5 mb-1.5 h-3 w-14 rounded-full bg-white/55"></div>
-              <p class="font-display text-[13px] font-bold leading-snug text-navy">
-                Swimming kit by the door! 🏊
-              </p>
-            </div>
-          </div>
-
-          <div
-            class="absolute -bottom-5 right-0 flex items-center gap-1.5 rounded-full bg-white px-3 py-2 shadow-card sm:-right-6"
-            data-parallax="0.07"
-            aria-hidden="true"
-          >
-            <Icon name="star" size={15} class="text-sun" />
-            <span class="font-display text-[13px] font-bold text-navy">+3 stars earned</span>
-          </div>
-        </div>
-      </div>
+      <!-- the day dial and the two live devices -->
+      <HeroDay />
     </div>
   </Section>
 </section>
+
+<style>
+  /* The phase colours (--hd-bg1, --hd-bg2, --hd-aura, --hd-aura2) are page
+     tokens in global.css, set from data-phase on <html>. */
+  .hd-wash {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(165deg, var(--hd-bg1) 0%, var(--hd-bg2) 100%);
+  }
+  .hd-aura {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+    transition: opacity 1.1s ease;
+  }
+  .hd-aura-a {
+    width: 34rem;
+    height: 34rem;
+    right: -8rem;
+    top: -3rem;
+    background: var(--hd-aura);
+    opacity: var(--hd-aura-o);
+  }
+  .hd-aura-b {
+    width: 30rem;
+    height: 30rem;
+    left: -11rem;
+    bottom: 2rem;
+    background: var(--hd-aura2);
+    opacity: calc(var(--hd-aura-o) - 0.12);
+  }
+  .hd-sky {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 150px,
+      #000 calc(100% - 200px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 150px,
+      #000 calc(100% - 200px),
+      transparent 100%
+    );
+  }
+  :global(:root[data-phase='bedtime']) .hd-sky {
+    opacity: 1;
+  }
+  /* The hero's light settles into the page colour of the same phase at its
+     bottom edge, so the section below carries straight on. */
+  .hd-settle {
+    position: absolute;
+    inset: auto 0 0;
+    height: 140px;
+    background: linear-gradient(to top, var(--color-cream), transparent);
+  }
+
+  /* The reveal transition from global.css is repeated here with a colour
+     fade, or this rule would replace it. */
+  .hero-day h1,
+  .hero-day p,
+  .hero-day .text-coral-deep {
+    transition:
+      opacity 0.7s var(--ease-pop),
+      transform 0.7s var(--ease-pop),
+      color 0.9s ease;
+    transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms;
+  }
+</style>

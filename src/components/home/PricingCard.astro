@@ -13,7 +13,7 @@ interface Props {
 const { plan, headingLevel = 'h2' } = Astro.props;
 const Heading = headingLevel;
 ---
-<div class="relative flex flex-col rounded-[2rem] bg-coral-deep p-7 text-white shadow-coral ring-1 ring-[#8f2c28]/50 sm:p-9">
+<div class="theme-keep relative flex flex-col rounded-[2rem] bg-coral-deep p-7 text-white shadow-coral ring-1 ring-[#8f2c28]/50 sm:p-9">
   {
     plan.badge && (
       <span class="absolute -top-3 right-7 inline-flex items-center gap-1 rounded-full bg-sun px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wide text-navy shadow-card">
@@ -46,7 +46,7 @@ const Heading = headingLevel;
   }
   {
     plan.trialBonus && (
-      <p class="mt-3 flex items-start gap-1.5 rounded-2xl bg-sun/20 px-3 py-2 text-[0.85rem] font-semibold leading-snug text-white ring-1 ring-sun/40">
+      <p class="mt-3 flex items-start gap-1.5 rounded-2xl bg-sun/10 px-3 py-2 text-[0.85rem] font-semibold leading-snug text-white ring-1 ring-sun/40">
         <Icon name="sparkles" size={14} class="mt-px shrink-0 text-sun" />
         {plan.trialBonus}
       </p>

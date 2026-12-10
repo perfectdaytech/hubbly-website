@@ -126,7 +126,9 @@ const ACCENT: Record<string, { halo: string; chip: string; tint: string }> = {
     place-items: center;
     padding: 0.25rem;
     border-radius: 9999px;
-    color: rgba(45, 49, 66, 0.18);
+    /* Mixed from the ink token so it follows the time of day, and dark
+       enough for a 3:1 control boundary on a white or night card. */
+    color: color-mix(in srgb, var(--color-navy) 55%, transparent);
     cursor: pointer;
     background: transparent;
     transition:
@@ -135,7 +137,7 @@ const ACCENT: Record<string, { halo: string; chip: string; tint: string }> = {
       filter 0.3s ease;
   }
   .star-btn:hover {
-    color: rgba(45, 49, 66, 0.42);
+    color: color-mix(in srgb, var(--color-navy) 75%, transparent);
   }
   .star-btn.is-collected {
     color: var(--accent, var(--color-coral));
@@ -146,7 +148,7 @@ const ACCENT: Record<string, { halo: string; chip: string; tint: string }> = {
     animation: starPulse 1.7s ease-in-out infinite;
   }
   .star-btn:focus-visible {
-    outline: 2px solid var(--color-coral);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
   }
   @keyframes starPulse {

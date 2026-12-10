@@ -15,7 +15,7 @@ const badge =
   'transition duration-200 ease-pop will-change-transform';
 const skin =
   tone === 'dark'
-    ? 'bg-navy text-cream shadow-card hover:shadow-lift'
+    ? 'store-dark bg-navy text-cream shadow-card hover:shadow-lift'
     : 'bg-white text-navy shadow-soft ring-1 ring-navy/10 hover:shadow-card';
 
 const ribbon =
@@ -27,7 +27,7 @@ const iosLive = STORES.iosLive;
 const PlayTag = androidLive ? 'a' : 'span';
 const AppTag = iosLive ? 'a' : 'span';
 ---
-<div class={`flex flex-wrap gap-3 ${align === 'center' ? 'justify-center' : ''} ${cls}`}>
+<div class={`theme-keep flex flex-wrap gap-3 ${align === 'center' ? 'justify-center' : ''} ${cls}`}>
   {/* Google Play */}
   <PlayTag
     href={androidLive ? STORES.android : undefined}
@@ -46,7 +46,7 @@ const AppTag = iosLive ? 'a' : 'span';
       <path d="m13.4 12-9.8 9.7c.2.1.5.1.7 0l12-6.9-2.9-2.8Z" fill="#FF6B6B"/>
     </svg>
     <span class="flex flex-col leading-tight">
-      <span class="text-[9px] font-bold uppercase tracking-[0.14em] opacity-70">
+      <span class="text-[9px] font-bold uppercase tracking-[0.14em] opacity-80">
         {androidLive ? 'Get it on' : 'Soon on'}
       </span>
       <span class="font-display text-[17px] font-semibold">Google Play</span>
@@ -71,7 +71,7 @@ const AppTag = iosLive ? 'a' : 'span';
       ></path>
     </svg>
     <span class="flex flex-col leading-tight">
-      <span class="text-[9px] font-bold uppercase tracking-[0.14em] opacity-70">
+      <span class="text-[9px] font-bold uppercase tracking-[0.14em] opacity-80">
         {iosLive ? 'Download on the' : 'Soon on the'}
       </span>
       <span class="font-display text-[17px] font-semibold">App Store</span>

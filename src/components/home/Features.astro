@@ -51,7 +51,7 @@ const SPAN: Record<number, string> = {
           style={`--reveal-delay:${(i % 3) * 70}ms`}
           class={`flex flex-col rounded-3xl p-6 transition-shadow hover:shadow-card ${
             f.dark
-              ? 'bg-navy shadow-card'
+              ? 'theme-keep feature-night bg-navy shadow-card'
               : 'bg-white shadow-soft ring-1 ring-navy/[0.05]'
           } ${SPAN[f.span] ?? 'lg:col-span-2'}`}
         >

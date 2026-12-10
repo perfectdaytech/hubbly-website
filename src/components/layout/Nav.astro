@@ -95,17 +95,18 @@ import { NAV_LINKS } from '@/data/nav';
 </div>
 
 <style>
-  /* Frosted backdrop fades in once the page is scrolled. */
+  /* Frosted backdrop fades in once the page is scrolled. It is mixed from
+     the page tokens, so it follows the home page's time of day. */
   #site-nav::before {
     content: '';
     position: absolute;
     inset: 0;
     opacity: 0;
     transition: opacity 0.3s ease;
-    background-color: rgba(255, 248, 238, 0.85);
+    background-color: color-mix(in srgb, var(--color-cream) 85%, transparent);
     backdrop-filter: saturate(1.5) blur(14px);
     -webkit-backdrop-filter: saturate(1.5) blur(14px);
-    border-bottom: 1px solid rgba(45, 49, 66, 0.07);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-navy) 7%, transparent);
     box-shadow: 0 10px 34px -20px rgba(45, 49, 66, 0.4);
   }
   #site-nav.is-scrolled::before {

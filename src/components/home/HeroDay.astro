@@ -129,7 +129,7 @@ const noteLook = [
           <div class="hd-when">
             <p class="hd-clock" data-bind="time">{first.time}</p>
             <p class="hd-greet" data-bind="greet">{first.greet}</p>
-            <p class="hd-date">{dateLine(date)}</p>
+            <p class="hd-date" data-hd-date>{dateLine(date)}</p>
           </div>
           <ul class="hd-notes">
             {
@@ -2052,7 +2052,7 @@ const noteLook = [
 </style>
 
 <script>
-  import { kidTally, readout, tally, MORNING, EVENING } from './heroDayData';
+  import { dateLine, demoDate, kidTally, readout, tally, MORNING, EVENING } from './heroDayData';
   import type { DayKid, DayMoment, Readout } from './heroDayData';
 
   const root = document.querySelector<HTMLElement>('[data-hd]');
@@ -2065,6 +2065,10 @@ const noteLook = [
     const kids: DayKid[] = JSON.parse(root.dataset.kids || '[]');
     const family: Pick<DayKid, 'avatar' | 'color'> = JSON.parse(root.dataset.family || '{}');
     if (!moments.length) return;
+    // The page is built once and served for weeks, so the date baked in at
+    // build time goes stale. Show the visitor's own today instead.
+    const dateEl = root.querySelector<HTMLElement>('[data-hd-date]');
+    if (dateEl) dateEl.textContent = dateLine(demoDate());
     const last = moments.length - 1;
     let idx = 0;
 

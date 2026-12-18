@@ -17,7 +17,7 @@
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/fredoka": "^5.2.5",
-    "@fontsource-variable/nunito": "^5.2.5",
+    "@fontsource-variable/nunito": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
     "posthog-js": "^1.386.6",

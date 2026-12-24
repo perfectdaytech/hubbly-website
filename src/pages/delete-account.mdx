@@ -3,7 +3,7 @@ layout: ../layouts/LegalLayout.astro
 title: Delete your Hubbly account and data
 description: "How to delete your Hubbly household (your account) and the data in it, in the app or by asking us, and what is kept afterwards."
 eyebrow: Legal
-updated: 9 December 2026
+updated: 22 December 2026
 intro: "In Hubbly, your household is your account. This page explains how to delete it and the data in it, with or without the app."
 ---
 import Callout from '../components/legal/Callout.astro';
@@ -17,13 +17,16 @@ In Hubbly, your **household** is your account. Every phone and tablet that joine
 
 ## Before you start: cancel your subscription
 
-Deleting your household **does not cancel a Google Play subscription**. Cancel it first in the Play Store: tap your profile picture, then **Payments & subscriptions > Subscriptions > Hubbly > Cancel subscription**.
+Deleting your household **does not cancel your subscription**. Cancel it first, with the store you bought it from. You need to be signed in to the Google or Apple account that paid.
+
+- **Google Play:** open the Play Store, tap your profile picture, then **Payments & subscriptions > Subscriptions > Hubbly > Cancel subscription**.
+- **App Store:** on your iPhone or iPad, open **Settings**, tap your name, then **Subscriptions > Hubbly > Cancel Subscription**. You may need to scroll down to find the button. If there is no Cancel button, or you see an expiry message in red, it is already cancelled. If you no longer have an Apple device, sign in at [account.apple.com](https://account.apple.com).
 
 ## Delete it in the app (quickest)
 
 1. Open Hubbly and go to **Settings > PIN and privacy**.
 2. Under **Danger zone**, tap **Delete family** and hold to confirm.
-3. If your household has a recovery account (Google, Microsoft or email), sign in with it when asked. This stops a child's device from deleting the household.
+3. If your household has a recovery account (Google, Apple, Microsoft or email), sign in with it when asked. Sign in with Apple shows on iPhone and iPad only. On an Android device, use the emailed code instead, sent to the address linked to your household. If the code does not arrive, for example because you chose **Hide My Email**, delete the household from an iPhone or iPad that is in it, or email us. This stops a child's device from deleting the household.
 
 Your household is deleted straight away, on every device. If your free trial or subscription has ended, Hubbly shows the subscribe screen instead: tap **Delete my data now** there.
 
@@ -31,7 +34,7 @@ Your household is deleted straight away, on every device. If your free trial or 
 
 Email [{CONTACT.privacy}](mailto:{CONTACT.privacy}) (support@gethubbly.app reaches the same team) with the subject **Delete my Hubbly data**, and include one of these so we can find your household:
 
-- the **email address of your recovery account**: the Google or Microsoft account, or the email address, you linked in Hubbly; or
+- the **email address of your recovery account**: the Google, Apple or Microsoft account, or the email address, you linked in Hubbly. If you chose **Hide My Email** with Apple, it is the private address Apple made for Hubbly, not your own. To find it on an iPhone or iPad, open **Settings**, tap your name, then **Sign in with Apple** and choose **Hubbly**. Do this before you remove Hubbly from your Apple account; or
 - your **household ID**. If you still have a device with Hubbly on it, open **Settings > About and support > Contact support**: the email it writes includes your household ID.
 
 We may ask you to confirm that you control that email address. We delete the household within one month of your request, and tell you when it is done.
@@ -52,10 +55,11 @@ We may ask you to confirm that you control that email address. We delete the hou
 
 - **Backups:** our database backups keep deleted data until they expire, for up to 98 days. We do not restore deleted data from them, except to recover from a fault on our side.
 - **Usage data and crash reports** already sent, from devices that agreed to send them: kept by PostHog for up to 7 years and by Sentry for up to 90 days. Neither contains your family's content.
-- **Purchase records:** kept by Google Play and RevenueCat, and as long as tax and accounting law requires.
+- **Purchase records:** kept by Google Play or the Apple App Store, and by RevenueCat, and as long as tax and accounting law requires.
 - **Records of removals:** for any device that left or was removed from your household, a record of when, with the name it was given. If your household was deleted automatically after its access ended, a record that it was deleted, with no personal content.
 - **Founding families:** if your household was one of our first 100 founding subscribers, we keep your founder number, but not the email address the founder subscription was linked to.
 - **Google or Microsoft:** we delete our stored access token, so Hubbly can no longer read your calendar. Hubbly may still appear in your Google or Microsoft account's list of connected apps until you remove it there.
+- **Sign in with Apple:** we delete our record of your Apple account and, if we hold an Apple sign-in token, use it to ask Apple to end the sign-in, then delete it. If we cannot reach Apple, we try again for about a week, then delete it anyway. Hubbly may still be in your Apple account's list of apps, so check, and remove it if it is there. Do this after your household is deleted, because you may need to sign in with Apple to delete it. On your iPhone or iPad, open **Settings**, tap your name, then **Sign in with Apple**, choose **Hubbly** and tap **Delete**. Without one, sign in at [account.apple.com](https://account.apple.com) and go to **Sign-In & Security > Sign in with Apple**.
 
 ## Delete some data
 

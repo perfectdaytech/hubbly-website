@@ -54,8 +54,9 @@ If you set a weather location, either by searching for a place or by tapping **U
 
 - Each device signs in to Hubbly automatically with a **random, anonymous account**. You do not need to give a name, email address or phone number to use Hubbly.
 - For each device in your household we keep the name you give it (for example "Kitchen tablet"), whether it is a phone or a kitchen tablet, when it joined and when it was last used.
-- If you allow notifications on an Android device, we keep that device's **push notification token**, so the rest of your household can send it alerts. We do not keep one for an iPhone or iPad.
+- If you allow notifications on a device, we keep that device's **push notification token**, so the rest of your household can send it alerts.
 - **Optional recovery account.** If you link a Google account, an Apple account (on iPhone and iPad), a Microsoft account (where the app offers it) or an email address (we email you a 6-digit code to prove it is yours), we keep that **email address**, which kind of account it is and, for Google, Apple or Microsoft, that account's ID number there, so you can get your household back on a new or reset device. We do not keep your name or photo from Google, Apple or Microsoft. Apple may ask whether to share your name with Hubbly. We do not send it to our servers or keep it. If you choose **Hide My Email** when you sign in with Apple, the address we keep is the private one Apple makes for you, not your own.
+- **Apple sign-in token.** When you link an Apple account, we may also keep one token from Apple. We use it only to tell Apple to end your Hubbly sign-in when you delete your household or remove that recovery account. It is stored encrypted, only on our servers, and we send it to nobody but Apple.
 - If you subscribe after linking a recovery account, we keep that email address with the purchase. Straight after you subscribe, we ask whether you would like occasional Hubbly tips and offers by email. If you answer **"Yes, keep me posted"**, we record that choice (see section 5).
 
 ### Connected calendars (optional)
@@ -141,7 +142,7 @@ We process your data mainly to run Hubbly for you. Health information gets extra
 ## 5. How we use your data
 
 - **To run Hubbly:** show your household's content on all of your household's devices and keep it in sync.
-- **For reminders and alerts:** reminders for medicines, events and routines are scheduled on your device. Alerts between your household's devices (for example "Ada claimed a wish", or the first few items someone added to a shared list) go to Android devices through Google's push service and carry a short line of household activity, such as a person's name and what happened, never health information. iPhones and iPads do not receive these alerts at the moment. They still get their own reminders, and still sync your household's changes.
+- **For reminders and alerts:** reminders for medicines, events and routines are scheduled on your device. Alerts between your household's devices (for example "Ada claimed a wish", or the first few items someone added to a shared list) go through Google's push service (and, for an iPhone or iPad, Apple's as well) and carry a short line of household activity, such as a person's name and what happened, never health information.
 - **For weather, place search and calendars,** through the providers in section 6.
 - **To let you recover your household** on a new device, if you linked a recovery account.
 - **To manage your subscription.**
@@ -159,7 +160,7 @@ We use the service providers below to run Hubbly. Each processes data on our ins
 
 | Provider | What it receives | Where |
 |---|---|---|
-| **Google Cloud and Firebase** (Google) | Everything Hubbly syncs: your household's content, health information, weather location, device and sign-in records, and connected-calendar credentials. Also: delivering push notifications to Android devices (Firebase Cloud Messaging), app-integrity checks that help show requests come from the genuine Hubbly app (Firebase App Check, with Google Play Integrity on Android and Apple's App Attest or DeviceCheck on iPhone and iPad), and the keys that encrypt stored calendar credentials (Cloud Key Management). | Household data stored in London, UK. Sign-in accounts, push delivery and app checks are Google global services and may be processed in the US. |
+| **Google Cloud and Firebase** (Google) | Everything Hubbly syncs: your household's content, health information, weather location, device and sign-in records, and connected-calendar credentials. Also: delivering push notifications (Firebase Cloud Messaging), app-integrity checks that help show requests come from the genuine Hubbly app (Firebase App Check, with Google Play Integrity on Android and Apple's App Attest or DeviceCheck on iPhone and iPad), and the keys that encrypt stored calendar credentials and Apple sign-in tokens (Cloud Key Management). | Household data stored in London, UK. Sign-in accounts, push delivery and app checks are Google global services and may be processed in the US. |
 | **Google Places** (Google) | The words you type when you search for a place for an event, trip or occasion. Not your location. | US and worldwide |
 | **Open-Meteo** (OpenMeteo GmbH) | Your weather location, rounded to an area about 11 km across, and the words you type when you search for a weather place. No account or identifier. | Switzerland |
 | **Resend** | Your email address and the email we send you: sign-in codes and, once automatic deletion is switched on, deletion notices. | US |
@@ -168,7 +169,7 @@ We use the service providers below to run Hubbly. Each processes data on our ins
 | **Google ML Kit** (only when you scan a recipe or a poster) | Diagnostic and usage information about the scanning feature. Not your photo or the text. | US and worldwide |
 | **PostHog** (only if you said yes) | Usage data and where you found Hubbly, with basic device details and the internet address it comes from. | EU |
 | **Google or Microsoft** (only if you use them) | Sign-in: they confirm your email address to us. Calendars: our servers read the calendars you connected. | US and worldwide |
-| **Apple** (iPhone and iPad only) | Sign in with Apple, if you use it: Apple confirms your email address, or a private one it makes for you. Apple also answers the app-integrity check, and turns your location into a place name when you tap **Use my location**. | US and worldwide |
+| **Apple** (iPhone and iPad only) | Sign in with Apple, if you use it: Apple confirms your email address, or a private one it makes for you, and receives its token back when we end the sign-in. Apple also delivers alerts from your household's other devices, answers the app-integrity check, and turns your location into a place name when you tap **Use my location**. | US and worldwide |
 | **Apple iCloud, or your CalDAV provider** (only if you connect one) | Your Apple ID (or username) and app-specific password, sent from our servers each time they read your calendar. | Apple: US |
 | **The host of a calendar link you paste** | A request from our servers for that link. | Wherever it is hosted |
 | **GitHub Pages** (GitHub, Inc.) | Hosts this website. It processes your internet address to deliver the pages. Not used by the app. | US |
@@ -211,6 +212,7 @@ Your household's data is stored with Google Firebase in **London, UK**, and our 
 | Your household's content, health information and weather location | Until you delete it, or until your household is deleted. Removing a person from your household deletes their history. |
 | A device's record and push token | Until the device leaves or is removed from your household, or the household is deleted. A device's push token is also deleted when notifications are switched off in Hubbly on that device. |
 | Your recovery account's email address | Until you remove the recovery account, or the household is deleted. |
+| An Apple sign-in token, if we hold one | Until you remove the recovery account, or the household is deleted. We then use it to end the sign-in with Apple and delete it, usually within seconds. If Apple cannot be reached we try again for about a week, then delete it anyway. |
 | The email address and marketing choice kept with a purchase | Until the household is deleted, or until you ask us to remove it. It is also removed if you remove your recovery account, or if the device that subscribed leaves the household. |
 | Sign-in codes | A code works for 10 minutes (5 minutes once used). Expired codes are deleted every night. |
 | Connected-calendar credentials and synced events | Until you disconnect the calendar, or the household is deleted. |
@@ -243,7 +245,7 @@ Some things are not deleted by it, or not straight away:
 - **Purchase records** stay with Google Play or the Apple App Store, and with RevenueCat.
 - **Records that a device removal, or an automatic deletion, happened.** If a device left or was removed from your household, we keep a record of when, with the name that device was given. If we delete a locked household automatically, we keep a record that it was deleted, with no personal content.
 - **Google or Microsoft access.** We delete the stored token, so Hubbly can no longer read the calendar. To remove Hubbly from your account's list of connected apps as well, remove it in your Google or Microsoft account settings, or disconnect the calendar in Hubbly before deleting.
-- **Sign in with Apple.** If you linked an Apple account, we delete our record of it, but Hubbly stays in your Apple account's list of apps until you remove it. Our [delete page](/delete-account) shows how.
+- **Sign in with Apple.** If you linked an Apple account, we delete our record of it and, if we hold an Apple sign-in token, use it to ask Apple to end the sign-in. Hubbly may still be in your Apple account's list of apps. Our [delete page](/delete-account) shows how to check and remove it.
 - **Founding families.** If your household was one of our first 100 founding subscribers, we keep your founder number, but not the email address the founder subscription was linked to.
 
 **Leaving is not deleting.** **Leave family** (Settings > PIN and privacy) on one device removes that device only. The household and its data stay for the other devices.

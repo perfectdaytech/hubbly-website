@@ -51,7 +51,7 @@ export const STORES = {
 } as const;
 
 /** UK regulator details, used in the privacy policy. The Information Commission
- *  took over from the Information Commissioner on 30 September 2026; it is
+ *  took over from the Information Commissioner; it is
  *  still called the ICO. */
 export const REGULATOR = {
   name: 'Information Commission (ICO)',

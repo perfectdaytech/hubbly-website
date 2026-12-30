@@ -7,8 +7,9 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build && node scripts/check-built-links.mjs",
     "build:fast": "astro build",
+    "check:links": "node scripts/check-built-links.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

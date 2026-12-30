@@ -31,10 +31,12 @@ export const COMPANY = {
 } as const;
 
 export const CONTACT = {
-  // TODO(founder): split into support@/privacy@ if you want dedicated routes.
-  general: 'contact@gethubbly.app',
+  // Help goes to support@ (the address the app uses). Data matters stay on the
+  // address the legal pages have always given. TODO(founder): confirm both
+  // reach a checked inbox (hubbly-app#48).
+  general: 'support@gethubbly.app',
   privacy: 'contact@gethubbly.app',
-  support: 'contact@gethubbly.app',
+  support: 'support@gethubbly.app',
   safety: 'contact@gethubbly.app',
 } as const;
 

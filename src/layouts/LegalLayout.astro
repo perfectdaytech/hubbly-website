@@ -17,6 +17,8 @@ interface Frontmatter {
   updated?: string;
   intro?: string;
   eyebrow?: string;
+  /** The line above the footer's email address. */
+  question?: string;
 }
 interface Props {
   frontmatter: Frontmatter;
@@ -108,7 +110,7 @@ const pathname = Astro.url.pathname;
 
         <hr />
         <p class="text-sm text-navy-soft">
-          Questions about this document? Email{' '}
+          {frontmatter.question ?? 'Questions about this document?'} Email{' '}
           <a href={`mailto:${CONTACT.support}`}>{CONTACT.support}</a>.
           This page was last updated on {updated}.
         </p>

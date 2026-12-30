@@ -11,7 +11,7 @@ Built as a fast, static, accessible site with [Astro](https://astro.build) +
 ```bash
 npm install      # install dependencies
 npm run dev      # local dev server → http://localhost:4321
-npm run build    # type-check + production build into dist/
+npm run build    # type-check + production build into dist/ + link check
 npm run preview  # preview the production build locally
 ```
 
@@ -43,7 +43,7 @@ hubbly/
    ├─ data/                  ← typed TS data: site, nav, pricing, social, …
    ├─ layouts/               ← BaseLayout + LegalLayout
    ├─ lib/schema.ts          ← JSON-LD structured-data builders
-   ├─ pages/                 ← routes: index, 404, privacy/terms/cookies (MDX)
+   ├─ pages/                 ← routes: index, 404, privacy/terms/cookies/support (MDX)
    └─ styles/global.css      ← Tailwind + brand design tokens
 ```
 
@@ -60,7 +60,8 @@ hubbly/
 | "For families" cards | `src/data/audiences.ts` |
 | Company / contact / store links | `src/data/site.ts` |
 | Social links | `src/data/social.ts` |
-| Legal pages | `src/pages/privacy.mdx`, `terms.mdx`, `cookies.mdx` |
+| Legal pages | `src/pages/privacy.mdx`, `terms.mdx`, `cookies.mdx`, `delete-account.mdx` |
+| Support page | `src/pages/support.mdx` |
 | Brand colours / fonts | `src/styles/global.css` (`@theme` block) |
 
 After changing the OG image inputs, regenerate it: `node scripts/generate-og.mjs`.

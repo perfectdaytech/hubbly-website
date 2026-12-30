@@ -36,6 +36,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: 'Company',
     links: [
       { label: 'FAQ', href: '/#faq' },
+      { label: 'Support', href: '/support' },
       { label: 'Contact us', href: `mailto:${CONTACT.general}`, external: true },
     ],
   },

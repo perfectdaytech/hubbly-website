@@ -3,8 +3,9 @@
 // ships the braces as written; use <a href={...}> in .mdx instead.
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const DIST = new URL('../dist/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const ATTR = /\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
 
 const files = (await readdir(DIST, { recursive: true })).filter((f) => f.endsWith('.html'));

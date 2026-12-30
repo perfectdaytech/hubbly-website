@@ -19,6 +19,8 @@ interface Frontmatter {
   eyebrow?: string;
   /** The line above the footer's email address. */
   question?: string;
+  /** Which address that line gives. Pages about personal data use 'privacy'. */
+  contact?: 'support' | 'privacy';
 }
 interface Props {
   frontmatter: Frontmatter;
@@ -28,6 +30,7 @@ interface Props {
 const { frontmatter, headings } = Astro.props;
 const toc = headings.filter((h) => h.depth === 2);
 const updated = frontmatter.updated ?? COMPANY.legalEffectiveDateLabel;
+const contact = CONTACT[frontmatter.contact ?? 'support'];
 const pathname = Astro.url.pathname;
 ---
 <BaseLayout
@@ -111,7 +114,7 @@ const pathname = Astro.url.pathname;
         <hr />
         <p class="text-sm text-navy-soft">
           {frontmatter.question ?? 'Questions about this document?'} Email{' '}
-          <a href={`mailto:${CONTACT.support}`}>{CONTACT.support}</a>.
+          <a href={`mailto:${contact}`}>{contact}</a>.
           This page was last updated on {updated}.
         </p>
       </article>

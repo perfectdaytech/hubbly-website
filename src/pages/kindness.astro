@@ -1,0 +1,76 @@
+---
+// Freebie page for the January kindness calendar. Shared by direct message
+// on Instagram and TikTok, so it opens inside their in-app browsers: the
+// picture itself is on the page (press and hold to save) as well as the PDF.
+// Unlisted: noindex, and left out of the sitemap in astro.config.mjs.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+const pdf = '/downloads/hubbly-january-kindness-calendar.pdf';
+const png = '/downloads/hubbly-january-kindness-calendar.png';
+---
+<BaseLayout
+  title="January kindness calendar"
+  description="A free one-page kindness calendar to print or save. One small kind thing a day for the whole family."
+  ogImage="/downloads/kindness-share.png"
+  noindex
+>
+  <section
+    class="relative overflow-hidden bg-gradient-to-b from-cream to-paper px-5 pb-20 pt-[calc(var(--nav-h)+2rem)] sm:pt-[calc(var(--nav-h)+3.5rem)]"
+  >
+    <div class="halo absolute -left-24 top-1/4 size-80 rounded-full bg-mint/25" aria-hidden="true"></div>
+    <div class="halo absolute -right-20 bottom-10 size-80 rounded-full bg-peach/30" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-3xl text-center">
+      <p class="font-display text-sm font-extrabold uppercase tracking-[0.2em] text-coral-deep">
+        Free printable
+      </p>
+      <h1 class="mt-2 font-display text-4xl font-semibold tracking-tight text-navy sm:text-5xl">
+        January kindness calendar
+      </h1>
+      <p class="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-navy-soft">
+        One small kind thing a day. Pop it on the fridge and colour in a star each time.
+      </p>
+
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <Button href={pdf} size="lg" data-analytics="kindness_pdf_click">
+          <Icon name="download" size={18} />
+          Print it (A4 PDF)
+        </Button>
+        <Button href={png} variant="white" size="lg" data-analytics="kindness_picture_click">
+          Open the picture
+        </Button>
+      </div>
+
+      <a
+        href={png}
+        data-analytics="kindness_picture_click"
+        class="mt-9 block overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-navy/[0.06]"
+      >
+        <img
+          src={png}
+          width="2246"
+          height="1588"
+          class="h-auto w-full"
+          alt="January 2027 kindness calendar with one small kind thing for each day, such as say a big thank you, feed the birds and tell a joke at teatime, and a star to colour in beside each one."
+        />
+      </a>
+      <p class="mt-4 text-base text-navy-soft">
+        On your phone, press and hold the picture to save it.
+      </p>
+
+      <div class="mt-10 rounded-2xl bg-white/80 px-6 py-7 shadow-soft ring-1 ring-navy/[0.06]">
+        <h2 class="font-display text-2xl font-semibold text-navy">More family freebies to come</h2>
+        <p class="mt-2 text-navy-soft">
+          Follow <strong>@gethubbly</strong> so you don't miss the next one. Coming soon to Google Play and the App Store.
+        </p>
+        <div class="mt-5 flex flex-wrap justify-center gap-3">
+          <Button href="https://www.instagram.com/gethubbly" external variant="white">Instagram</Button>
+          <Button href="https://www.tiktok.com/@gethubbly" external variant="white">TikTok</Button>
+          <Button href="https://www.youtube.com/@gethubbly" external variant="white">YouTube</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

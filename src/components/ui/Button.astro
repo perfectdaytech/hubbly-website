@@ -9,6 +9,7 @@ interface Props {
   class?: string;
   id?: string;
   'aria-label'?: string;
+  'data-analytics'?: string;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   class: cls = '',
   id,
   'aria-label': ariaLabel,
+  'data-analytics': analytics,
 } = Astro.props;
 
 const base =
@@ -49,6 +51,7 @@ const Tag = href ? 'a' : 'button';
   target={external ? '_blank' : undefined}
   type={href ? undefined : type}
   aria-label={ariaLabel}
+  data-analytics={analytics}
 >
   <slot />
 </Tag>

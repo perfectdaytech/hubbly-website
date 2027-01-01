@@ -13,7 +13,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/404') && !page.includes('/kindness'),
+      filter: (page) => !page.includes('/404') && !page.includes('/kindness') && !page.includes('/challenge'),
     }),
   ],
   vite: {

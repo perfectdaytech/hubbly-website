@@ -1,0 +1,76 @@
+---
+// Freebie page for the January family challenge. Shared by direct message
+// on Instagram and TikTok, so it opens inside their in-app browsers: the
+// picture itself is on the page (press and hold to save) as well as the PDF.
+// Unlisted: noindex, and left out of the sitemap in astro.config.mjs.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+const pdf = '/downloads/hubbly-january-family-challenge.pdf';
+const png = '/downloads/hubbly-january-family-challenge.png';
+---
+<BaseLayout
+  title="January family challenge"
+  description="A free one-page family challenge to print or save. Seven small things to try together this January."
+  ogImage="/downloads/challenge-share.png"
+  noindex
+>
+  <section
+    class="relative overflow-hidden bg-gradient-to-b from-cream to-paper px-5 pb-20 pt-[calc(var(--nav-h)+2rem)] sm:pt-[calc(var(--nav-h)+3.5rem)]"
+  >
+    <div class="halo absolute -left-24 top-1/4 size-80 rounded-full bg-mint/25" aria-hidden="true"></div>
+    <div class="halo absolute -right-20 bottom-10 size-80 rounded-full bg-peach/30" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-3xl text-center">
+      <p class="font-display text-sm font-extrabold uppercase tracking-[0.2em] text-coral-deep">
+        Free printable
+      </p>
+      <h1 class="mt-2 font-display text-4xl font-semibold tracking-tight text-navy sm:text-5xl">
+        January family challenge
+      </h1>
+      <p class="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-navy-soft">
+        Seven small things to try together. Pop it on the fridge and colour in a star each time.
+      </p>
+
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <Button href={pdf} size="lg" data-analytics="challenge_pdf_click">
+          <Icon name="download" size={18} />
+          Print it (A4 PDF)
+        </Button>
+        <Button href={png} variant="white" size="lg" data-analytics="challenge_picture_click">
+          Open the picture
+        </Button>
+      </div>
+
+      <a
+        href={png}
+        data-analytics="challenge_picture_click"
+        class="mx-auto mt-9 block max-w-xl overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-navy/[0.06]"
+      >
+        <img
+          src={png}
+          width="1588"
+          height="2246"
+          class="h-auto w-full"
+          alt="January family challenge with stars to colour in. 1, bags by the door the night before. 2, say shoes on once, just once. 3, no phones at the dinner table. 4, one evening with nothing on. 5, everyone puts one thing away. 6, ask for help before 9pm. 7, drink one tea while it's hot."
+        />
+      </a>
+      <p class="mt-4 text-base text-navy-soft">
+        On your phone, press and hold the picture to save it.
+      </p>
+
+      <div class="mt-10 rounded-2xl bg-white/80 px-6 py-7 shadow-soft ring-1 ring-navy/[0.06]">
+        <h2 class="font-display text-2xl font-semibold text-navy">More family freebies to come</h2>
+        <p class="mt-2 text-navy-soft">
+          Follow <strong>@gethubbly</strong> so you don't miss the next one. Coming soon to Google Play and the App Store.
+        </p>
+        <div class="mt-5 flex flex-wrap justify-center gap-3">
+          <Button href="https://www.instagram.com/gethubbly" external variant="white">Instagram</Button>
+          <Button href="https://www.tiktok.com/@gethubbly" external variant="white">TikTok</Button>
+          <Button href="https://www.youtube.com/@gethubbly" external variant="white">YouTube</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
